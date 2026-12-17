@@ -9,6 +9,15 @@
     "torch_npu": "2.14.0",
     "tilelang": "0.1.16"
   },
+  "profile": "base",
+  "parameters": {
+    "dtype": "dtype('float32')",
+    "num_vec_cores": "56",
+    "block_size": "1024",
+    "num_stages": "2",
+    "tile_size": "256",
+    "unroll_factor": "1"
+  },
   "config": "((dtype('float32'), 56, 1024, 2, 256, 1), {})",
   "inputs": {
     "output": [
@@ -22,6 +31,7 @@
     ],
     "seed": 123
   },
+  "indirect": [],
   "status": "PASS",
   "checked": [
     "invariant: randn moments"

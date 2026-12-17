@@ -9,6 +9,12 @@
     "torch_npu": "2.14.0",
     "tilelang": "0.1.16"
   },
+  "profile": "base",
+  "parameters": {
+    "n_embed": "1024",
+    "markov_rank": "0",
+    "has_markov_emb": "False"
+  },
   "config": "((1024, 0, False), {})",
   "inputs": {
     "x0": [
@@ -53,6 +59,7 @@
     ],
     "temperature": 1.0
   },
+  "indirect": [],
   "status": "PASS",
   "checked": [
     "out"

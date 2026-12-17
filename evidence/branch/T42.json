@@ -1,0 +1,83 @@
+{
+  "id": "T42",
+  "name": "get_per_token_cast_kernel_asc",
+  "source": "578638a774cd5afbd7cf81496dcaa4832216ca1fa53ff9e0c9854a9feda107c6",
+  "environment": {
+    "device": "Ascend950DT_9572",
+    "cores": 56,
+    "torch": "2.14.0+cpu",
+    "torch_npu": "2.14.0",
+    "tilelang": "0.1.16"
+  },
+  "profile": "branch",
+  "parameters": {
+    "hidden": "128",
+    "token_stride": "128",
+    "in_config": "CastInputConfig(torch_dtype=torch.bfloat16, sf_block=(1, 1), use_tma_aligned_col_major_sf=False, use_packed_ue8m0=False, use_e4m3_sf=False)",
+    "out_config": "CastOutputConfig(torch_dtype=torch.float8_e4m3fn, sf_block=(1, 32), use_tma_aligned_col_major_sf=False, use_packed_ue8m0=False, use_e4m3_sf=False, round_sf=True, clamp_min_value=0.0001)",
+    "sf_only": "False",
+    "cast_only": "False",
+    "small_batch": "True",
+    "stochastic_cast": "False",
+    "num_vec_cores": "56"
+  },
+  "config": "((128, 128, CastInputConfig(torch_dtype=torch.bfloat16, sf_block=(1, 1), use_tma_aligned_col_major_sf=False, use_packed_ue8m0=False, use_e4m3_sf=False), CastOutputConfig(torch_dtype=torch.float8_e4m3fn, sf_block=(1, 32), use_tma_aligned_col_major_sf=False, use_packed_ue8m0=False, use_e4m3_sf=False, round_sf=True, clamp_min_value=0.0001), False, False, True, False, 56), {})",
+  "inputs": {
+    "x": [
+      "torch.bfloat16",
+      [
+        1,
+        128
+      ],
+      [
+        128,
+        1
+      ]
+    ],
+    "x_sf": [
+      "torch.float32",
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "out": [
+      "torch.float8_e4m3fn",
+      [
+        1,
+        128
+      ],
+      [
+        128,
+        1
+      ]
+    ],
+    "out_sf": [
+      "torch.float32",
+      [
+        1,
+        4
+      ],
+      [
+        4,
+        1
+      ]
+    ]
+  },
+  "indirect": [],
+  "status": "PASS",
+  "checked": [
+    "invariant: E4M3 reconstruction"
+  ],
+  "core": [
+    "vector"
+  ],
+  "vf": [
+    "simd"
+  ],
+  "asc_sha256": "a7365466115728b17a2b378c77f5a7d2122486a08c1b43ef55a5db265ae95df6"
+}

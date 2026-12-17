@@ -9,6 +9,13 @@
     "torch_npu": "2.14.0",
     "tilelang": "0.1.16"
   },
+  "profile": "base",
+  "parameters": {
+    "num_topk": "4",
+    "num_routed_experts": "128",
+    "aux_exists": "False",
+    "num_vec_cores": "56"
+  },
   "config": "((4, 128, False, 56), {})",
   "inputs": {
     "scores": [
@@ -88,9 +95,10 @@
     ],
     "routed_scaling_factor": 1.0
   },
+  "indirect": [],
   "status": "PASS",
   "checked": [
-    "grad_logits (slice)"
+    "grad_logits"
   ],
   "core": [
     "vector"

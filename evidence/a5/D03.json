@@ -9,6 +9,14 @@
     "torch_npu": "2.14.0",
     "tilelang": "0.1.16"
   },
+  "profile": "base",
+  "parameters": {
+    "STAGE": "'both'",
+    "CP_LOCAL": "False",
+    "DIM": "128",
+    "COMPRESS_RATIO": "2",
+    "HAS_INDEX": "False"
+  },
   "config": "((128, 2, False, 'both', False), {})",
   "inputs": {
     "score": [
@@ -114,6 +122,7 @@
       ]
     ]
   },
+  "indirect": [],
   "status": "PASS",
   "checked": [
     "kv_compressed"

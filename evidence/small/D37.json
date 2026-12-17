@@ -1,0 +1,102 @@
+{
+  "id": "D37",
+  "name": "rejection_sampling_tl",
+  "source": "02738b474fbd4030f6cea083e9ea2d0328c11723577cbf4fc2d31d325fb2b617",
+  "environment": {
+    "device": "Ascend950DT_9572",
+    "cores": 56,
+    "torch": "2.14.0+cpu",
+    "torch_npu": "2.14.0",
+    "tilelang": "0.1.16"
+  },
+  "profile": "small",
+  "parameters": {
+    "has_outside_mass": "False",
+    "mode": "'seed'",
+    "debug_config": "None",
+    "vocab_size": "64"
+  },
+  "config": "((64, False), {})",
+  "inputs": {
+    "probs": [
+      "torch.float32",
+      [
+        1,
+        64
+      ],
+      [
+        64,
+        1
+      ]
+    ],
+    "draft_probs": [
+      "torch.float32",
+      [
+        1,
+        64
+      ],
+      [
+        64,
+        1
+      ]
+    ],
+    "draft_token_ids": [
+      "torch.int32",
+      [
+        1
+      ],
+      [
+        1
+      ]
+    ],
+    "seq_seeds": [
+      "torch.uint64",
+      [
+        1
+      ],
+      [
+        1
+      ]
+    ],
+    "sample_positions": [
+      "torch.int32",
+      [
+        1
+      ],
+      [
+        1
+      ]
+    ],
+    "draft_outside_mass": [
+      "torch.uint32",
+      [
+        1
+      ],
+      [
+        1
+      ]
+    ],
+    "out": [
+      "torch.int32",
+      [
+        1
+      ],
+      [
+        1
+      ]
+    ]
+  },
+  "indirect": [],
+  "status": "PASS",
+  "checked": [
+    "out"
+  ],
+  "core": [
+    "vector"
+  ],
+  "vf": [
+    "simd",
+    "simt"
+  ],
+  "asc_sha256": "eb5c406ba16b5c54c8f9a175c3ebadf49a825debe56171e79ece088ea54e7920"
+}

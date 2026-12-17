@@ -9,6 +9,10 @@
     "torch_npu": "2.14.0",
     "tilelang": "0.1.16"
   },
+  "profile": "base",
+  "parameters": {
+    "nextn": "2"
+  },
   "config": "((2,), {})",
   "inputs": {
     "remap": [
@@ -72,6 +76,7 @@
     "total_q": 4,
     "n_seq": 2
   },
+  "indirect": [],
   "status": "PASS",
   "checked": [
     "cu_seqlens_q (slice)",

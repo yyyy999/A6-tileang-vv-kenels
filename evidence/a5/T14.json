@@ -9,6 +9,13 @@
     "torch_npu": "2.14.0",
     "tilelang": "0.1.16"
   },
+  "profile": "base",
+  "parameters": {
+    "mhc_mult3": "24",
+    "hidden_block": "256",
+    "num_stages": "3",
+    "num_vec_cores": "56"
+  },
   "config": "((24, 256, 3, 56), {})",
   "inputs": {
     "0": [
@@ -43,6 +50,7 @@
       ]
     ]
   },
+  "indirect": [],
   "status": "PASS",
   "checked": [
     "2"

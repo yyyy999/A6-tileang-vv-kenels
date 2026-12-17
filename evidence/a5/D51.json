@@ -9,6 +9,14 @@
     "torch_npu": "2.14.0",
     "tilelang": "0.1.16"
   },
+  "profile": "base",
+  "parameters": {
+    "num_layers": "2",
+    "num_experts": "8",
+    "window_size": "4",
+    "stat_interval": "2",
+    "update_window": "True"
+  },
   "config": "((2, 8, 4, 2, True), {})",
   "inputs": {
     "expert_count": [
@@ -65,6 +73,7 @@
       ]
     ]
   },
+  "indirect": [],
   "status": "PASS",
   "checked": [
     "expert_count",

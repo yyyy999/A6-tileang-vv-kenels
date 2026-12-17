@@ -1,0 +1,73 @@
+{
+  "id": "T28",
+  "name": "mhc_sinkhorn_bwd_asc",
+  "source": "7d68a29bab0efb212f84cff027520f56d60faa645312560cb611e3345d980513",
+  "environment": {
+    "device": "Ascend950DT_9572",
+    "cores": 56,
+    "torch": "2.14.0+cpu",
+    "torch_npu": "2.14.0",
+    "tilelang": "0.1.16"
+  },
+  "profile": "small",
+  "parameters": {
+    "repeat": "4",
+    "eps": "1e-06",
+    "token_block_size": "8",
+    "num_vec_cores": "56"
+  },
+  "config": "((4, 1e-06, 8, 56), {})",
+  "inputs": {
+    "0": [
+      "torch.float32",
+      [
+        1,
+        4,
+        4
+      ],
+      [
+        16,
+        4,
+        1
+      ]
+    ],
+    "1": [
+      "torch.float32",
+      [
+        1,
+        4,
+        4
+      ],
+      [
+        16,
+        4,
+        1
+      ]
+    ],
+    "2": [
+      "torch.float32",
+      [
+        1,
+        4,
+        4
+      ],
+      [
+        16,
+        4,
+        1
+      ]
+    ]
+  },
+  "indirect": [],
+  "status": "PASS",
+  "checked": [
+    "2"
+  ],
+  "core": [
+    "vector"
+  ],
+  "vf": [
+    "simd"
+  ],
+  "asc_sha256": "d7147d69e8ec6c417aa21c4c9af73642049a9daf995f014cbaf6442016a5d15c"
+}

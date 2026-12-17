@@ -1,0 +1,78 @@
+{
+  "id": "T40",
+  "name": "get_per_channel_cast_kernel_asc",
+  "source": "ed8d5299a6555b37a7e60937ad795ead8f93f764d441e46d8de39d7fd8467c78",
+  "environment": {
+    "device": "Ascend950DT_9572",
+    "cores": 56,
+    "torch": "2.14.0+cpu",
+    "torch_npu": "2.14.0",
+    "tilelang": "0.1.16"
+  },
+  "profile": "small",
+  "parameters": {
+    "hidden": "128",
+    "in_config": "CastInputConfig(torch_dtype=torch.bfloat16, sf_block=(1, 1), use_tma_aligned_col_major_sf=False, use_packed_ue8m0=False, use_e4m3_sf=False)",
+    "out_config": "CastOutputConfig(torch_dtype=torch.float8_e4m3fn, sf_block=(32, 1), use_tma_aligned_col_major_sf=False, use_packed_ue8m0=False, use_e4m3_sf=False, round_sf=True, clamp_min_value=0.0001)",
+    "num_vec_cores": "56"
+  },
+  "config": "((128, CastInputConfig(torch_dtype=torch.bfloat16, sf_block=(1, 1), use_tma_aligned_col_major_sf=False, use_packed_ue8m0=False, use_e4m3_sf=False), CastOutputConfig(torch_dtype=torch.float8_e4m3fn, sf_block=(32, 1), use_tma_aligned_col_major_sf=False, use_packed_ue8m0=False, use_e4m3_sf=False, round_sf=True, clamp_min_value=0.0001), 56), {})",
+  "inputs": {
+    "x": [
+      "torch.bfloat16",
+      [
+        32,
+        128
+      ],
+      [
+        128,
+        1
+      ]
+    ],
+    "out": [
+      "torch.float8_e4m3fn",
+      [
+        32,
+        128
+      ],
+      [
+        128,
+        1
+      ]
+    ],
+    "out_sf": [
+      "torch.float32",
+      [
+        1,
+        128
+      ],
+      [
+        128,
+        1
+      ]
+    ],
+    "x_sf_invs": [
+      "torch.float32",
+      [
+        32,
+        128
+      ],
+      [
+        128,
+        1
+      ]
+    ]
+  },
+  "indirect": [],
+  "status": "PASS",
+  "checked": [
+    "invariant: E4M3 reconstruction"
+  ],
+  "core": [
+    "vector"
+  ],
+  "vf": [
+    "simd"
+  ],
+  "asc_sha256": "4d4f6dc52b4fc96e964ed11ec74ddc67ada53c695f4a141999b2c8b2de21f4fa"
+}

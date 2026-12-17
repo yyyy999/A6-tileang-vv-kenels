@@ -29,3 +29,10 @@
 
 上游参数依据见 [norm_fn_kernel.py](https://github.com/deepseek-ai/TileKernels/blob/370fc7fcc09a6f7ea04679ee65c9a9f3b50f4a18/tile_kernels/mhc/norm_fn_kernel.py)、[pre_big_fuse_kernel.py](https://github.com/deepseek-ai/TileKernels/blob/370fc7fcc09a6f7ea04679ee65c9a9f3b50f4a18/tile_kernels/mhc/pre_big_fuse_kernel.py)、[sinkhorn_kernel.py](https://github.com/deepseek-ai/TileKernels/blob/370fc7fcc09a6f7ea04679ee65c9a9f3b50f4a18/tile_kernels/mhc/sinkhorn_kernel.py) 和 [cast_kernel.py](https://github.com/deepseek-ai/TileKernels/blob/370fc7fcc09a6f7ea04679ee65c9a9f3b50f4a18/tile_kernels/quant/cast_kernel.py)。
 
+## 小输入与补充用例的排查记录
+
+* D15 关闭拒绝采样时上游定义 pool_rows=0，两个未使用的草稿池形参必须保留。非空检查只对这个配置识别这两个零长参数。有效 logits、logprobs 和输出检查仍须非空。
+* D45 初次缩小到一个 token 后，原检查仍取八行 cache，形状不一致。改为解码实际连续写入的行数，未更改误差阈值。
+* T43 首轮前缀和为 1，实际分配却有 128 行，导致 32512/32768 个梯度不匹配。该特化的 PrimFunc 用 num_token_blocks 表示行数。将 num_token_blocks 与 num_expanded_tokens 同时设为 1，检查全部梯度。
+* D08、D09 补测最初 被固定核分类拦截。对照源码与生成代码后，按 profile 与 ID 校验预期 VF 类型，无 VF 时额外检查 GM 到 UB 和 UB 到 GM 搬运。
+

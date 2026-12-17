@@ -1,0 +1,53 @@
+{
+  "id": "D49",
+  "name": "expand_swa_index_tl",
+  "source": "50d080530ae8e49b34d356233fb253658c4b3cc73a598f6ae1a5b0086c36907c",
+  "environment": {
+    "device": "Ascend950DT_9572",
+    "cores": 56,
+    "torch": "2.14.0+cpu",
+    "torch_npu": "2.14.0",
+    "tilelang": "0.1.16"
+  },
+  "profile": "small",
+  "parameters": {
+    "width": "128"
+  },
+  "config": "((128,), {})",
+  "inputs": {
+    "pivots": [
+      "torch.int32",
+      [
+        1,
+        4
+      ],
+      [
+        4,
+        1
+      ]
+    ],
+    "output": [
+      "torch.int32",
+      [
+        1,
+        128
+      ],
+      [
+        128,
+        1
+      ]
+    ]
+  },
+  "indirect": [],
+  "status": "PASS",
+  "checked": [
+    "output"
+  ],
+  "core": [
+    "vector"
+  ],
+  "vf": [
+    "simd"
+  ],
+  "asc_sha256": "ec953bde7a82cc397bf3af62401174a64f72606db88c8f3592abf27b398d78e0"
+}

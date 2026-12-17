@@ -9,6 +9,18 @@
     "torch_npu": "2.14.0",
     "tilelang": "0.1.16"
   },
+  "profile": "base",
+  "parameters": {
+    "hidden_size": "2048",
+    "scalar": "1.0",
+    "clamp_value": "1e-06",
+    "hc_mult": "4",
+    "has_image_token_mask": "False",
+    "has_value_norm": "False",
+    "x_dtype": "dtype('bfloat16')",
+    "wv_dtype": "dtype('bfloat16')",
+    "num_vec_cores": "56"
+  },
   "config": "((2048, 1.0, 1e-06, 4, False, False, dtype('bfloat16'), dtype('bfloat16'), 56), {})",
   "inputs": {
     "grad_out": [
@@ -163,6 +175,7 @@
       ]
     ]
   },
+  "indirect": [],
   "status": "PASS",
   "checked": [
     "grad_kv (slice)"

@@ -9,6 +9,13 @@
     "torch_npu": "2.14.0",
     "tilelang": "0.1.16"
   },
+  "profile": "base",
+  "parameters": {
+    "block_size_kvstore": "64",
+    "block_size_inference": "16",
+    "num_layers": "2",
+    "feature_dim": "128"
+  },
   "config": "((64, 16, 2, 128), {})",
   "inputs": {
     "state_tensor": [
@@ -39,6 +46,7 @@
     ],
     "last_hit_position": 16
   },
+  "indirect": [],
   "status": "PASS",
   "checked": [
     "state_tensor"

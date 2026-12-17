@@ -9,6 +9,11 @@
     "torch_npu": "2.14.0",
     "tilelang": "0.1.16"
   },
+  "profile": "base",
+  "parameters": {
+    "block_size": "32",
+    "num_vec_cores": "56"
+  },
   "config": "((32, 56), {})",
   "inputs": {
     "num_blocks": [
@@ -44,6 +49,41 @@
     ],
     "num_tasks": 1
   },
+  "indirect": [
+    [
+      "torch.float32",
+      [
+        32,
+        32
+      ],
+      [
+        32,
+        1
+      ]
+    ],
+    [
+      "torch.int16",
+      [
+        16,
+        1024
+      ],
+      [
+        1024,
+        1
+      ]
+    ],
+    [
+      "torch.int16",
+      [
+        16,
+        1024
+      ],
+      [
+        1024,
+        1
+      ]
+    ]
+  ],
   "status": "PASS",
   "checked": [
     "ptr1",

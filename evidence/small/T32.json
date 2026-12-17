@@ -1,0 +1,55 @@
+{
+  "id": "T32",
+  "name": "get_topk_gate_kernel_asc",
+  "source": "79af7f49d913817853062a8bad6dc6412a68d02cf4195802034940cedc550e08",
+  "environment": {
+    "device": "Ascend950DT_9572",
+    "cores": 56,
+    "torch": "2.14.0+cpu",
+    "torch_npu": "2.14.0",
+    "tilelang": "0.1.16"
+  },
+  "profile": "small",
+  "parameters": {
+    "num_experts": "128",
+    "num_topk": "4",
+    "num_vec_cores": "56"
+  },
+  "config": "((128, 4, 56), {})",
+  "inputs": {
+    "scores": [
+      "torch.float32",
+      [
+        1,
+        128
+      ],
+      [
+        128,
+        1
+      ]
+    ],
+    "topk_idx": [
+      "torch.int64",
+      [
+        1,
+        4
+      ],
+      [
+        4,
+        1
+      ]
+    ]
+  },
+  "indirect": [],
+  "status": "PASS",
+  "checked": [
+    "topk_idx"
+  ],
+  "core": [
+    "vector"
+  ],
+  "vf": [
+    "simd"
+  ],
+  "asc_sha256": "f22a8c507d15e7487ba642c3b0b3dc4ff7563ec1f4b7d163593ceb2d3b86ad30"
+}

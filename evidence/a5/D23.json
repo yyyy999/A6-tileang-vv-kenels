@@ -9,6 +9,10 @@
     "torch_npu": "2.14.0",
     "tilelang": "0.1.16"
   },
+  "profile": "base",
+  "parameters": {
+    "patch_size": "14"
+  },
   "config": "((14,), {})",
   "inputs": {
     "image_raw_concat": [
@@ -79,6 +83,7 @@
       ]
     ]
   },
+  "indirect": [],
   "status": "PASS",
   "checked": [
     "output"

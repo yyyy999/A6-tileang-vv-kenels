@@ -9,6 +9,12 @@
     "torch_npu": "2.14.0",
     "tilelang": "0.1.16"
   },
+  "profile": "base",
+  "parameters": {
+    "index_length": "128",
+    "block_size": "16",
+    "has_block_tables": "True"
+  },
   "config": "((128, 16, True), {})",
   "inputs": {
     "kv_index_offset_len": [
@@ -43,6 +49,7 @@
       ]
     ]
   },
+  "indirect": [],
   "status": "PASS",
   "checked": [
     "kv_index"

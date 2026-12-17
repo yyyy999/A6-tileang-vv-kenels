@@ -1,0 +1,60 @@
+{
+  "id": "D48",
+  "name": "sum_smaller_probs_tl",
+  "source": "a0867070ebb3fad4ef8d0d2cddbbb140b533ef8c40ee13118126bcd572ba3b7d",
+  "environment": {
+    "device": "Ascend950DT_9572",
+    "cores": 56,
+    "torch": "2.14.0+cpu",
+    "torch_npu": "2.14.0",
+    "tilelang": "0.1.16"
+  },
+  "profile": "small",
+  "parameters": {
+    "vocab_size": "64"
+  },
+  "config": "((64,), {})",
+  "inputs": {
+    "logprobs": [
+      "torch.float32",
+      [
+        1,
+        64
+      ],
+      [
+        64,
+        1
+      ]
+    ],
+    "sample_results": [
+      "torch.int32",
+      [
+        1
+      ],
+      [
+        1
+      ]
+    ],
+    "output": [
+      "torch.float32",
+      [
+        1
+      ],
+      [
+        1
+      ]
+    ]
+  },
+  "indirect": [],
+  "status": "PASS",
+  "checked": [
+    "output"
+  ],
+  "core": [
+    "vector"
+  ],
+  "vf": [
+    "simd"
+  ],
+  "asc_sha256": "8d3ee1f9817457de63a777119ffe80d0421264e13dfe1103e0fe6ecff44762df"
+}

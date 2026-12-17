@@ -1,0 +1,104 @@
+{
+  "id": "D28",
+  "name": "prepare_cp_mirror_tl",
+  "source": "c0f59429ce2d6fd25e8cd0f8244426e5cd88bab95ccf682b3dc995344c233bfb",
+  "environment": {
+    "device": "Ascend950DT_9572",
+    "cores": 56,
+    "torch": "2.14.0+cpu",
+    "torch_npu": "2.14.0",
+    "tilelang": "0.1.16"
+  },
+  "profile": "small",
+  "parameters": {
+    "layout_compress_ratio": "2",
+    "cp_size": "2",
+    "compress_ratios": "(1, 2)"
+  },
+  "config": "((2, (1, 2), 2), {})",
+  "inputs": {
+    "cu_seqlens_q": [
+      "torch.int32",
+      [
+        2
+      ],
+      [
+        1
+      ]
+    ],
+    "cu_seqlens_k": [
+      "torch.int32",
+      [
+        2
+      ],
+      [
+        1
+      ]
+    ],
+    "cu_lens": [
+      "torch.int32",
+      [
+        3,
+        2
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "mirror_cp_reverse_index": [
+      "torch.int32",
+      [
+        4
+      ],
+      [
+        1
+      ]
+    ],
+    "mirror_cp_index": [
+      "torch.int32",
+      [
+        4
+      ],
+      [
+        1
+      ]
+    ],
+    "ks_out": [
+      "torch.int32",
+      [
+        2,
+        4
+      ],
+      [
+        4,
+        1
+      ]
+    ],
+    "ke_out": [
+      "torch.int32",
+      [
+        2,
+        4
+      ],
+      [
+        4,
+        1
+      ]
+    ],
+    "cp_rank": 0
+  },
+  "indirect": [],
+  "status": "PASS",
+  "checked": [
+    "mirror_cp_reverse_index",
+    "mirror_cp_index"
+  ],
+  "core": [
+    "vector"
+  ],
+  "vf": [
+    "simt"
+  ],
+  "asc_sha256": "733c2f95970252d7b697706ff99658ef20dc1906bf76e023fc565b959ee41450"
+}

@@ -6,14 +6,19 @@ import hashlib
 import json
 from pathlib import Path
 
-from run import inventory, ROOT
+from run import inventory, ROOT, check_vf
 
 
-def audit(folder, emit=False):
+def audit(folder, emit=False, profile="base"):
+    import small
+
     entries = inventory()
+    if profile == "branch":
+        entries = {k: entries[k] for k in small.ALT}
     driver = json.loads((folder / "driver.json").read_text(encoding="utf-8"))
     expected = {
         "cases.py",
+        "small.py",
         "inputs.py",
         "run.py",
         "mhc.py",
@@ -40,7 +45,8 @@ def audit(folder, emit=False):
         p = folder / (key + ".json")
         r = json.loads(p.read_text(encoding="utf-8"))
         if (
-            r["id"] != key
+            r["profile"] != profile
+            or r["id"] != key
             or r["name"] != entry["name"]
             or r["source"] != entry["sha256"]
             or r["status"] != "PASS"
@@ -55,10 +61,9 @@ def audit(folder, emit=False):
         code = asc.read_text(encoding="utf-8")
         if re.findall(r"__global__\s+__(\w+)__", code) != r["core"]:
             raise ValueError("Incorrect core metadata: " + key)
-        if [mode for mode in ("simd","simt") if "__"+mode+"_vf__" in code] != r["vf"]:
+        if [mode for mode in ("simd", "simt") if "__" + mode + "_vf__" in code] != r["vf"]:
             raise ValueError("Incorrect VF metadata: " + key)
-        if (not r["vf"]) != (key in {"D33", "D43", "D44"}):
-            raise ValueError("Unexpected core classification: " + key)
+        check_vf(key, profile, r["vf"], code)
         kind = " + ".join(s.upper() for s in r["vf"]) or "仅搬运"
         label = "性质检查" if any(s.startswith("invariant:") for s in r["checked"]) else "参考对比"
         for k in (entry["repo"], kind, label):
@@ -69,16 +74,20 @@ def audit(folder, emit=False):
         )
         table.append(
             f"| {key} | [`{entry['name']}`]({entry['file']}#L{entry['line']}) | "
-            f"[{entry['repo']}]({link}) | {kind} | PASS | {label} | [JSON]({p.as_posix()}) · [ASC]({asc.as_posix()}) |"
+            f"[{entry['repo']} · {entry['path']}:{entry['upstream_line']}]({link}) | {kind} | PASS | {label} | [JSON]({p.as_posix()}) · [ASC]({asc.as_posix()}) |"
         )
     print(len(entries), counts)
+    if emit and profile != "base":
+        raise ValueError("Use catalog.py for small and branch tables")
     if emit:
         (ROOT / "OPERATORS.md").write_text("\n".join(table) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("folder", type=Path, nargs="?", default=Path("evidence/a5"))
+    parser.add_argument("folder", type=Path, nargs="?", default=None)
     parser.add_argument("--table", action="store_true")
+    parser.add_argument("--profile", choices=["base", "small", "branch"], default="base")
     args = parser.parse_args()
-    audit(args.folder, args.table)
+    path = args.folder or Path("evidence", "a5" if args.profile == "base" else args.profile)
+    audit(path, args.table, args.profile)

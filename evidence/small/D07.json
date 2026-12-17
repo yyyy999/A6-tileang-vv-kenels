@@ -1,0 +1,74 @@
+{
+  "id": "D07",
+  "name": "confidence_head_fused_tl",
+  "source": "a31e159d15435bdd2e9fbb7c90abb87b8d084f1fa42a49a0983633b8c4903595",
+  "environment": {
+    "device": "Ascend950DT_9572",
+    "cores": 56,
+    "torch": "2.14.0+cpu",
+    "torch_npu": "2.14.0",
+    "tilelang": "0.1.16"
+  },
+  "profile": "small",
+  "parameters": {
+    "n_embed": "64",
+    "markov_rank": "0",
+    "has_markov_emb": "False"
+  },
+  "config": "((64, 0, False), {})",
+  "inputs": {
+    "x0": [
+      "torch.bfloat16",
+      [
+        1,
+        64
+      ],
+      [
+        64,
+        1
+      ]
+    ],
+    "x1": [
+      "torch.bfloat16",
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "weight": [
+      "torch.bfloat16",
+      [
+        64
+      ],
+      [
+        1
+      ]
+    ],
+    "out": [
+      "torch.float32",
+      [
+        1
+      ],
+      [
+        1
+      ]
+    ],
+    "temperature": 1.0
+  },
+  "indirect": [],
+  "status": "PASS",
+  "checked": [
+    "out"
+  ],
+  "core": [
+    "vector"
+  ],
+  "vf": [
+    "simd"
+  ],
+  "asc_sha256": "ce3387977113293edbfa3abcb2d83c0b74931334bccc2f92dea0f954850e0219"
+}

@@ -1,0 +1,79 @@
+{
+  "id": "T46",
+  "name": "get_rope_kernel_asc",
+  "source": "02b4036842f59f98ba2841306dd218c6e4638a45f9a31d27dc9b66a80633b5c6",
+  "environment": {
+    "device": "Ascend950DT_9572",
+    "cores": 56,
+    "torch": "2.14.0+cpu",
+    "torch_npu": "2.14.0",
+    "tilelang": "0.1.16"
+  },
+  "profile": "branch",
+  "parameters": {
+    "dtype": "dtype('bfloat16')",
+    "positions_dtype": "dtype('int32')",
+    "nheads": "1",
+    "rotary_dim": "64",
+    "has_position_tensor": "False",
+    "interleaved": "True",
+    "conjugate": "True",
+    "cos_sin_stride": "64",
+    "x_stride_0": "64",
+    "x_stride_1": "64",
+    "num_vec_cores": "56"
+  },
+  "config": "((dtype('bfloat16'), dtype('int32'), 1, 64, False, True, True, 64, 64, 64, 56), {})",
+  "inputs": {
+    "x": [
+      "torch.bfloat16",
+      [
+        1,
+        1,
+        1,
+        64
+      ],
+      [
+        64,
+        64,
+        64,
+        1
+      ]
+    ],
+    "cos_sin_cache": [
+      "torch.float32",
+      [
+        1,
+        64
+      ],
+      [
+        64,
+        1
+      ]
+    ],
+    "positions": [
+      "torch.int32",
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "seqlen_offsets": 0
+  },
+  "indirect": [],
+  "status": "PASS",
+  "checked": [
+    "x"
+  ],
+  "core": [
+    "vector"
+  ],
+  "vf": [
+    "simd"
+  ],
+  "asc_sha256": "138b579f450d63bdc58b497cac6072b0cf5eb8d4537ce89f4ee4e1c861febd9c"
+}

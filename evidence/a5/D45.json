@@ -9,6 +9,15 @@
     "torch_npu": "2.14.0",
     "tilelang": "0.1.16"
   },
+  "profile": "base",
+  "parameters": {
+    "simt_store": "False",
+    "scatter_word_bytes": "4",
+    "swa_tail": "False",
+    "swa_rank_order": "False",
+    "layout": "KVCacheFormat(quantized_dtype='e4m3', quantized_elements=512, elements_per_sf=32, do_cast=True, sf_format='ue8m0', note='V41, main/swa kv.', token_interleaved=True)",
+    "block_size": "64"
+  },
   "config": "((KVCacheFormat(quantized_dtype='e4m3', quantized_elements=512, elements_per_sf=32, do_cast=True, sf_format='ue8m0', note='V41, main/swa kv.', token_interleaved=True), 64), {})",
   "inputs": {
     "kv": [
@@ -45,6 +54,7 @@
       ]
     ]
   },
+  "indirect": [],
   "status": "PASS",
   "checked": [
     "invariant: packed KV E4M3 reconstruction"

@@ -1,0 +1,99 @@
+{
+  "id": "D30",
+  "name": "prepare_cp_prefill_metadata_tl",
+  "source": "c9f3b872d0c817825fa6a8d7628b908a3bd0211dee4bf8aeb1c50d863d00d5a6",
+  "environment": {
+    "device": "Ascend950DT_9572",
+    "cores": 56,
+    "torch": "2.14.0+cpu",
+    "torch_npu": "2.14.0",
+    "tilelang": "0.1.16"
+  },
+  "profile": "small",
+  "parameters": {
+    "window_size": "128",
+    "swa_block_size": "64"
+  },
+  "config": "((128, 64), {})",
+  "inputs": {
+    "cu_q": [
+      "torch.int32",
+      [
+        2
+      ],
+      [
+        1
+      ]
+    ],
+    "cu_k": [
+      "torch.int32",
+      [
+        2
+      ],
+      [
+        1
+      ]
+    ],
+    "state_ids": [
+      "torch.int32",
+      [
+        1
+      ],
+      [
+        1
+      ]
+    ],
+    "seq_info": [
+      "torch.int32",
+      [
+        1,
+        3
+      ],
+      [
+        3,
+        1
+      ]
+    ],
+    "positions": [
+      "torch.int32",
+      [
+        1
+      ],
+      [
+        1
+      ]
+    ],
+    "swa_slots": [
+      "torch.int32",
+      [
+        1
+      ],
+      [
+        1
+      ]
+    ],
+    "pivots": [
+      "torch.int32",
+      [
+        1,
+        4
+      ],
+      [
+        4,
+        1
+      ]
+    ]
+  },
+  "indirect": [],
+  "status": "PASS",
+  "checked": [
+    "positions"
+  ],
+  "core": [
+    "vector"
+  ],
+  "vf": [
+    "simt"
+  ],
+  "asc_sha256": "e73378af144b823cc8954877bee0f5a0e10cdc4378e28afd8d3e706c921b3172"
+}

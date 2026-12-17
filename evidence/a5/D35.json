@@ -9,6 +9,11 @@
     "torch_npu": "2.14.0",
     "tilelang": "0.1.16"
   },
+  "profile": "base",
+  "parameters": {
+    "has_speculative": "True",
+    "has_golden": "False"
+  },
   "config": "((True, False), {})",
   "inputs": {
     "src_sample_positions": [
@@ -232,8 +237,10 @@
       ]
     ]
   },
+  "indirect": [],
   "status": "PASS",
   "checked": [
+    "dst_golden_output",
     "dst_first_token_positions",
     "dst_seqlens_q"
   ],

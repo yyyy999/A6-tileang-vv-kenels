@@ -1,0 +1,69 @@
+{
+  "id": "D14",
+  "name": "convert_kv_index_tl",
+  "source": "601d2b281dc8d31e4acea2b4cda43280e1f653ab6f4a9fb4fa0e17cddf0bfb4e",
+  "environment": {
+    "device": "Ascend950DT_9572",
+    "cores": 56,
+    "torch": "2.14.0+cpu",
+    "torch_npu": "2.14.0",
+    "tilelang": "0.1.16"
+  },
+  "profile": "branch",
+  "parameters": {
+    "s": "1",
+    "k": "64",
+    "n": "4",
+    "block_size": "16"
+  },
+  "config": "((1, 64, 4, 16), {})",
+  "inputs": {
+    "topk_idxs": [
+      "torch.int32",
+      [
+        1,
+        1,
+        64
+      ],
+      [
+        64,
+        64,
+        1
+      ]
+    ],
+    "context_lens": [
+      "torch.int32",
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "block_tables": [
+      "torch.int32",
+      [
+        1,
+        4
+      ],
+      [
+        4,
+        1
+      ]
+    ]
+  },
+  "indirect": [],
+  "status": "PASS",
+  "checked": [
+    "topk_idxs"
+  ],
+  "core": [
+    "vector"
+  ],
+  "vf": [
+    "simt"
+  ],
+  "asc_sha256": "845fc3fb431fd21294b708038d5845ba511dc914238d4558be6fea43ba29047d"
+}

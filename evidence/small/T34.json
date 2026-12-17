@@ -1,0 +1,53 @@
+{
+  "id": "T34",
+  "name": "get_cast_kernel_asc",
+  "source": "530c86f70e7e8c9b872e08b59c08b527d87200aa5dbbf3cd32f4a39a3fcbc9ac",
+  "environment": {
+    "device": "Ascend950DT_9572",
+    "cores": 56,
+    "torch": "2.14.0+cpu",
+    "torch_npu": "2.14.0",
+    "tilelang": "0.1.16"
+  },
+  "profile": "small",
+  "parameters": {
+    "in_dtype": "dtype('float32')",
+    "out_dtype": "dtype('bfloat16')",
+    "stochastic_rounding": "True",
+    "n_hint": "256",
+    "num_vec_cores": "56"
+  },
+  "config": "((dtype('float32'), dtype('bfloat16'), True, 256, 56), {})",
+  "inputs": {
+    "x": [
+      "torch.float32",
+      [
+        256
+      ],
+      [
+        1
+      ]
+    ],
+    "y": [
+      "torch.bfloat16",
+      [
+        256
+      ],
+      [
+        1
+      ]
+    ]
+  },
+  "indirect": [],
+  "status": "PASS",
+  "checked": [
+    "y"
+  ],
+  "core": [
+    "vector"
+  ],
+  "vf": [
+    "simd"
+  ],
+  "asc_sha256": "06996a3c5eca94752cc45800a4e6ea101009f2437cc4a87c27e49c4371c6e1be"
+}

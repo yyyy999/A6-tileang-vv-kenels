@@ -1,0 +1,142 @@
+{
+  "id": "D06",
+  "name": "cp_compress_plan_tl",
+  "source": "dea41eafebe552a6f8573c6a71f7e2366cf0a10989fb88a8961001d4cab6bdca",
+  "environment": {
+    "device": "Ascend950DT_9572",
+    "cores": 56,
+    "torch": "2.14.0+cpu",
+    "torch_npu": "2.14.0",
+    "tilelang": "0.1.16"
+  },
+  "profile": "small",
+  "parameters": {
+    "tail_size": "8",
+    "batch_dtype": "torch.int32",
+    "compress_ratio": "2"
+  },
+  "config": "((8, torch.int32, 2), {})",
+  "inputs": {
+    "cuq": [
+      "torch.int32",
+      [
+        2
+      ],
+      [
+        1
+      ]
+    ],
+    "cuk": [
+      "torch.int32",
+      [
+        2
+      ],
+      [
+        1
+      ]
+    ],
+    "cuc": [
+      "torch.int32",
+      [
+        2
+      ],
+      [
+        1
+      ]
+    ],
+    "mapping": [
+      "torch.int32",
+      [
+        1
+      ],
+      [
+        1
+      ]
+    ],
+    "reverse": [
+      "torch.int32",
+      [
+        2
+      ],
+      [
+        1
+      ]
+    ],
+    "index": [
+      "torch.int32",
+      [
+        2
+      ],
+      [
+        1
+      ]
+    ],
+    "local_index": [
+      "torch.int32",
+      [
+        1
+      ],
+      [
+        1
+      ]
+    ],
+    "batch": [
+      "torch.int32",
+      [
+        1
+      ],
+      [
+        1
+      ]
+    ],
+    "compressed_reverse": [
+      "torch.int32",
+      [
+        1
+      ],
+      [
+        1
+      ]
+    ],
+    "tail_index": [
+      "torch.int32",
+      [
+        2
+      ],
+      [
+        1
+      ]
+    ],
+    "tail_gather": [
+      "torch.int32",
+      [
+        2
+      ],
+      [
+        1
+      ]
+    ],
+    "cu_tail": [
+      "torch.int32",
+      [
+        2
+      ],
+      [
+        1
+      ]
+    ],
+    "rank": 0
+  },
+  "indirect": [],
+  "status": "PASS",
+  "checked": [
+    "cu_tail"
+  ],
+  "core": [
+    "vector"
+  ],
+  "vf": [
+    "simt"
+  ],
+  "asc_sha256": "026bafd65ac645650e4adf78d640cfbe95407216c9f4348eade7f3572be865ea"
+}

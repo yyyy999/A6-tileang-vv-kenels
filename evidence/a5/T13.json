@@ -9,6 +9,12 @@
     "torch_npu": "2.14.0",
     "tilelang": "0.1.16"
   },
+  "profile": "base",
+  "parameters": {
+    "x_dtype": "dtype('bfloat16')",
+    "h_blk": "512",
+    "num_vec_cores": "56"
+  },
   "config": "((512, 56, dtype('bfloat16')), {})",
   "inputs": {
     "0": [
@@ -79,9 +85,105 @@
       ]
     ]
   },
+  "indirect": [
+    [
+      "torch.float32",
+      [
+        64,
+        4
+      ],
+      [
+        4,
+        1
+      ]
+    ],
+    [
+      "torch.float32",
+      [
+        64,
+        4
+      ],
+      [
+        4,
+        1
+      ]
+    ],
+    [
+      "torch.bfloat16",
+      [
+        64,
+        1024
+      ],
+      [
+        1024,
+        1
+      ]
+    ],
+    [
+      "torch.float32",
+      [
+        64,
+        4
+      ],
+      [
+        4,
+        1
+      ]
+    ],
+    [
+      "torch.float32",
+      [
+        64,
+        4,
+        4
+      ],
+      [
+        16,
+        4,
+        1
+      ]
+    ],
+    [
+      "torch.bfloat16",
+      [
+        64,
+        1024
+      ],
+      [
+        1024,
+        1
+      ]
+    ],
+    [
+      "torch.bfloat16",
+      [
+        64,
+        1024
+      ],
+      [
+        1024,
+        1
+      ]
+    ],
+    [
+      "torch.bfloat16",
+      [
+        64,
+        4,
+        1024
+      ],
+      [
+        4096,
+        1024,
+        1
+      ]
+    ]
+  ],
   "status": "PASS",
   "checked": [
-    "ptr5"
+    "ptr5",
+    "ptr7",
+    "ptr6"
   ],
   "core": [
     "vector"

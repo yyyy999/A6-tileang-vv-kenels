@@ -9,6 +9,10 @@
     "torch_npu": "2.14.0",
     "tilelang": "0.1.16"
   },
+  "profile": "base",
+  "parameters": {
+    "max_seqlen_q": "4"
+  },
   "config": "((4,), {})",
   "inputs": {
     "fresh_tokens": [
@@ -79,6 +83,7 @@
       ]
     ]
   },
+  "indirect": [],
   "status": "PASS",
   "checked": [
     "out_input_ids"

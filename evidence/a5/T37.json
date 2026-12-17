@@ -9,6 +9,21 @@
     "torch_npu": "2.14.0",
     "tilelang": "0.1.16"
   },
+  "profile": "base",
+  "parameters": {
+    "with_out_bf16": "True",
+    "with_rstd": "True",
+    "hidden": "1024",
+    "rms_group_size": "1024",
+    "with_weight": "True",
+    "with_residual": "False",
+    "eps": "1e-06",
+    "out_scale": "1.0",
+    "x_dtype": "dtype('bfloat16')",
+    "weight_dtype": "dtype('float32')",
+    "out_config": "CastOutputConfig(torch_dtype=torch.float8_e4m3fn, sf_block=(1, 32), use_tma_aligned_col_major_sf=False, use_packed_ue8m0=False, use_e4m3_sf=False, round_sf=True, clamp_min_value=0.0001)",
+    "num_vec_cores": "56"
+  },
   "config": "((1024, 1024, True, False, 1e-06, 1.0, dtype('bfloat16'), dtype('float32'), CastOutputConfig(torch_dtype=torch.float8_e4m3fn, sf_block=(1, 32), use_tma_aligned_col_major_sf=False, use_packed_ue8m0=False, use_e4m3_sf=False, round_sf=True, clamp_min_value=0.0001), 56, True, True), {})",
   "inputs": {
     "x": [
@@ -110,6 +125,7 @@
       ]
     ]
   },
+  "indirect": [],
   "status": "PASS",
   "checked": [
     "rstd"

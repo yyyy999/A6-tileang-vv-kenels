@@ -1,0 +1,138 @@
+{
+  "id": "D03",
+  "name": "compress_and_update_state_prefill_tl",
+  "source": "7b2e79c72a58b860356ff8af64d7992fac106b1a4ba8cfd65bb9d3befae8a3e3",
+  "environment": {
+    "device": "Ascend950DT_9572",
+    "cores": 56,
+    "torch": "2.14.0+cpu",
+    "torch_npu": "2.14.0",
+    "tilelang": "0.1.16"
+  },
+  "profile": "small",
+  "parameters": {
+    "STAGE": "'both'",
+    "CP_LOCAL": "False",
+    "DIM": "128",
+    "COMPRESS_RATIO": "2",
+    "HAS_INDEX": "False"
+  },
+  "config": "((128, 2, False, 'both', False), {})",
+  "inputs": {
+    "score": [
+      "torch.float32",
+      [
+        2,
+        128
+      ],
+      [
+        128,
+        1
+      ]
+    ],
+    "latent": [
+      "torch.float32",
+      [
+        2,
+        128
+      ],
+      [
+        128,
+        1
+      ]
+    ],
+    "state_cache": [
+      "torch.float32",
+      [
+        1,
+        2,
+        2,
+        128
+      ],
+      [
+        512,
+        256,
+        128,
+        1
+      ]
+    ],
+    "state_block_idx": [
+      "torch.int32",
+      [
+        1
+      ],
+      [
+        1
+      ]
+    ],
+    "compressed_batch_mapping": [
+      "torch.int32",
+      [
+        1
+      ],
+      [
+        1
+      ]
+    ],
+    "cu_seqlens_q": [
+      "torch.int32",
+      [
+        2
+      ],
+      [
+        1
+      ]
+    ],
+    "cu_seqlens_k": [
+      "torch.int32",
+      [
+        2
+      ],
+      [
+        1
+      ]
+    ],
+    "cu_compressed_seqlens_q": [
+      "torch.int32",
+      [
+        2
+      ],
+      [
+        1
+      ]
+    ],
+    "mirror_cp_reverse_index": [
+      "torch.int32",
+      [
+        2
+      ],
+      [
+        1
+      ]
+    ],
+    "kv_compressed": [
+      "torch.bfloat16",
+      [
+        1,
+        128
+      ],
+      [
+        128,
+        1
+      ]
+    ]
+  },
+  "indirect": [],
+  "status": "PASS",
+  "checked": [
+    "kv_compressed"
+  ],
+  "core": [
+    "vector",
+    "vector"
+  ],
+  "vf": [
+    "simd"
+  ],
+  "asc_sha256": "94f56c3fba5ae24c226dd8cfe9d9221738fd8b8a30cc89866dd53ca6e8e7d50b"
+}

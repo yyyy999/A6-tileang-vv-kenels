@@ -9,6 +9,11 @@
     "torch_npu": "2.14.0",
     "tilelang": "0.1.16"
   },
+  "profile": "base",
+  "parameters": {
+    "cp_size": "2",
+    "layout_compress_ratio": "2"
+  },
   "config": "((2, 2), {})",
   "inputs": {
     "cu_seqlens_q": [
@@ -69,9 +74,10 @@
     ],
     "cp_rank": 0
   },
+  "indirect": [],
   "status": "PASS",
   "checked": [
-    "invariant: unique CP slots in range"
+    "yoco_gathered_reverse_index"
   ],
   "core": [
     "vector"

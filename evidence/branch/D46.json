@@ -1,0 +1,165 @@
+{
+  "id": "D46",
+  "name": "store_mtp_info_tl",
+  "source": "0535bdd2d0df7755a938252666cadfbd4e0192c4ea8902bee45b4baa2f0991ce",
+  "environment": {
+    "device": "Ascend950DT_9572",
+    "cores": 56,
+    "torch": "2.14.0+cpu",
+    "torch_npu": "2.14.0",
+    "tilelang": "0.1.16"
+  },
+  "profile": "branch",
+  "parameters": {
+    "mask_stop": "True",
+    "nextn": "1",
+    "vocab_size": "64",
+    "has_index": "True",
+    "has_confidence": "True"
+  },
+  "config": "((1, 64, True, True, True), {})",
+  "inputs": {
+    "write_slots": [
+      "torch.int32",
+      [
+        1
+      ],
+      [
+        1
+      ]
+    ],
+    "token_ids": [
+      "torch.int32",
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "logprobs": [
+      "torch.float32",
+      [
+        1,
+        1,
+        64
+      ],
+      [
+        64,
+        64,
+        1
+      ]
+    ],
+    "logprobs_index": [
+      "torch.int32",
+      [
+        1,
+        1,
+        64
+      ],
+      [
+        64,
+        64,
+        1
+      ]
+    ],
+    "confidence": [
+      "torch.float32",
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "token_ids_pool": [
+      "torch.int32",
+      [
+        2
+      ],
+      [
+        1
+      ]
+    ],
+    "logprobs_pool": [
+      "torch.float32",
+      [
+        2,
+        64
+      ],
+      [
+        64,
+        1
+      ]
+    ],
+    "logprobs_index_pool": [
+      "torch.int32",
+      [
+        2,
+        64
+      ],
+      [
+        64,
+        1
+      ]
+    ],
+    "confidence_pool": [
+      "torch.float32",
+      [
+        2
+      ],
+      [
+        1
+      ]
+    ],
+    "token_ids_cpu": [
+      "torch.int32",
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "confidence_cpu": [
+      "torch.float32",
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "emitted_stop_token": [
+      "torch.bool",
+      [
+        1
+      ],
+      [
+        1
+      ]
+    ]
+  },
+  "indirect": [],
+  "status": "PASS",
+  "checked": [
+    "confidence_cpu",
+    "logprobs_index_pool (slice)",
+    "logprobs_pool (slice)"
+  ],
+  "core": [
+    "vector"
+  ],
+  "vf": [
+    "simt"
+  ],
+  "asc_sha256": "6b864283cf71639bc98cfb65647da1f7bcfcdfb1a17c15c2254707b198e5dca3"
+}

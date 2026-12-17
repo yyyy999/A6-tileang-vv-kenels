@@ -97,17 +97,29 @@ def dimension(expr, dims):
     raise ValueError(ast.dump(expr))
 
 
-def prepare(key, prim):
+def prepare(key, prim, mini=False, alt=False):
+    import small
+
     dims = dict(DIMS)
     if key == "D06":
         dims["n"] = 2
     if key in ("T34", "T45"):
         dims["n"] = 4096
+    scalars = dict(SCALARS)
+    if mini:
+        dims.update(small.dims(key))
+        if key == "D05":
+            scalars["n_seq"] = 1
+        if key == "D42":
+            scalars["n_seq"] = 1
+            scalars["total_q"] = 2
+        if key in ("D43", "D44"):
+            scalars["last_hit_position"] = 1
     args = {}
     keep = []
     for v in prim.params:
         if v not in prim.buffer_map:
-            args[str(v)] = SCALARS.get(str(v), 0)
+            args[str(v)] = scalars.get(str(v), 0)
             continue
         buf = prim.buffer_map[v]
         name = buf.name
@@ -145,7 +157,7 @@ def prepare(key, prim):
             put(name, 1)
     for name in ("probs", "draft_probs"):
         if name in args:
-            put(name, 1 / 4096)
+            put(name, 1 / args[name].shape[-1])
     for name in ("valid_lens", "context_lens"):
         if name in args:
             put(name, 4 if key == "D04" else 64)
@@ -154,7 +166,7 @@ def prepare(key, prim):
             put(name, [0, 4, 8])
     for name in ("cuc", "cu_compressed_seqlens_q", "cu_cq", "cu_seqlens_q_c"):
         if name in args:
-            put(name, [0, 2, 4])
+            put(name, [0, 1] if args[name].numel() == 2 else [0, 2, 4])
     for name in (
         "state_block_idx",
         "slot_mapping",
@@ -171,6 +183,15 @@ def prepare(key, prim):
         if name in args:
             t = args[name]
             put(name, torch.arange(t.numel()).reshape(t.shape) % (2 if name == "remap" else 64))
+    if mini:
+        if key in ("D03", "D30", "D31", "D32"):
+            for name in ("cu_q", "cu_k", "cu_seqlens_q", "cu_seqlens_k"):
+                if name in args:
+                    put(name, [0, 2 if key in ("D03", "D31") else 1])
+        if key == "D03":
+            put("cu_compressed_seqlens_q", [0, 1])
+        if key == "D31":
+            put("cu_cq", [0, 1])
     if key in ("D01", "D02"):
         put("candidate_blocks", torch.arange(4))
     if key == "D02":
@@ -181,19 +202,27 @@ def prepare(key, prim):
     if key == "D36":
         args["probs"].zero_()
         args["probs"][:, 17] = 1.0
-    if key == "D03":
+    if key == "D03" and not mini:
         put("compressed_batch_mapping", [0, 0, 1, 1])
     if key == "D05":
         put("seqlens_q", 1)
         put("seqlens_k", 8)
     if key == "D06":
-        put("mapping", [0, 0, 1, 1])
+        if mini:
+            put("cuq", [0, 2])
+            put("cuk", [0, 2])
+        put("mapping", [0] if mini else [0, 0, 1, 1])
         for name in ("reverse", "index", "compressed_reverse"):
             put(name, torch.arange(args[name].numel()))
-    if key == "D09":
+    if key == "D09" and mini:
+        put("src_golden_tokens", 5)
+        put("padding_golden_tokens", 7)
+    elif key == "D09":
         put("src_golden_tokens", [5, 6])
         put("padding_golden_tokens", [7, 8])
-    if key in ("D12", "D13"):
+    if mini and key == "D13":
+        put("indices", -1)
+    if not mini and key in ("D12", "D13"):
         put("expert_order", torch.arange(16) % 8)
         put("occupancy", [[1, 0, 0, 0], [0, 1, 0, 0]])
         if key == "D12":
@@ -205,61 +234,68 @@ def prepare(key, prim):
     if key == "D15":
         put("top_k", 16)
     if key == "D17":
-        put("X", torch.arange(128))
+        put("X", torch.arange(args["X"].shape[1]))
     if key in ("D18", "D19", "D33", "D34"):
-        put("seqlens_q", 4)
-        put("cu_seqlens_q", [4, 8])
+        length = 1 if mini and key in ("D33", "D34") else 4
+        put("seqlens_q", length)
+        put("cu_seqlens_q", [length] if mini else [4, 8])
     if key in ("D33", "D34"):
-        put("block_tables_offsets", [0, 8, 16])
+        put("block_tables_offsets", [0, 8] if mini else [0, 8, 16])
     if key == "D34":
-        put("seqlens_k", 4)
+        put("seqlens_k", 1 if mini else 4)
     if key == "D18":
         put("lookup_table", torch.arange(128))
-        put("prev_sampled_token_ids", [1, 5])
-        put("prev_predict_token_ids", [[2, 3, 4], [6, 7, 8]])
+        put("prev_sampled_token_ids", [1] if mini else [1, 5])
+        put("prev_predict_token_ids", [[2, 3, 4]] if mini else [[2, 3, 4], [6, 7, 8]])
     if key == "D20":
         put("kv_index_offset_len", [0, 8])
     if key in ("D21", "D40", "D41"):
-        put("ftp", [0, 4])
+        put("ftp", [0] if mini else [0, 4])
         if "last_valid_offset" in args:
             put("last_valid_offset", 3)
         if "row_to_req" in args:
-            put("row_to_req", torch.arange(8) // 4)
+            put("row_to_req", torch.arange(dims["total_q"]) // 4)
     if key == "D40":
         put("golden", -1)
-        put("candidate_token_ids", torch.arange(1, 9))
+        put("candidate_token_ids", torch.arange(1, 1 + dims["total_q"]))
     if key == "D41":
-        put("effective_token_ids", torch.arange(1, 9))
+        put("effective_token_ids", torch.arange(1, 1 + dims["total_q"]))
         put("seqlen_q", 4)
         put("is_final_input", True)
     if key == "D22":
-        put("image_token_offset", torch.arange(1, 65))
-        put("image_pad_token_ids", [1001, 1002])
+        put("image_token_offset", torch.arange(1, 1 + dims["num_tokens"]))
+        put("image_pad_token_ids", [1001] if mini else [1001, 1002])
     if key in ("D23", "D24", "D25"):
-        put("images_spatial_crop", [2, 2])
+        put("images_spatial_crop", [1, 1] if mini and key != "D24" else [2, 2])
         if key == "D24":
             put("cu_seqlen_downsp", [0, 1])
             put("cu_seqlen", [0, 4])
         else:
-            put("cu_seqlens_vit", [0, 4])
+            put("cu_seqlens_vit", [0, 1] if mini else [0, 4])
         if key == "D23":
-            put("cu_raw_bytes", [0, 28 * 28 * 3])
-            put("image_real_sizes", [28, 28])
+            put("cu_raw_bytes", [0, dims["total_raw_bytes"]])
+            put("image_real_sizes", [14, 14] if mini else [28, 28])
             put("image_raw_concat", 127)
     if key == "D27":
-        put("load_segments", [0, 0, 64, 0])
+        put("load_segments", [0, 0, dims["total_k"], 0])
         put("kv_cache_sf", 127)
-    if key == "D29":
+    if mini and key in ("D28", "D29"):
+        put("cu_seqlens_q", [0, 4])
+        put("cu_seqlens_k", [0, 4])
+        if key == "D29":
+            put("cu_seqlens_q_c", [0, 2])
+            put("cu_lens", [[0, 4], [0, 2], [0, 2]])
+    elif key == "D29":
         put("cu_lens", [[0, 4, 8], [0, 2, 4], [0, 2, 4]])
     if key in ("D30", "D31"):
-        put("seq_info", [[0, 1, 0], [0, 1, 1]])
+        put("seq_info", [[0, 1, 0]] if mini else [[0, 1, 0], [0, 1, 1]])
     if key == "D32":
-        put("tokens", torch.arange(12) + 1)
+        put("tokens", torch.arange(dims["ntokens"]) + 1)
     if key == "D33":
-        put("block_tables_in", torch.arange(16))
+        put("block_tables_in", torch.arange(dims["total_blocks"]))
     if key == "D35":
-        put("src_seqlens_q", 4)
-        put("src_first_token_positions", [0, 4])
+        put("src_seqlens_q", 1 if mini else 4)
+        put("src_first_token_positions", [0] if mini else [0, 4])
     if key == "D38":
         put("key", torch.arange(64))
         put("query", 7)
@@ -269,7 +305,7 @@ def prepare(key, prim):
     if key in ("D43", "D44"):
         put("state_cache" if key == "D43" else "state_tensor", 37)
     if key == "D46":
-        put("write_slots", [1, 2])
+        put("write_slots", [1] if mini else [1, 2])
     if key == "D47":
         put("bitmask", 0x55555555)
     if key in ("D49", "D50"):
@@ -288,26 +324,29 @@ def prepare(key, prim):
     if key == "T29":
         put("topk_idx", torch.arange(4))
     if key == "T33":
-        put("weight_infos", [1024, 1024, 1])
+        size = 64 if mini else 1024
+        put("weight_infos", [size, size, 1])
         keep = [
-            torch.ones((32, 32), device="npu"),
-            torch.zeros((16, 1024), dtype=torch.int16, device="npu"),
-            torch.zeros((16, 1024), dtype=torch.int16, device="npu"),
+            torch.ones((size // 32, size // 32), device="npu"),
+            torch.zeros((size // 64, size), dtype=torch.int16, device="npu"),
+            torch.zeros((size // 64, size), dtype=torch.int16, device="npu"),
         ]
         put("ptrs", [b.data_ptr() for b in keep])
     if key in ("T43", "T44"):
-        put("psum_num_tokens_per_expert", [128, 128, 128, 128])
+        put("psum_num_tokens_per_expert", [1] if mini else [128, 128, 128, 128])
     if key == "D14":
         put("topk_idxs", torch.arange(64))
-        put("block_tables", torch.arange(128).flip(0))
+        put("block_tables", torch.arange(4 if mini else 128).flip(0))
     if key == "D19":
-        put("prev_sampled_token_ids", [1, 5])
-        put("prev_predict_token_ids", [[2, 3, 4], [6, 7, 8]])
+        put("prev_sampled_token_ids", [1] if mini else [1, 5])
+        put("prev_predict_token_ids", [[2, 3, 4]] if mini else [[2, 3, 4], [6, 7, 8]])
     if key == "D26":
         put("kv_index", torch.arange(64))
         put("kv_ca_index", torch.arange(64) - 1)
     if key == "D48":
         args["logprobs"] = torch.log_softmax(args["logprobs"], dim=1)
+    if alt:
+        small.alternate_inputs(key, args)
     data = {n: v.to("npu") if isinstance(v, torch.Tensor) else v for n, v in args.items()}
     if key == "D02":
         padded = torch.zeros((dims["num_rows"], 8), dtype=torch.int32, device="npu")

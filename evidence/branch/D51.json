@@ -1,0 +1,92 @@
+{
+  "id": "D51",
+  "name": "update_eplb_step_tl",
+  "source": "ad7f9509a0069191ee977744a9313e46ee3854a3cc14856af0aabaecbf3460ae",
+  "environment": {
+    "device": "Ascend950DT_9572",
+    "cores": 56,
+    "torch": "2.14.0+cpu",
+    "torch_npu": "2.14.0",
+    "tilelang": "0.1.16"
+  },
+  "profile": "branch",
+  "parameters": {
+    "num_layers": "1",
+    "num_experts": "1",
+    "window_size": "2",
+    "stat_interval": "2",
+    "update_window": "False"
+  },
+  "config": "((1, 1, 2, 2, False), {})",
+  "inputs": {
+    "expert_count": [
+      "torch.int32",
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "expert_count_window": [
+      "torch.int32",
+      [
+        2,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1
+      ]
+    ],
+    "expert_count_window_index": [
+      "torch.int64",
+      [
+        1
+      ],
+      [
+        1
+      ]
+    ],
+    "local_tokens_per_step": [
+      "torch.int64",
+      [
+        2,
+        1
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "load_balance_stat_index": [
+      "torch.int64",
+      [
+        1
+      ],
+      [
+        1
+      ]
+    ]
+  },
+  "indirect": [],
+  "status": "PASS",
+  "checked": [
+    "expert_count",
+    "expert_count_window (slice)",
+    "expert_count_window_index",
+    "load_balance_stat_index",
+    "local_tokens_per_step (slice)"
+  ],
+  "core": [
+    "vector"
+  ],
+  "vf": [
+    "simt"
+  ],
+  "asc_sha256": "bda8d01e646a2ed36291889bea5576d47a8d9729a159fa478adb248d0cfa34fc"
+}

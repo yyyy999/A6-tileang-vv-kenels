@@ -9,6 +9,22 @@
     "torch_npu": "2.14.0",
     "tilelang": "0.1.16"
   },
+  "profile": "base",
+  "parameters": {
+    "num_topk": "4",
+    "num_routed_experts": "128",
+    "num_shared_experts": "0",
+    "num_duplicate_experts": "1",
+    "mask_exists": "False",
+    "fix_routing_mask_exists": "False",
+    "unmapped_topk_idx_exists": "False",
+    "to_physical_map_exists": "False",
+    "bias_exists": "False",
+    "image_token_mask_exists": "False",
+    "force_random_exists": "False",
+    "scores_exists": "False",
+    "num_vec_cores": "56"
+  },
   "config": "((4, 128, 0, 1, False, False, False, False, False, False, False, False, 56), {})",
   "inputs": {
     "logits": [
@@ -144,6 +160,7 @@
     "routed_scaling_factor": 1.0,
     "ep_rank": 0
   },
+  "indirect": [],
   "status": "PASS",
   "checked": [
     "topk_idx (set)"
@@ -155,5 +172,5 @@
     "simd",
     "simt"
   ],
-  "asc_sha256": "5652cd700569256617cba8392e46f87d400b2eb306bd7c313092240730261ada"
+  "asc_sha256": "a853be92a0ed47fd48aed0db29e72f525fa7a63463a3b9411c92ab60d3f483c0"
 }

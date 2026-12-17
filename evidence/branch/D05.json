@@ -1,0 +1,68 @@
+{
+  "id": "D05",
+  "name": "compute_seqlens_k_zos_tl",
+  "source": "a424cd41a10d39a004cbb4cbb6841094e87aca7371d5842e0ac15695caa3e93a",
+  "environment": {
+    "device": "Ascend950DT_9572",
+    "cores": 56,
+    "torch": "2.14.0+cpu",
+    "torch_npu": "2.14.0",
+    "tilelang": "0.1.16"
+  },
+  "profile": "branch",
+  "parameters": {
+    "nextn": "2"
+  },
+  "config": "((2,), {})",
+  "inputs": {
+    "seqlens_k": [
+      "torch.int32",
+      [
+        1
+      ],
+      [
+        1
+      ]
+    ],
+    "seqlens_q": [
+      "torch.int32",
+      [
+        1
+      ],
+      [
+        1
+      ]
+    ],
+    "remap": [
+      "torch.int32",
+      [
+        1
+      ],
+      [
+        1
+      ]
+    ],
+    "prev_num_accepted_tokens": [
+      "torch.int32",
+      [
+        1
+      ],
+      [
+        1
+      ]
+    ],
+    "n_seq": 1
+  },
+  "indirect": [],
+  "status": "PASS",
+  "checked": [
+    "seqlens_k (slice)"
+  ],
+  "core": [
+    "vector"
+  ],
+  "vf": [
+    "simt"
+  ],
+  "asc_sha256": "cfc27f211b97dd8971e601ab98732c7f9c2b9b6c074bd151078ff2458e95ef99"
+}

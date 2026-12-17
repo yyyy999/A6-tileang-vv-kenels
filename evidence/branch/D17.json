@@ -1,0 +1,65 @@
+{
+  "id": "D17",
+  "name": "gather_tl",
+  "source": "7edbe3cac06465559c5e077af1a35e82f29fcd23cf38ef3813a535ac16747515",
+  "environment": {
+    "device": "Ascend950DT_9572",
+    "cores": 56,
+    "torch": "2.14.0+cpu",
+    "torch_npu": "2.14.0",
+    "tilelang": "0.1.16"
+  },
+  "profile": "branch",
+  "parameters": {
+    "D": "8",
+    "dtype": "torch.int8",
+    "index_dtype": "torch.int32",
+    "x_stride": "8"
+  },
+  "config": "((8, torch.int8, torch.int32, 8), {})",
+  "inputs": {
+    "X": [
+      "torch.int8",
+      [
+        1,
+        8
+      ],
+      [
+        8,
+        1
+      ]
+    ],
+    "INDEX": [
+      "torch.int32",
+      [
+        1
+      ],
+      [
+        1
+      ]
+    ],
+    "Y": [
+      "torch.int8",
+      [
+        1,
+        8
+      ],
+      [
+        8,
+        1
+      ]
+    ]
+  },
+  "indirect": [],
+  "status": "PASS",
+  "checked": [
+    "Y"
+  ],
+  "core": [
+    "vector"
+  ],
+  "vf": [
+    "simt"
+  ],
+  "asc_sha256": "7764430be6763456cb794a191ae8b4ef769e282f2d40e738d1db0c88cdd6fb36"
+}

@@ -9,6 +9,11 @@
     "torch_npu": "2.14.0",
     "tilelang": "0.1.16"
   },
+  "profile": "base",
+  "parameters": {
+    "window_size": "128",
+    "swa_block_size": "64"
+  },
   "config": "((128, 64), {})",
   "inputs": {
     "cu_q": [
@@ -79,6 +84,7 @@
       ]
     ]
   },
+  "indirect": [],
   "status": "PASS",
   "checked": [
     "positions"

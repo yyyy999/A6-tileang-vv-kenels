@@ -1,0 +1,82 @@
+{
+  "id": "T21",
+  "name": "mhc_pre_apply_mix_bwd_asc",
+  "source": "a9d08c2b2809a830b03addc2debab954241f7cf23a5865ccc70115cda4e48ac6",
+  "environment": {
+    "device": "Ascend950DT_9572",
+    "cores": 56,
+    "torch": "2.14.0+cpu",
+    "torch_npu": "2.14.0",
+    "tilelang": "0.1.16"
+  },
+  "profile": "small",
+  "parameters": {
+    "x_dtype": "dtype('bfloat16')",
+    "h_blk": "128",
+    "num_stages": "2",
+    "num_vec_cores": "56"
+  },
+  "config": "((128, 2, 56, dtype('bfloat16')), {})",
+  "inputs": {
+    "0": [
+      "torch.bfloat16",
+      [
+        1,
+        128
+      ],
+      [
+        128,
+        1
+      ]
+    ],
+    "1": [
+      "torch.bfloat16",
+      [
+        1,
+        4,
+        128
+      ],
+      [
+        512,
+        128,
+        1
+      ]
+    ],
+    "2": [
+      "torch.float32",
+      [
+        1,
+        4
+      ],
+      [
+        4,
+        1
+      ]
+    ],
+    "3": [
+      "torch.bfloat16",
+      [
+        1,
+        4,
+        128
+      ],
+      [
+        512,
+        128,
+        1
+      ]
+    ]
+  },
+  "indirect": [],
+  "status": "PASS",
+  "checked": [
+    "3"
+  ],
+  "core": [
+    "vector"
+  ],
+  "vf": [
+    "simd"
+  ],
+  "asc_sha256": "80e01132a7aab498e35beb045a7aa544330dc3d6c77dc1a68c78dba008bd4ee9"
+}

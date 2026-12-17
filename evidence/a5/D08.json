@@ -9,6 +9,11 @@
     "torch_npu": "2.14.0",
     "tilelang": "0.1.16"
   },
+  "profile": "base",
+  "parameters": {
+    "n_embed": "1024",
+    "hc_mult": "4"
+  },
   "config": "((1024, 4), {})",
   "inputs": {
     "x": [
@@ -36,6 +41,7 @@
       ]
     ]
   },
+  "indirect": [],
   "status": "PASS",
   "checked": [
     "out"

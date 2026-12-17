@@ -9,6 +9,11 @@
     "torch_npu": "2.14.0",
     "tilelang": "0.1.16"
   },
+  "profile": "base",
+  "parameters": {
+    "has_driver_inputs": "True",
+    "has_emitted_stop_token": "False"
+  },
   "config": "((True, False), {})",
   "inputs": {
     "src_first_token_positions": [
@@ -282,6 +287,7 @@
       ]
     ]
   },
+  "indirect": [],
   "status": "PASS",
   "checked": [
     "dst_golden_tokens"

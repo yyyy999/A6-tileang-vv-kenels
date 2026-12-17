@@ -1,0 +1,67 @@
+{
+  "id": "T35",
+  "name": "get_cast_back_kernel_asc",
+  "source": "b8d607625fdb41cce34466616ce9a78c0b9d366db9d2364eb200b4f636e764b4",
+  "environment": {
+    "device": "Ascend950DT_9572",
+    "cores": 56,
+    "torch": "2.14.0+cpu",
+    "torch_npu": "2.14.0",
+    "tilelang": "0.1.16"
+  },
+  "profile": "small",
+  "parameters": {
+    "hidden": "128",
+    "in_config": "CastInputConfig(torch_dtype=torch.float8_e4m3fn, sf_block=(1, 32), use_tma_aligned_col_major_sf=False, use_packed_ue8m0=False, use_e4m3_sf=False)",
+    "out_dtype": "dtype('bfloat16')",
+    "num_vec_cores": "56"
+  },
+  "config": "((128, CastInputConfig(torch_dtype=torch.float8_e4m3fn, sf_block=(1, 32), use_tma_aligned_col_major_sf=False, use_packed_ue8m0=False, use_e4m3_sf=False), dtype('bfloat16'), 56), {})",
+  "inputs": {
+    "x": [
+      "torch.float8_e4m3fn",
+      [
+        1,
+        128
+      ],
+      [
+        128,
+        1
+      ]
+    ],
+    "x_sf": [
+      "torch.float32",
+      [
+        1,
+        4
+      ],
+      [
+        4,
+        1
+      ]
+    ],
+    "out": [
+      "torch.bfloat16",
+      [
+        1,
+        128
+      ],
+      [
+        128,
+        1
+      ]
+    ]
+  },
+  "indirect": [],
+  "status": "PASS",
+  "checked": [
+    "out"
+  ],
+  "core": [
+    "vector"
+  ],
+  "vf": [
+    "simd"
+  ],
+  "asc_sha256": "6d7c5ddf1bf29503c62e41862ea95fd65a4dd97ee9cae12a68701f046cae4e9b"
+}

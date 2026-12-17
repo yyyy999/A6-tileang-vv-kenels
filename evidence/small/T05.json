@@ -1,0 +1,70 @@
+{
+  "id": "T05",
+  "name": "get_engram_sinkhorn_momentum_kernel_asc",
+  "source": "e33c0d59c6af6ffc9fa7a9608091ea25ae4990b80b768c42de0431d2538adde5",
+  "environment": {
+    "device": "Ascend950DT_9572",
+    "cores": 56,
+    "torch": "2.14.0+cpu",
+    "torch_npu": "2.14.0",
+    "tilelang": "0.1.16"
+  },
+  "profile": "small",
+  "parameters": {
+    "grad_dtype": "dtype('float32')",
+    "momentum_dtype": "dtype('float32')",
+    "nesterov": "False",
+    "beta1": "0.9",
+    "alignment": "128",
+    "num_vec_cores": "56"
+  },
+  "config": "((dtype('float32'), dtype('float32'), False, 0.9, 128, 56), {})",
+  "inputs": {
+    "grad": [
+      "torch.float32",
+      [
+        1,
+        128
+      ],
+      [
+        128,
+        1
+      ]
+    ],
+    "momentum_buffer": [
+      "torch.float32",
+      [
+        1,
+        128
+      ],
+      [
+        128,
+        1
+      ]
+    ],
+    "sinkhorn_input": [
+      "torch.float32",
+      [
+        1,
+        128
+      ],
+      [
+        128,
+        1
+      ]
+    ]
+  },
+  "indirect": [],
+  "status": "PASS",
+  "checked": [
+    "momentum_buffer",
+    "sinkhorn_input"
+  ],
+  "core": [
+    "vector"
+  ],
+  "vf": [
+    "simd"
+  ],
+  "asc_sha256": "33ba524fcb370948f5545cdcf9411ec61b01aade547f4d1423b74e88db95f07a"
+}

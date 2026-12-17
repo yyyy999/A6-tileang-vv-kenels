@@ -9,6 +9,21 @@
     "torch_npu": "2.14.0",
     "tilelang": "0.1.16"
   },
+  "profile": "base",
+  "parameters": {
+    "hidden_size": "2048",
+    "eps": "1e-06",
+    "scalar": "1.0",
+    "clamp_value": "1e-06",
+    "hc_mult": "4",
+    "save_for_backward": "True",
+    "has_image_token_mask": "False",
+    "has_value_norm": "False",
+    "x_dtype": "dtype('bfloat16')",
+    "wv_dtype": "dtype('bfloat16')",
+    "inplace": "False",
+    "num_vec_cores": "56"
+  },
   "config": "((2048, 1e-06, 1.0, 1e-06, 4, True, False, False, dtype('bfloat16'), dtype('bfloat16'), False, 56), {})",
   "inputs": {
     "hidden_states": [
@@ -124,6 +139,7 @@
       ]
     ]
   },
+  "indirect": [],
   "status": "PASS",
   "checked": [
     "rstd_x"

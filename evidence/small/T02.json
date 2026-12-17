@@ -1,0 +1,154 @@
+{
+  "id": "T02",
+  "name": "get_engram_gate_fwd_kernel_asc",
+  "source": "049679cf978210c8e2457be502ae1715207ba524307b2f0b7b93cb65fc3c4d2e",
+  "environment": {
+    "device": "Ascend950DT_9572",
+    "cores": 56,
+    "torch": "2.14.0+cpu",
+    "torch_npu": "2.14.0",
+    "tilelang": "0.1.16"
+  },
+  "profile": "small",
+  "parameters": {
+    "hidden_size": "128",
+    "eps": "1e-06",
+    "scalar": "1.0",
+    "clamp_value": "1e-06",
+    "hc_mult": "4",
+    "save_for_backward": "True",
+    "has_image_token_mask": "False",
+    "has_value_norm": "False",
+    "x_dtype": "dtype('bfloat16')",
+    "wv_dtype": "dtype('bfloat16')",
+    "inplace": "False",
+    "num_vec_cores": "56"
+  },
+  "config": "((128, 1e-06, 1.0, 1e-06, 4, True, False, False, dtype('bfloat16'), dtype('bfloat16'), False, 56), {})",
+  "inputs": {
+    "hidden_states": [
+      "torch.bfloat16",
+      [
+        1,
+        4,
+        128
+      ],
+      [
+        512,
+        128,
+        1
+      ]
+    ],
+    "kv": [
+      "torch.bfloat16",
+      [
+        1,
+        5,
+        128
+      ],
+      [
+        640,
+        128,
+        1
+      ]
+    ],
+    "weight_xk_fused": [
+      "torch.float32",
+      [
+        4,
+        128
+      ],
+      [
+        128,
+        1
+      ]
+    ],
+    "weight_value": [
+      "torch.bfloat16",
+      [
+        128
+      ],
+      [
+        1
+      ]
+    ],
+    "image_token_mask": [
+      "torch.bool",
+      [
+        1
+      ],
+      [
+        1
+      ]
+    ],
+    "output_target": [
+      "torch.bfloat16",
+      [
+        1,
+        4,
+        128
+      ],
+      [
+        512,
+        128,
+        1
+      ]
+    ],
+    "dot_out": [
+      "torch.float32",
+      [
+        1,
+        4
+      ],
+      [
+        4,
+        1
+      ]
+    ],
+    "gate_score": [
+      "torch.float32",
+      [
+        1,
+        4
+      ],
+      [
+        4,
+        1
+      ]
+    ],
+    "rstd_x": [
+      "torch.float32",
+      [
+        1,
+        4
+      ],
+      [
+        4,
+        1
+      ]
+    ],
+    "rstd_kv": [
+      "torch.float32",
+      [
+        1,
+        4
+      ],
+      [
+        4,
+        1
+      ]
+    ]
+  },
+  "indirect": [],
+  "status": "PASS",
+  "checked": [
+    "rstd_x"
+  ],
+  "core": [
+    "vector"
+  ],
+  "vf": [
+    "simd"
+  ],
+  "asc_sha256": "9fb08e597d9cf9e6dd29281c878fb7c32a0cae60bda8401b5a4722438b35003c"
+}

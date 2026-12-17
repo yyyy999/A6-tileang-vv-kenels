@@ -9,6 +9,14 @@
     "torch_npu": "2.14.0",
     "tilelang": "0.1.16"
   },
+  "profile": "base",
+  "parameters": {
+    "in_dtype": "dtype('float32')",
+    "out_dtype": "dtype('bfloat16')",
+    "stochastic_rounding": "True",
+    "n_hint": "256",
+    "num_vec_cores": "56"
+  },
   "config": "((dtype('float32'), dtype('bfloat16'), True, 256, 56), {})",
   "inputs": {
     "x": [
@@ -30,6 +38,7 @@
       ]
     ]
   },
+  "indirect": [],
   "status": "PASS",
   "checked": [
     "y"

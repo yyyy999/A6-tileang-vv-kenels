@@ -9,6 +9,12 @@
     "torch_npu": "2.14.0",
     "tilelang": "0.1.16"
   },
+  "profile": "base",
+  "parameters": {
+    "mode": "'by_key'",
+    "value_dtype": "torch.float32",
+    "force_topk": "64"
+  },
   "config": "((64,), {})",
   "inputs": {
     "key": [
@@ -56,6 +62,7 @@
       ]
     ]
   },
+  "indirect": [],
   "status": "PASS",
   "checked": [
     "out"

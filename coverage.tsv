@@ -1,0 +1,100 @@
+ID	选型依据与限制	分支与补测重点
+D00	一行，保留 64 个分数和强制入选的最后一块，避免只有正无穷	块宽 8/16，空行，跨 16384 长行
+D01	一行四个候选块，整块合计 64	负候选、末块不足、重复块
+D02	一行 16 个索引，候选逻辑宽 4、行距 8，两个 stride 都须为 8 的倍数	有无偏移，负索引、越界 slot、负块号
+D03	一个二合一压缩组，一个状态槽，DIM 保持 128	比例 1/2，both/compute/store，HAS_INDEX 和 CP_LOCAL 互斥，CP_LOCAL 限 compute 且比例 2
+D04	单请求，context=4 保留位置 3 和前序 cache	比例 1/2，成组与未成组，环形回绕
+D05	单个有效序列，保留 nextn=2	remap 命中与 -1、不同接受长度
+D06	一序列，两行压成一行，尾长 2	本地与远端、尾部截断、无效 index
+D07	一行，total_dim 必须按 64 对齐	Markov 拼接由 rank>0 决定，temperature 改变
+D08	一行，n_embed 正值按 128 对齐	hc_mult=1 与多路求均值
+D09	源请求和 padding 各一，保留两种复制	驱动输入、停止标志、无 padding
+D10	一步一层，保留两个专家计算次大值	并列最大、多个 step_chunks、最后一块不足
+D11	一层一专家加一个冗余位置	多个 chunk 累加、并列、round_index 非零
+D12	五个正参数全 1，唯一 rank 未满	补充两 rank 一满一空，steps=2049 触发下一 chunk
+D13	五个正参数全 1，唯一 rank 写入 slot 0	补充同分选最小 rank，steps=1025 才走非首 chunk
+D14	单序列一行，保留 64 线程和 4 个物理块	k 为 2 的幂，超出 context 的位置输出 -1
+D15	一行，vocab 为 64 正倍数，保留 top_k=16	采样开关、拒绝采样依赖采样、外部概率质量、token 映射、位置偏移、top_p
+D16	单 batch 单头，head_dim 限 128 或 512，rotary_dim=64	归一化、RoPE 排列与共轭、BF16 返回阶段、FP4/FP8、写 cache、流水与布局需联动
+D17	单输入行单索引，保留 128 字节 MTE 路径	补充 8 字节短行，另测 4/2/1 字节打包和负索引
+D18	一个请求含采样 token 与三步预测，保留三元组	新旧请求、跨历史窗口、图像哨兵
+D19	一个请求四步，覆盖首 token 与预测 token	remap 命中与 fresh_tokens
+D20	一行，一个物理块，8 个有效位置	块表开关、直接索引、无表非零块长和非二次幂取模
+D21	一个有效请求，四个连续位置	有效掩码、强制随机、ftp<0 padding
+D22	一个图像 token，一个 pad ID，offset 从 1 开始	纯图像、pad 替换、文本保持、混合批次
+D23	一个 14×14 RGB patch	边缘补色、非方图、mean/std
+D24	一个输出需要 2×2 输入，保留降采样	do_downsample、不同 dtype、多个图片偏移
+D25	一张图一个位置	二维坐标跨行、图片边界
+D26	一行，两段 64 列输出共享 stride=128	-1 保持、合法索引加偏移、跨块
+D27	一个 segment 仅载入一行，保留 V41 页格式	空页 -1、页内偏移、FP4/FP8、索引批次 1/4
+D28	一个请求 4 个 token，保留双 rank 镜像和比例 2	布局比 1/2、压缩比例列表、其他 rank、非整除
+D29	单请求两个压缩位置，保留双 rank 和 padding	布局比 1/2、其他 rank、跨序列边界
+D30	单序列单位置	滑窗起点、跨块、非零历史
+D31	两个 token 产生一个压缩位置	跨页、非零历史、压缩比例
+D32	单查询，三元组必须带两个历史 token	图像哨兵、负查询、跨请求
+D33	单请求一行，8 个 int32 块号	仅搬运，变长复制、尾部 padding
+D34	单请求单步，保留 dense 比例 2 和块表	负载均衡、占位、dense/sparse 组合、位置满足压缩边界
+D35	单请求单 token	推测输入与 golden 开关、padding 请求、验证行
+D36	一行 64 词，保留确定性非零 token 17	普通与 nextn、seed/rng、debug_config、概率边界
+D37	一行 64 词，目标与草稿相同	外部质量开关，非零质量、虚拟 token、拒绝重采样、seed/rng
+D38	单查询，force_topk 正倍数 64	by_key/by_index、缺失、越界、整数值
+D39	单行单池，保留整向量 64 个候选	相同与重排、缺失、词表外质量
+D40	单请求四步，保留接受序列	置信度、首次拒绝、golden 覆盖
+D41	单请求四步，topk 保持行距 8	置信度、草稿 logprobs、较小概率和、停止 token
+D42	单序列，预算 2，nextn=2	预算饱和、不足、remap 失效
+D43	两种块长和层数均 1，层 stride 按 32 字节对齐	仅搬运，cache 到 tensor，跨环形边界
+D44	两种块长和层数均 1，层 stride 按 32 字节对齐	仅搬运，tensor 到 cache，跨环形边界
+D45	一个有效 slot，保留 V41 页和 512 维	simt_store 开关、scatter 4/8、SWA 尾部及 rank 顺序、FP4/FP8
+D46	单请求单步，槽 0 保留，写槽 1	索引、置信度、停止掩码，slot=0 跳过
+D47	单行 64 词，需要两个 32 位掩码字	row_mask 开关，整行放行或屏蔽
+D48	一行，vocab 为 64 正倍数	相等概率、非零 sample_results、多向量累加
+D49	单行保留两段区间和 -1 填充	空段、刚好填满、跨向量
+D50	单行保留两段区间、反向表及填充	有效与无效 reverse_index、SWA 边界
+D51	单层单专家，两个计数周期均为 2 以观察递增	更新窗口开关、下标回绕、跨 32 个专家
+T00	128 是较窄 blk_d，保留四头	128/256 分块，BF16/FP32
+T01	单 token，固定四头，hidden 为 128 倍数	图像掩码、value norm、输入和权重类型
+T02	单 token，四头，hidden 按 128 对齐	保存反向数据和原地互斥，图像掩码、value norm、分头策略
+T03	单个部分和，四头，hidden 按 128 对齐	value 梯度、多个部分和、dtype、偶数核限制
+T04	单 token，保留三元组和两级词表	图像 mask 返回 -1、倒数加速、非零 token 取模
+T05	单行，alignment 取允许的 128/256 中较小者	Nesterov、梯度和动量类型
+T06	一行，最小两个 64 元素累加段	128/256、完整批次和行尾
+T07	一个部分和，head_dim=128	多部分和、两路或四路累加
+T08	单行，head_dim=128	两路或四路累加、alpha、零范数
+T09	四路广播，128 个 BF16 为一个寄存器	BF16/FP32、跨 hidden 分块
+T10	四路归约，保留 BF16 向量块	BF16/FP32、不同展开倍数
+T11	保留原 64 行 tile，缩小实际 token 数	边界判断、不同 mhc_mult
+T12	保留每核梯度缓冲，缩小实际 token 数	有效与尾部线程、多 token 归约
+T13	一层重算，保留输入与重算输出的指针表	多层循环、BF16/FP32、分块
+T14	hidden_block 须为 128 倍数且整除 hidden	多个分块、流水深度
+T15	保留 24 路和单个 128 列块	梯度累加、跨块，512 列失败见 NOTES
+T16	保留两路 split 和 24 列，tile=8 满足 24×8 是 64 的倍数 的对齐要求	单 RMS 组，各 split_chunk、尾块
+T17	单 RMS 组，24 列映射 32 lanes	列尾掩码、组大小、平方和为零
+T18	四路混合，单个 128 列块	BF16/FP32、多 hidden 块
+T19	四路混合，保留四个返回值	BF16/FP32、多个分块、梯度归约
+T20	四路乘加，单个 128 列块	不同 dtype、多个分块
+T21	保留原非零残差梯度的累加	不同 dtype、分块和流水
+T22	保留 16 行编译 tile，逻辑 token 单独缩小，h_blk=256，两个 split	8 行 tile 曾精度失败，另测 split 数、Sinkhorn 次数和类型
+T23	通用四路，保留 24 列与 4/4/16 分段	通用 mhc、dtype 和尾块，对照 T24
+T24	专用四路，保留 24 列输入	SIMD 完整 tile 和尾部，对照 T23
+T25	通用四路，保留已验证的 tile=8	其他 tile 失败见 NOTES，另测不同 mhc
+T26	专用四路，保留每核梯度缓冲	尾部掩码和多 tile 累加，对照 T25
+T27	保留 4×4 矩阵，tile=4	不同迭代次数、整块和尾块
+T28	保留 4×4 矩阵，tile=8	不同迭代次数、尾块、反向重放
+T29	单 token 单序列，保留 top4 和选中外的专家	aux 梯度开关、mask、不同缩放
+T30	单 token 保留 128 专家选 4	掩码、强制随机与固定路由、bias、图像、逻辑物理映射、共享和重复专家、scores
+T31	单行保留 top4，使归一化非平凡	不同 topk、极小分母、尾行
+T32	单行保留两个 64 列向量用于比较	专家尾部、多组归约、并列分数
+T33	一组权重，32×32 一格，双字节配对打包	完整与尾块、多权重多组、非法 scale 断言
+T34	n 必须是 n_hint 的倍数，保留 n_hint=256	源码声明 stochastic_rounding 但函数体未读取，检查 hash 与尾块
+T35	单 token 保留四个通道 scale	sf_block 三种方向、FP4/FP8、打包和列主序
+T36	单 token 单 RMS 组，保留 128 列	权重及其梯度、残差梯度、重算、累加、输入输出类型
+T37	单 batch 单 token，保留 128 列	权重、残差、BF16 和 rstd 输出、量化布局
+T38	按 num_tokens//32 计完整块，保留 32 行	sf_only/cast_only、FP4/FP8、scale 打包
+T39	32 行完整块，hidden 按 128 对齐	FP4 到 FP8，输入输出 scale 方向、打包
+T40	32 行一个通道量化组，block_k 按 128 对齐	输入 scale、输出布局、完整与尾组
+T41	单 token，hidden 为 128 倍数	每 16 或 32 通道、原地回写、BF16/FP32
+T42	单 token，hidden 为 128 倍数，每 32 通道一个 scale	small_batch、随机舍入、sf_only/cast_only、带输入 scale
+T43	单 token 单专家，保留门和值两段	加权、路由缩放、截断、量化梯度、重算
+T44	单 token 单专家，hidden 为 128 倍数	加权、路由缩放、截断及计数、无专家前缀和、快速量化
+T45	一个 1024 元素随机块，保留分布检查样本量	种子、dtype、tile、展开、尾块
+T46	单批单位置，单头，rotary_dim 只允许 64/128	显式或隐式位置、交错、共轭、dtype、stride

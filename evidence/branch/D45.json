@@ -1,0 +1,70 @@
+{
+  "id": "D45",
+  "name": "store_kv_cache_tl",
+  "source": "7cff5620bee995c322a28fda0ac751fa846d55057c6a4f4f3df9b2123288af3a",
+  "environment": {
+    "device": "Ascend950DT_9572",
+    "cores": 56,
+    "torch": "2.14.0+cpu",
+    "torch_npu": "2.14.0",
+    "tilelang": "0.1.16"
+  },
+  "profile": "branch",
+  "parameters": {
+    "simt_store": "True",
+    "scatter_word_bytes": "4",
+    "swa_tail": "False",
+    "swa_rank_order": "False",
+    "layout": "KVCacheFormat(quantized_dtype='e4m3', quantized_elements=512, elements_per_sf=32, do_cast=True, sf_format='ue8m0', note='V41, main/swa kv.', token_interleaved=True)",
+    "block_size": "64"
+  },
+  "config": "((KVCacheFormat(quantized_dtype='e4m3', quantized_elements=512, elements_per_sf=32, do_cast=True, sf_format='ue8m0', note='V41, main/swa kv.', token_interleaved=True), 64), {'simt_store': True})",
+  "inputs": {
+    "kv": [
+      "torch.bfloat16",
+      [
+        1,
+        512
+      ],
+      [
+        512,
+        1
+      ]
+    ],
+    "kv_cache": [
+      "torch.uint8",
+      [
+        1,
+        64,
+        528
+      ],
+      [
+        33792,
+        528,
+        1
+      ]
+    ],
+    "slot_mapping": [
+      "torch.int32",
+      [
+        1
+      ],
+      [
+        1
+      ]
+    ]
+  },
+  "indirect": [],
+  "status": "PASS",
+  "checked": [
+    "invariant: packed KV E4M3 reconstruction"
+  ],
+  "core": [
+    "vector"
+  ],
+  "vf": [
+    "simd",
+    "simt"
+  ],
+  "asc_sha256": "60a605e6d85d3f7f229123d3f9fd74ab4248be6cff2ffadc925bde448c9fc474"
+}

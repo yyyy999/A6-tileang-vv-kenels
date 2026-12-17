@@ -9,6 +9,13 @@
     "torch_npu": "2.14.0",
     "tilelang": "0.1.16"
   },
+  "profile": "base",
+  "parameters": {
+    "num_layers": "2",
+    "num_experts": "8",
+    "num_physical": "16",
+    "step_chunks": "1"
+  },
   "config": "((2, 8, 16, 1), {})",
   "inputs": {
     "gain_partial": [
@@ -72,6 +79,7 @@
     ],
     "round_index": 0
   },
+  "indirect": [],
   "status": "PASS",
   "checked": [
     "physical_to_logical_map",

@@ -9,6 +9,11 @@
     "torch_npu": "2.14.0",
     "tilelang": "0.1.16"
   },
+  "profile": "base",
+  "parameters": {
+    "force_topk": "64",
+    "vocab_size": "4096"
+  },
   "config": "((64, 4096), {})",
   "inputs": {
     "draft_topk_index": [
@@ -101,6 +106,7 @@
       ]
     ]
   },
+  "indirect": [],
   "status": "PASS",
   "checked": [
     "aligned_logprobs"

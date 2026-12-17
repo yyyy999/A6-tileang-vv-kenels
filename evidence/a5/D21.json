@@ -9,6 +9,13 @@
     "torch_npu": "2.14.0",
     "tilelang": "0.1.16"
   },
+  "profile": "base",
+  "parameters": {
+    "swa_block_size": "64",
+    "padded_kv_len": "128",
+    "has_valid_token_mask": "False",
+    "has_gate_force_random": "False"
+  },
   "config": "((64, 128, False, False), {})",
   "inputs": {
     "slot_mapping_swa": [
@@ -134,6 +141,7 @@
     "kv_len": 8,
     "window_size": 64
   },
+  "indirect": [],
   "status": "PASS",
   "checked": [
     "input_ids_out",

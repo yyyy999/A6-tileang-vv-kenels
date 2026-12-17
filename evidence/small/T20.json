@@ -1,0 +1,68 @@
+{
+  "id": "T20",
+  "name": "mhc_pre_apply_mix_fwd_asc",
+  "source": "a9d08c2b2809a830b03addc2debab954241f7cf23a5865ccc70115cda4e48ac6",
+  "environment": {
+    "device": "Ascend950DT_9572",
+    "cores": 56,
+    "torch": "2.14.0+cpu",
+    "torch_npu": "2.14.0",
+    "tilelang": "0.1.16"
+  },
+  "profile": "small",
+  "parameters": {
+    "x_dtype": "dtype('bfloat16')",
+    "h_blk": "128",
+    "num_vec_cores": "56"
+  },
+  "config": "((128, 56, dtype('bfloat16')), {})",
+  "inputs": {
+    "0": [
+      "torch.bfloat16",
+      [
+        1,
+        4,
+        128
+      ],
+      [
+        512,
+        128,
+        1
+      ]
+    ],
+    "1": [
+      "torch.float32",
+      [
+        1,
+        4
+      ],
+      [
+        4,
+        1
+      ]
+    ],
+    "2": [
+      "torch.bfloat16",
+      [
+        1,
+        128
+      ],
+      [
+        128,
+        1
+      ]
+    ]
+  },
+  "indirect": [],
+  "status": "PASS",
+  "checked": [
+    "2"
+  ],
+  "core": [
+    "vector"
+  ],
+  "vf": [
+    "simd"
+  ],
+  "asc_sha256": "f61c16eebfc8d9f7ddf63d94823ba39f25ca905423c230bf03c60411f96470d6"
+}

@@ -9,6 +9,13 @@
     "torch_npu": "2.14.0",
     "tilelang": "0.1.16"
   },
+  "profile": "base",
+  "parameters": {
+    "s": "4",
+    "k": "64",
+    "n": "128",
+    "block_size": "16"
+  },
   "config": "((4, 64, 128, 16), {})",
   "inputs": {
     "topk_idxs": [
@@ -47,6 +54,7 @@
       ]
     ]
   },
+  "indirect": [],
   "status": "PASS",
   "checked": [
     "topk_idxs"

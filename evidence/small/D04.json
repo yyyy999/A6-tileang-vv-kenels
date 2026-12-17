@@ -1,0 +1,100 @@
+{
+  "id": "D04",
+  "name": "compress_and_update_state_decode_tl",
+  "source": "7b2e79c72a58b860356ff8af64d7992fac106b1a4ba8cfd65bb9d3befae8a3e3",
+  "environment": {
+    "device": "Ascend950DT_9572",
+    "cores": 56,
+    "torch": "2.14.0+cpu",
+    "torch_npu": "2.14.0",
+    "tilelang": "0.1.16"
+  },
+  "profile": "small",
+  "parameters": {
+    "DIM": "128",
+    "COMPRESS_RATIO": "2"
+  },
+  "config": "((128, 2), {})",
+  "inputs": {
+    "score": [
+      "torch.float32",
+      [
+        1,
+        128
+      ],
+      [
+        128,
+        1
+      ]
+    ],
+    "latent": [
+      "torch.float32",
+      [
+        1,
+        128
+      ],
+      [
+        128,
+        1
+      ]
+    ],
+    "state_cache": [
+      "torch.float32",
+      [
+        1,
+        4,
+        2,
+        128
+      ],
+      [
+        1024,
+        256,
+        128,
+        1
+      ]
+    ],
+    "state_block_idx": [
+      "torch.int32",
+      [
+        1
+      ],
+      [
+        1
+      ]
+    ],
+    "context_lens": [
+      "torch.int32",
+      [
+        1
+      ],
+      [
+        1
+      ]
+    ],
+    "kv_compressed": [
+      "torch.bfloat16",
+      [
+        1,
+        128
+      ],
+      [
+        128,
+        1
+      ]
+    ]
+  },
+  "indirect": [],
+  "status": "PASS",
+  "checked": [
+    "state_cache (slice)"
+  ],
+  "core": [
+    "vector",
+    "vector"
+  ],
+  "vf": [
+    "simd",
+    "simt"
+  ],
+  "asc_sha256": "b92dcc9348ec5c345e8fbcaee711749cb0d02048a27364fc2e5aaf50fa984126"
+}

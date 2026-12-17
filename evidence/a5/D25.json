@@ -9,6 +9,8 @@
     "torch_npu": "2.14.0",
     "tilelang": "0.1.16"
   },
+  "profile": "base",
+  "parameters": {},
   "config": "((), {})",
   "inputs": {
     "images_spatial_crop": [
@@ -43,6 +45,7 @@
       ]
     ]
   },
+  "indirect": [],
   "status": "PASS",
   "checked": [
     "images_global_attn_pos_id"

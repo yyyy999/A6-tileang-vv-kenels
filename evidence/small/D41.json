@@ -1,0 +1,322 @@
+{
+  "id": "D41",
+  "name": "finalize_sampling_tl",
+  "source": "3b6fab774e00584b0fb8ac527cdd564ff4c697dbb48040b50904d9c61e583797",
+  "environment": {
+    "device": "Ascend950DT_9572",
+    "cores": 56,
+    "torch": "2.14.0+cpu",
+    "torch_npu": "2.14.0",
+    "tilelang": "0.1.16"
+  },
+  "profile": "small",
+  "parameters": {
+    "has_draft_logprobs": "False",
+    "topk_n": "8",
+    "has_sum_smaller_probs": "False",
+    "has_confidence": "False",
+    "num_steps": "2",
+    "num_stop_tokens": "1"
+  },
+  "config": "((False, False, 2, 1, False, 8), {})",
+  "inputs": {
+    "effective_token_ids": [
+      "torch.int32",
+      [
+        4
+      ],
+      [
+        1
+      ]
+    ],
+    "token_logprobs": [
+      "torch.float32",
+      [
+        4
+      ],
+      [
+        1
+      ]
+    ],
+    "last_valid_offset": [
+      "torch.int32",
+      [
+        1
+      ],
+      [
+        1
+      ]
+    ],
+    "sum_smaller_probs": [
+      "torch.float32",
+      [
+        4
+      ],
+      [
+        1
+      ]
+    ],
+    "top_logprobs": [
+      "torch.float32",
+      [
+        4,
+        8
+      ],
+      [
+        8,
+        1
+      ]
+    ],
+    "top_token_ids": [
+      "torch.int32",
+      [
+        4,
+        8
+      ],
+      [
+        8,
+        1
+      ]
+    ],
+    "effective_accept": [
+      "torch.bool",
+      [
+        4
+      ],
+      [
+        1
+      ]
+    ],
+    "is_final_input": [
+      "torch.bool",
+      [
+        4
+      ],
+      [
+        1
+      ]
+    ],
+    "ftp": [
+      "torch.int32",
+      [
+        1
+      ],
+      [
+        1
+      ]
+    ],
+    "seqlen_q": [
+      "torch.int32",
+      [
+        1
+      ],
+      [
+        1
+      ]
+    ],
+    "row_to_req": [
+      "torch.int32",
+      [
+        4
+      ],
+      [
+        1
+      ]
+    ],
+    "is_verify": [
+      "torch.bool",
+      [
+        4
+      ],
+      [
+        1
+      ]
+    ],
+    "draft_token_logprobs": [
+      "torch.float32",
+      [
+        4
+      ],
+      [
+        1
+      ]
+    ],
+    "stop_token_ids": [
+      "torch.int32",
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "sampled_token_ids_gpu": [
+      "torch.int32",
+      [
+        1
+      ],
+      [
+        1
+      ]
+    ],
+    "emitted_stop_token": [
+      "torch.bool",
+      [
+        1
+      ],
+      [
+        1
+      ]
+    ],
+    "sampled_token_ids": [
+      "torch.int32",
+      [
+        1
+      ],
+      [
+        1
+      ]
+    ],
+    "sampled_token_logprobs": [
+      "torch.float32",
+      [
+        1
+      ],
+      [
+        1
+      ]
+    ],
+    "sampled_sum_smaller_probs": [
+      "torch.float32",
+      [
+        1
+      ],
+      [
+        1
+      ]
+    ],
+    "sampled_top_logprobs": [
+      "torch.float32",
+      [
+        1,
+        8
+      ],
+      [
+        8,
+        1
+      ]
+    ],
+    "sampled_top_token_ids": [
+      "torch.int32",
+      [
+        1,
+        8
+      ],
+      [
+        8,
+        1
+      ]
+    ],
+    "verified_token_ids": [
+      "torch.int32",
+      [
+        4
+      ],
+      [
+        1
+      ]
+    ],
+    "verified_token_logprobs": [
+      "torch.float32",
+      [
+        4
+      ],
+      [
+        1
+      ]
+    ],
+    "verified_sum_smaller_probs": [
+      "torch.float32",
+      [
+        4
+      ],
+      [
+        1
+      ]
+    ],
+    "verified_top_logprobs": [
+      "torch.float32",
+      [
+        4,
+        8
+      ],
+      [
+        8,
+        1
+      ]
+    ],
+    "verified_top_token_ids": [
+      "torch.int32",
+      [
+        4,
+        8
+      ],
+      [
+        8,
+        1
+      ]
+    ],
+    "first_token_positions": [
+      "torch.int32",
+      [
+        1
+      ],
+      [
+        1
+      ]
+    ],
+    "accepted_token_last_logprobs": [
+      "torch.float32",
+      [
+        4
+      ],
+      [
+        1
+      ]
+    ],
+    "num_generated_tokens": [
+      "torch.int32",
+      [
+        2
+      ],
+      [
+        1
+      ]
+    ],
+    "num_verified_tokens": [
+      "torch.int32",
+      [
+        2
+      ],
+      [
+        1
+      ]
+    ],
+    "eos_token_id": 2
+  },
+  "indirect": [],
+  "status": "PASS",
+  "checked": [
+    "first_token_positions"
+  ],
+  "core": [
+    "vector"
+  ],
+  "vf": [
+    "simd",
+    "simt"
+  ],
+  "asc_sha256": "456ed54d4e888881385c0a7b3ea44ff7b8c51cb85475665f4db8f66720291b07"
+}

@@ -9,6 +9,14 @@
     "torch_npu": "2.14.0",
     "tilelang": "0.1.16"
   },
+  "profile": "base",
+  "parameters": {
+    "num_layers": "2",
+    "num_experts": "8",
+    "num_steps": "64",
+    "num_physical": "16",
+    "capacity": "4"
+  },
   "config": "((2, 8, 64, 16, 4), {})",
   "inputs": {
     "vectors": [
@@ -105,6 +113,7 @@
     ],
     "job_index": 0
   },
+  "indirect": [],
   "status": "PASS",
   "checked": [
     "occupancy",

@@ -9,6 +9,10 @@
     "torch_npu": "2.14.0",
     "tilelang": "0.1.16"
   },
+  "profile": "base",
+  "parameters": {
+    "width": "128"
+  },
   "config": "((128,), {})",
   "inputs": {
     "pivots": [
@@ -44,6 +48,7 @@
     ],
     "total_k_swa": 64
   },
+  "indirect": [],
   "status": "PASS",
   "checked": [
     "output"

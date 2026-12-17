@@ -1,0 +1,61 @@
+{
+  "id": "D01",
+  "name": "get_candidate_compact_lens_tl",
+  "source": "e6b7ca56d88a9b352205a7aa96b3685fd70ea696816ced0fd7484f581561012d",
+  "environment": {
+    "device": "Ascend950DT_9572",
+    "cores": 56,
+    "torch": "2.14.0+cpu",
+    "torch_npu": "2.14.0",
+    "tilelang": "0.1.16"
+  },
+  "profile": "small",
+  "parameters": {
+    "topk_blocks": "4",
+    "block_size": "16"
+  },
+  "config": "((4, 16), {})",
+  "inputs": {
+    "candidate_blocks": [
+      "torch.int32",
+      [
+        1,
+        4
+      ],
+      [
+        4,
+        1
+      ]
+    ],
+    "valid_lens": [
+      "torch.int32",
+      [
+        1
+      ],
+      [
+        1
+      ]
+    ],
+    "compact_lens": [
+      "torch.int32",
+      [
+        1
+      ],
+      [
+        1
+      ]
+    ]
+  },
+  "indirect": [],
+  "status": "PASS",
+  "checked": [
+    "compact_lens"
+  ],
+  "core": [
+    "vector"
+  ],
+  "vf": [
+    "simd"
+  ],
+  "asc_sha256": "b332ed25de5698a53f4b860771210cabc1ad3c1da1c0491eaed35d1cf9a24cdf"
+}

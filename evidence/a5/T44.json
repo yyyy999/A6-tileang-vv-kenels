@@ -9,6 +9,19 @@
     "torch_npu": "2.14.0",
     "tilelang": "0.1.16"
   },
+  "profile": "base",
+  "parameters": {
+    "hidden": "1024",
+    "num_experts": "4",
+    "alignment": "128",
+    "with_weight": "False",
+    "with_routed_scaling": "False",
+    "clamp_value": "None",
+    "count_clamp": "False",
+    "in_dtype": "dtype('bfloat16')",
+    "out_config": "CastOutputConfig(torch_dtype=torch.float8_e4m3fn, sf_block=(1, 32), use_tma_aligned_col_major_sf=False, use_packed_ue8m0=False, use_e4m3_sf=False, round_sf=True, clamp_min_value=0.0001)",
+    "num_vec_cores": "56"
+  },
   "config": "((1024, 4, 128, False, False, None, False, dtype('bfloat16'), CastOutputConfig(torch_dtype=torch.float8_e4m3fn, sf_block=(1, 32), use_tma_aligned_col_major_sf=False, use_packed_ue8m0=False, use_e4m3_sf=False, round_sf=True, clamp_min_value=0.0001), 56), {})",
   "inputs": {
     "x": [
@@ -73,6 +86,7 @@
       ]
     ]
   },
+  "indirect": [],
   "status": "PASS",
   "checked": [
     "invariant: E4M3 reconstruction"

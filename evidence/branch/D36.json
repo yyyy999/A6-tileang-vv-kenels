@@ -1,0 +1,73 @@
+{
+  "id": "D36",
+  "name": "random_sampling_tl",
+  "source": "02738b474fbd4030f6cea083e9ea2d0328c11723577cbf4fc2d31d325fb2b617",
+  "environment": {
+    "device": "Ascend950DT_9572",
+    "cores": 56,
+    "torch": "2.14.0+cpu",
+    "torch_npu": "2.14.0",
+    "tilelang": "0.1.16"
+  },
+  "profile": "branch",
+  "parameters": {
+    "mode": "'seed'",
+    "debug_config": "None",
+    "vocab_size": "64",
+    "is_nextn_predict": "True"
+  },
+  "config": "((64, True), {})",
+  "inputs": {
+    "probs": [
+      "torch.float32",
+      [
+        1,
+        64
+      ],
+      [
+        64,
+        1
+      ]
+    ],
+    "seq_seeds": [
+      "torch.uint64",
+      [
+        1
+      ],
+      [
+        1
+      ]
+    ],
+    "sample_positions": [
+      "torch.int32",
+      [
+        1
+      ],
+      [
+        1
+      ]
+    ],
+    "out": [
+      "torch.int32",
+      [
+        1
+      ],
+      [
+        1
+      ]
+    ]
+  },
+  "indirect": [],
+  "status": "PASS",
+  "checked": [
+    "out"
+  ],
+  "core": [
+    "vector"
+  ],
+  "vf": [
+    "simd",
+    "simt"
+  ],
+  "asc_sha256": "c7804bd79a40a49e65d3069f5d9d6031fbe495055a3c4efe3005fe8edd5c2124"
+}

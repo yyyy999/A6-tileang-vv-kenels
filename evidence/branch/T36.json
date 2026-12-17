@@ -1,0 +1,137 @@
+{
+  "id": "T36",
+  "name": "get_norm_backward_kernel_asc",
+  "source": "dd0cf3b9217484aab8addf644d682a1f9ffef1b14e83f7bda53db8375e430f37",
+  "environment": {
+    "device": "Ascend950DT_9572",
+    "cores": 56,
+    "torch": "2.14.0+cpu",
+    "torch_npu": "2.14.0",
+    "tilelang": "0.1.16"
+  },
+  "profile": "branch",
+  "parameters": {
+    "hidden": "128",
+    "rms_group_size": "128",
+    "with_weight": "False",
+    "with_residual_out_grad": "False",
+    "weight_grad_initialized": "False",
+    "out_scale": "1.0",
+    "x_dtype": "dtype('bfloat16')",
+    "out_grad_dtype": "dtype('bfloat16')",
+    "x_grad_dtype": "dtype('bfloat16')",
+    "weight_dtype": "dtype('float32')",
+    "weight_grad_dtype": "dtype('float32')",
+    "num_vec_cores": "56",
+    "do_recompute": "False",
+    "with_weight_grad": "False"
+  },
+  "config": "((128, 128, False, False, False, 1.0, dtype('bfloat16'), dtype('bfloat16'), dtype('bfloat16'), dtype('float32'), dtype('float32'), 56, False, False), {})",
+  "inputs": {
+    "io_src": [
+      "torch.bfloat16",
+      [
+        1,
+        128
+      ],
+      [
+        128,
+        1
+      ]
+    ],
+    "weight": [
+      "torch.float32",
+      [
+        128
+      ],
+      [
+        1
+      ]
+    ],
+    "input_src": [
+      "torch.bfloat16",
+      [
+        1,
+        128
+      ],
+      [
+        128,
+        1
+      ]
+    ],
+    "rstd": [
+      "torch.float32",
+      [
+        1
+      ],
+      [
+        1
+      ]
+    ],
+    "x_grad": [
+      "torch.bfloat16",
+      [
+        1,
+        128
+      ],
+      [
+        128,
+        1
+      ]
+    ],
+    "weight_grad_partial": [
+      "torch.float32",
+      [
+        56,
+        128
+      ],
+      [
+        128,
+        1
+      ]
+    ],
+    "weight_grad": [
+      "torch.float32",
+      [
+        128
+      ],
+      [
+        1
+      ]
+    ],
+    "residual_out_grad": [
+      "torch.bfloat16",
+      [
+        1,
+        128
+      ],
+      [
+        128,
+        1
+      ]
+    ],
+    "out": [
+      "torch.bfloat16",
+      [
+        1,
+        128
+      ],
+      [
+        128,
+        1
+      ]
+    ]
+  },
+  "indirect": [],
+  "status": "PASS",
+  "checked": [
+    "x_grad"
+  ],
+  "core": [
+    "vector"
+  ],
+  "vf": [
+    "simd"
+  ],
+  "asc_sha256": "165696ca513d024a04967531f72dbad2e99e9fe94727a7c191541603b3588104"
+}

@@ -9,6 +9,13 @@
     "torch_npu": "2.14.0",
     "tilelang": "0.1.16"
   },
+  "profile": "base",
+  "parameters": {
+    "has_outside_mass": "False",
+    "mode": "'seed'",
+    "debug_config": "None",
+    "vocab_size": "4096"
+  },
   "config": "((4096, False), {})",
   "inputs": {
     "probs": [
@@ -79,6 +86,7 @@
       ]
     ]
   },
+  "indirect": [],
   "status": "PASS",
   "checked": [
     "out"
@@ -90,5 +98,5 @@
     "simd",
     "simt"
   ],
-  "asc_sha256": "a468a3ea364e73e7bfbf77095ffd754380fcb53effea3c1743bd1c128a8c66fa"
+  "asc_sha256": "f0a7889798e6ac10af3a452005593f1fd00d65e79e905f5b267f08cb8fea057a"
 }

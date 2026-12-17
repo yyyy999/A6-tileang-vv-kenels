@@ -1,0 +1,46 @@
+{
+  "id": "T41",
+  "name": "get_per_token_cast_and_cast_back_kernel_asc",
+  "source": "41b4668b9057f6fd1fd1db8a5cdc0b1b3bab6cec606a49811cc1558528d90153",
+  "environment": {
+    "device": "Ascend950DT_9572",
+    "cores": 56,
+    "torch": "2.14.0+cpu",
+    "torch_npu": "2.14.0",
+    "tilelang": "0.1.16"
+  },
+  "profile": "small",
+  "parameters": {
+    "hidden": "128",
+    "token_stride": "128",
+    "dtype": "dtype('bfloat16')",
+    "out_config": "CastOutputConfig(torch_dtype=torch.float8_e4m3fn, sf_block=(1, 32), use_tma_aligned_col_major_sf=False, use_packed_ue8m0=False, use_e4m3_sf=False, round_sf=True, clamp_min_value=0.0001)",
+    "num_vec_cores": "56"
+  },
+  "config": "((128, 128, dtype('bfloat16'), CastOutputConfig(torch_dtype=torch.float8_e4m3fn, sf_block=(1, 32), use_tma_aligned_col_major_sf=False, use_packed_ue8m0=False, use_e4m3_sf=False, round_sf=True, clamp_min_value=0.0001), 56), {})",
+  "inputs": {
+    "x": [
+      "torch.bfloat16",
+      [
+        1,
+        128
+      ],
+      [
+        128,
+        1
+      ]
+    ]
+  },
+  "indirect": [],
+  "status": "PASS",
+  "checked": [
+    "invariant: E4M3 round trip"
+  ],
+  "core": [
+    "vector"
+  ],
+  "vf": [
+    "simd"
+  ],
+  "asc_sha256": "cea3098aedd4b39d6caeeb1f6ab17ddd66b0d216f7a905af220b1c4948440ec9"
+}

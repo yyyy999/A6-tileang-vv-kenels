@@ -9,6 +9,11 @@
     "torch_npu": "2.14.0",
     "tilelang": "0.1.16"
   },
+  "profile": "base",
+  "parameters": {
+    "num_steps": "2",
+    "has_confidence": "False"
+  },
   "config": "((2, False), {})",
   "inputs": {
     "raw_accept": [
@@ -129,6 +134,7 @@
       ]
     ]
   },
+  "indirect": [],
   "status": "PASS",
   "checked": [
     "token_ids_out"

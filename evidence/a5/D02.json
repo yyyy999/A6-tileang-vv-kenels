@@ -9,6 +9,13 @@
     "torch_npu": "2.14.0",
     "tilelang": "0.1.16"
   },
+  "profile": "base",
+  "parameters": {
+    "topk_tokens": "16",
+    "topk_blocks": "4",
+    "block_size": "16",
+    "has_offset": "False"
+  },
   "config": "((16, 4, 16, False), {})",
   "inputs": {
     "compact_indices": [
@@ -43,6 +50,7 @@
       ]
     ]
   },
+  "indirect": [],
   "status": "PASS",
   "checked": [
     "compact_indices"

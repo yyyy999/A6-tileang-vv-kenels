@@ -9,6 +9,15 @@
     "torch_npu": "2.14.0",
     "tilelang": "0.1.16"
   },
+  "profile": "base",
+  "parameters": {
+    "fp4_value_block_stride": "0",
+    "fp4_value_stride": "0",
+    "fp4_scale_stride": "0",
+    "index_batch_size": "1",
+    "layout": "KVCacheFormat(quantized_dtype='e4m3', quantized_elements=512, elements_per_sf=32, do_cast=True, sf_format='ue8m0', note='V41, main/swa kv.', token_interleaved=True)",
+    "block_size": "64"
+  },
   "config": "((KVCacheFormat(quantized_dtype='e4m3', quantized_elements=512, elements_per_sf=32, do_cast=True, sf_format='ue8m0', note='V41, main/swa kv.', token_interleaved=True), 64, 0, 0, 0, 1), {})",
   "inputs": {
     "load_segments": [
@@ -71,6 +80,7 @@
       ]
     ]
   },
+  "indirect": [],
   "status": "PASS",
   "checked": [
     "kv"

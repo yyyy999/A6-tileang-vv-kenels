@@ -9,6 +9,13 @@
     "torch_npu": "2.14.0",
     "tilelang": "0.1.16"
   },
+  "profile": "base",
+  "parameters": {
+    "D": "128",
+    "dtype": "torch.int8",
+    "index_dtype": "torch.int32",
+    "x_stride": "128"
+  },
   "config": "((128, torch.int8, torch.int32, 128), {})",
   "inputs": {
     "X": [
@@ -43,6 +50,7 @@
       ]
     ]
   },
+  "indirect": [],
   "status": "PASS",
   "checked": [
     "Y"

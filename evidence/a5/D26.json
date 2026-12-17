@@ -9,6 +9,13 @@
     "torch_npu": "2.14.0",
     "tilelang": "0.1.16"
   },
+  "profile": "base",
+  "parameters": {
+    "dtype": "torch.int32",
+    "window_size": "64",
+    "topk_tokens": "64",
+    "out_stride": "128"
+  },
   "config": "((torch.int32, 64, 64, 128), {})",
   "inputs": {
     "kv_index": [
@@ -58,6 +65,7 @@
     "total_k_swa": 64,
     "total_k": 128
   },
+  "indirect": [],
   "status": "PASS",
   "checked": [
     "kv_index_out",

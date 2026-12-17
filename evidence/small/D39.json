@@ -1,0 +1,121 @@
+{
+  "id": "D39",
+  "name": "remap_draft_topk_tl",
+  "source": "3b6fab774e00584b0fb8ac527cdd564ff4c697dbb48040b50904d9c61e583797",
+  "environment": {
+    "device": "Ascend950DT_9572",
+    "cores": 56,
+    "torch": "2.14.0+cpu",
+    "torch_npu": "2.14.0",
+    "tilelang": "0.1.16"
+  },
+  "profile": "small",
+  "parameters": {
+    "force_topk": "64",
+    "vocab_size": "64"
+  },
+  "config": "((64, 64), {})",
+  "inputs": {
+    "draft_topk_index": [
+      "torch.int32",
+      [
+        1,
+        64
+      ],
+      [
+        64,
+        1
+      ]
+    ],
+    "draft_topk_logprobs": [
+      "torch.float32",
+      [
+        1,
+        64
+      ],
+      [
+        64,
+        1
+      ]
+    ],
+    "draft_token_ids_pool": [
+      "torch.int32",
+      [
+        1
+      ],
+      [
+        1
+      ]
+    ],
+    "target_topk_index": [
+      "torch.int32",
+      [
+        1,
+        64
+      ],
+      [
+        64,
+        1
+      ]
+    ],
+    "read_rows": [
+      "torch.int32",
+      [
+        1
+      ],
+      [
+        1
+      ]
+    ],
+    "aligned_logprobs": [
+      "torch.float32",
+      [
+        1,
+        64
+      ],
+      [
+        64,
+        1
+      ]
+    ],
+    "draft_local_ids": [
+      "torch.int32",
+      [
+        1
+      ],
+      [
+        1
+      ]
+    ],
+    "identity_rows": [
+      "torch.int32",
+      [
+        1
+      ],
+      [
+        1
+      ]
+    ],
+    "outside_mass": [
+      "torch.uint32",
+      [
+        1
+      ],
+      [
+        1
+      ]
+    ]
+  },
+  "indirect": [],
+  "status": "PASS",
+  "checked": [
+    "aligned_logprobs"
+  ],
+  "core": [
+    "vector"
+  ],
+  "vf": [
+    "simd"
+  ],
+  "asc_sha256": "0d464dba12e816575dd99cc741f740db6358e3fb3e753ceb8a00ae390bc09113"
+}

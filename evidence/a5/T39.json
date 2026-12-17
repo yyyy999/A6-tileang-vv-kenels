@@ -9,6 +9,13 @@
     "torch_npu": "2.14.0",
     "tilelang": "0.1.16"
   },
+  "profile": "base",
+  "parameters": {
+    "hidden": "1024",
+    "in_config": "CastInputConfig(torch_dtype=torch.int8, sf_block=(1, 32), use_tma_aligned_col_major_sf=False, use_packed_ue8m0=False, use_e4m3_sf=False)",
+    "out_config": "CastOutputConfig(torch_dtype=torch.float8_e4m3fn, sf_block=(32, 32), use_tma_aligned_col_major_sf=False, use_packed_ue8m0=False, use_e4m3_sf=False, round_sf=True, clamp_min_value=0.0001)",
+    "num_vec_cores": "56"
+  },
   "config": "((1024, CastInputConfig(torch_dtype=torch.int8, sf_block=(1, 32), use_tma_aligned_col_major_sf=False, use_packed_ue8m0=False, use_e4m3_sf=False), CastOutputConfig(torch_dtype=torch.float8_e4m3fn, sf_block=(32, 32), use_tma_aligned_col_major_sf=False, use_packed_ue8m0=False, use_e4m3_sf=False, round_sf=True, clamp_min_value=0.0001), 56), {})",
   "inputs": {
     "x": [
@@ -56,6 +63,7 @@
       ]
     ]
   },
+  "indirect": [],
   "status": "PASS",
   "checked": [
     "invariant: E4M3 reconstruction"
@@ -66,5 +74,5 @@
   "vf": [
     "simd"
   ],
-  "asc_sha256": "f4a5b4f82c9cc833d97c664f3cbf8cb581258adfa47f6cea06a2205082ebd3db"
+  "asc_sha256": "8fe550620afb8d34e3a8527d174898d27680d3cda5be79e829ff45387d607674"
 }

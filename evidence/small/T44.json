@@ -1,0 +1,101 @@
+{
+  "id": "T44",
+  "name": "get_swiglu_forward_kernel_asc",
+  "source": "c0f0dbfac19eceae777dfb48727848b77a244f08e22638f146028c349d4be784",
+  "environment": {
+    "device": "Ascend950DT_9572",
+    "cores": 56,
+    "torch": "2.14.0+cpu",
+    "torch_npu": "2.14.0",
+    "tilelang": "0.1.16"
+  },
+  "profile": "small",
+  "parameters": {
+    "hidden": "128",
+    "num_experts": "1",
+    "alignment": "1",
+    "with_weight": "False",
+    "with_routed_scaling": "False",
+    "clamp_value": "None",
+    "count_clamp": "False",
+    "in_dtype": "dtype('bfloat16')",
+    "out_config": "CastOutputConfig(torch_dtype=torch.float8_e4m3fn, sf_block=(1, 32), use_tma_aligned_col_major_sf=False, use_packed_ue8m0=False, use_e4m3_sf=False, round_sf=True, clamp_min_value=0.0001)",
+    "num_vec_cores": "56"
+  },
+  "config": "((128, 1, 1, False, False, None, False, dtype('bfloat16'), CastOutputConfig(torch_dtype=torch.float8_e4m3fn, sf_block=(1, 32), use_tma_aligned_col_major_sf=False, use_packed_ue8m0=False, use_e4m3_sf=False, round_sf=True, clamp_min_value=0.0001), 56), {})",
+  "inputs": {
+    "x": [
+      "torch.bfloat16",
+      [
+        1,
+        256
+      ],
+      [
+        256,
+        1
+      ]
+    ],
+    "out": [
+      "torch.float8_e4m3fn",
+      [
+        1,
+        128
+      ],
+      [
+        128,
+        1
+      ]
+    ],
+    "out_sf": [
+      "torch.float32",
+      [
+        1,
+        4
+      ],
+      [
+        4,
+        1
+      ]
+    ],
+    "psum_num_tokens_per_expert": [
+      "torch.int32",
+      [
+        1
+      ],
+      [
+        1
+      ]
+    ],
+    "topk_weights": [
+      "torch.float32",
+      [
+        1
+      ],
+      [
+        1
+      ]
+    ],
+    "routed_scaling_factor": 1.0,
+    "clamped_count": [
+      "torch.int64",
+      [
+        4
+      ],
+      [
+        1
+      ]
+    ]
+  },
+  "indirect": [],
+  "status": "PASS",
+  "checked": [
+    "invariant: E4M3 reconstruction"
+  ],
+  "core": [
+    "vector"
+  ],
+  "vf": [
+    "simd"
+  ],
+  "asc_sha256": "c82513aaf169c2f13a5c2e9568624415b0bb0b1adf7ef54c08002fe355f9c7d3"
+}

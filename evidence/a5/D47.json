@@ -9,6 +9,10 @@
     "torch_npu": "2.14.0",
     "tilelang": "0.1.16"
   },
+  "profile": "base",
+  "parameters": {
+    "vocab_size": "4096"
+  },
   "config": "((4096,), {})",
   "inputs": {
     "logits": [
@@ -43,6 +47,7 @@
       ]
     ]
   },
+  "indirect": [],
   "status": "PASS",
   "checked": [
     "logits"

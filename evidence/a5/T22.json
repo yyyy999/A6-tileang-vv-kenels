@@ -9,6 +9,20 @@
     "torch_npu": "2.14.0",
     "tilelang": "0.1.16"
   },
+  "profile": "base",
+  "parameters": {
+    "x_dtype": "dtype('bfloat16')",
+    "rms_eps": "1e-06",
+    "mhc_pre_eps": "1e-06",
+    "mhc_sinkhorn_eps": "1e-06",
+    "mhc_post_mult_value": "2.0",
+    "sinkhorn_repeat": "4",
+    "h_blk": "256",
+    "n_splits": "2",
+    "token_block": "16",
+    "num_stages": "4",
+    "num_vec_cores": "56"
+  },
   "config": "((1e-06, 1e-06, 1e-06, 2.0, 4, 256, 2, 16, 4, 56, dtype('bfloat16')), {})",
   "inputs": {
     "0": [
@@ -100,9 +114,12 @@
       ]
     ]
   },
+  "indirect": [],
   "status": "PASS",
   "checked": [
-    "invariant: Sinkhorn column sums"
+    "5",
+    "6",
+    "7"
   ],
   "core": [
     "vector"

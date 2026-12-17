@@ -1,0 +1,54 @@
+{
+  "id": "D08",
+  "name": "dflash_input_store_tl",
+  "source": "a31e159d15435bdd2e9fbb7c90abb87b8d084f1fa42a49a0983633b8c4903595",
+  "environment": {
+    "device": "Ascend950DT_9572",
+    "cores": 56,
+    "torch": "2.14.0+cpu",
+    "torch_npu": "2.14.0",
+    "tilelang": "0.1.16"
+  },
+  "profile": "branch",
+  "parameters": {
+    "n_embed": "128",
+    "hc_mult": "1"
+  },
+  "config": "((128, 1), {})",
+  "inputs": {
+    "x": [
+      "torch.bfloat16",
+      [
+        1,
+        1,
+        128
+      ],
+      [
+        128,
+        128,
+        1
+      ]
+    ],
+    "out": [
+      "torch.bfloat16",
+      [
+        1,
+        128
+      ],
+      [
+        128,
+        1
+      ]
+    ]
+  },
+  "indirect": [],
+  "status": "PASS",
+  "checked": [
+    "out"
+  ],
+  "core": [
+    "vector"
+  ],
+  "vf": [],
+  "asc_sha256": "9b7b3541dca6d3c8d5433cfb500f6501469d33bdfa7af341f8b1b32fb9992807"
+}

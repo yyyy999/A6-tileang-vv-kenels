@@ -1,0 +1,110 @@
+{
+  "id": "T29",
+  "name": "get_moe_topk_gate_backward_kernel_asc",
+  "source": "ca62b382c57b828d52e2d540911d1bc89ac5d8e108af805dc6203205b101e849",
+  "environment": {
+    "device": "Ascend950DT_9572",
+    "cores": 56,
+    "torch": "2.14.0+cpu",
+    "torch_npu": "2.14.0",
+    "tilelang": "0.1.16"
+  },
+  "profile": "small",
+  "parameters": {
+    "num_topk": "4",
+    "num_routed_experts": "128",
+    "aux_exists": "False",
+    "num_vec_cores": "56"
+  },
+  "config": "((4, 128, False, 56), {})",
+  "inputs": {
+    "scores": [
+      "torch.float32",
+      [
+        1,
+        128
+      ],
+      [
+        128,
+        1
+      ]
+    ],
+    "topk_idx": [
+      "torch.int64",
+      [
+        1,
+        4
+      ],
+      [
+        4,
+        1
+      ]
+    ],
+    "topk_weights": [
+      "torch.float32",
+      [
+        1,
+        4
+      ],
+      [
+        4,
+        1
+      ]
+    ],
+    "grad_topk_weights": [
+      "torch.float32",
+      [
+        1,
+        4
+      ],
+      [
+        4,
+        1
+      ]
+    ],
+    "mask": [
+      "torch.bool",
+      [
+        1
+      ],
+      [
+        1
+      ]
+    ],
+    "grad_scores_sum": [
+      "torch.float32",
+      [
+        1,
+        128
+      ],
+      [
+        128,
+        1
+      ]
+    ],
+    "grad_logits": [
+      "torch.float32",
+      [
+        1,
+        128
+      ],
+      [
+        128,
+        1
+      ]
+    ],
+    "routed_scaling_factor": 1.0
+  },
+  "indirect": [],
+  "status": "PASS",
+  "checked": [
+    "grad_logits"
+  ],
+  "core": [
+    "vector"
+  ],
+  "vf": [
+    "simd"
+  ],
+  "asc_sha256": "e7d71eba06e523ad106674ca6e503c1c72da939424be482226071f2fde259287"
+}

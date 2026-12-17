@@ -1,0 +1,81 @@
+{
+  "id": "D26",
+  "name": "kv_index_cat_tl",
+  "source": "4e7a781afee029c7a76fe68bf99b9294fc6dcd938403d2cce6c9eec50bd5559c",
+  "environment": {
+    "device": "Ascend950DT_9572",
+    "cores": 56,
+    "torch": "2.14.0+cpu",
+    "torch_npu": "2.14.0",
+    "tilelang": "0.1.16"
+  },
+  "profile": "small",
+  "parameters": {
+    "dtype": "torch.int32",
+    "window_size": "64",
+    "topk_tokens": "64",
+    "out_stride": "128"
+  },
+  "config": "((torch.int32, 64, 64, 128), {})",
+  "inputs": {
+    "kv_index": [
+      "torch.int32",
+      [
+        1,
+        64
+      ],
+      [
+        64,
+        1
+      ]
+    ],
+    "kv_ca_index": [
+      "torch.int32",
+      [
+        1,
+        64
+      ],
+      [
+        64,
+        1
+      ]
+    ],
+    "kv_index_out": [
+      "torch.int32",
+      [
+        1,
+        64
+      ],
+      [
+        128,
+        1
+      ]
+    ],
+    "kv_ca_index_out": [
+      "torch.int32",
+      [
+        1,
+        64
+      ],
+      [
+        128,
+        1
+      ]
+    ],
+    "total_k_swa": 64,
+    "total_k": 128
+  },
+  "indirect": [],
+  "status": "PASS",
+  "checked": [
+    "kv_index_out",
+    "kv_ca_index_out"
+  ],
+  "core": [
+    "vector"
+  ],
+  "vf": [
+    "simd"
+  ],
+  "asc_sha256": "b6ead41bf4ebf9548920795c7c8abfe6e1b1d51a0ddc9e1ee51138e2e2f4bab1"
+}

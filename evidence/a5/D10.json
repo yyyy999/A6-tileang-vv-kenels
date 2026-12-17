@@ -9,6 +9,13 @@
     "torch_npu": "2.14.0",
     "tilelang": "0.1.16"
   },
+  "profile": "base",
+  "parameters": {
+    "num_steps": "64",
+    "num_layers": "2",
+    "num_experts": "8",
+    "step_chunks": "1"
+  },
   "config": "((64, 2, 8, 1), {})",
   "inputs": {
     "tokens": [
@@ -58,6 +65,7 @@
       ]
     ]
   },
+  "indirect": [],
   "status": "PASS",
   "checked": [
     "gain_partial"

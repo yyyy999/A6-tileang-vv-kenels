@@ -9,6 +9,12 @@
     "torch_npu": "2.14.0",
     "tilelang": "0.1.16"
   },
+  "profile": "base",
+  "parameters": {
+    "ngram_size": "3",
+    "pad_token": "0",
+    "image_sentinel": "-1"
+  },
   "config": "((3, 0, -1), {})",
   "inputs": {
     "tokens": [
@@ -50,6 +56,7 @@
       ]
     ]
   },
+  "indirect": [],
   "status": "PASS",
   "checked": [
     "output"

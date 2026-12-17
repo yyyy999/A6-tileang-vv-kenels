@@ -9,6 +9,20 @@
     "torch_npu": "2.14.0",
     "tilelang": "0.1.16"
   },
+  "profile": "base",
+  "parameters": {
+    "dtype": "dtype('bfloat16')",
+    "positions_dtype": "dtype('int32')",
+    "nheads": "4",
+    "rotary_dim": "64",
+    "has_position_tensor": "True",
+    "interleaved": "False",
+    "conjugate": "False",
+    "cos_sin_stride": "64",
+    "x_stride_0": "256",
+    "x_stride_1": "64",
+    "num_vec_cores": "56"
+  },
   "config": "((dtype('bfloat16'), dtype('int32'), 4, 64, True, False, False, 64, 256, 64, 56), {})",
   "inputs": {
     "x": [
@@ -50,6 +64,7 @@
     ],
     "seqlen_offsets": 0
   },
+  "indirect": [],
   "status": "PASS",
   "checked": [
     "x"

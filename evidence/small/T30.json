@@ -1,0 +1,176 @@
+{
+  "id": "T30",
+  "name": "get_moe_topk_gate_forward_kernel_asc",
+  "source": "c32745925e499b1f10c1e8c70a8b63a32ad6555c1fc048c724be77706a95a3b5",
+  "environment": {
+    "device": "Ascend950DT_9572",
+    "cores": 56,
+    "torch": "2.14.0+cpu",
+    "torch_npu": "2.14.0",
+    "tilelang": "0.1.16"
+  },
+  "profile": "small",
+  "parameters": {
+    "num_topk": "4",
+    "num_routed_experts": "128",
+    "num_shared_experts": "0",
+    "num_duplicate_experts": "1",
+    "mask_exists": "False",
+    "fix_routing_mask_exists": "False",
+    "unmapped_topk_idx_exists": "False",
+    "to_physical_map_exists": "False",
+    "bias_exists": "False",
+    "image_token_mask_exists": "False",
+    "force_random_exists": "False",
+    "scores_exists": "False",
+    "num_vec_cores": "56"
+  },
+  "config": "((4, 128, 0, 1, False, False, False, False, False, False, False, False, 56), {})",
+  "inputs": {
+    "logits": [
+      "torch.float32",
+      [
+        1,
+        128
+      ],
+      [
+        128,
+        1
+      ]
+    ],
+    "bias": [
+      "torch.float32",
+      [
+        128
+      ],
+      [
+        1
+      ]
+    ],
+    "image_bias": [
+      "torch.float32",
+      [
+        128
+      ],
+      [
+        1
+      ]
+    ],
+    "image_token_mask": [
+      "torch.bool",
+      [
+        1
+      ],
+      [
+        1
+      ]
+    ],
+    "mask": [
+      "torch.bool",
+      [
+        1
+      ],
+      [
+        1
+      ]
+    ],
+    "fix_routing_mask": [
+      "torch.bool",
+      [
+        1
+      ],
+      [
+        1
+      ]
+    ],
+    "to_physical_map": [
+      "torch.int32",
+      [
+        128,
+        1
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "logical_count": [
+      "torch.int32",
+      [
+        128
+      ],
+      [
+        1
+      ]
+    ],
+    "topk_idx": [
+      "torch.int64",
+      [
+        1,
+        4
+      ],
+      [
+        4,
+        1
+      ]
+    ],
+    "unmapped_topk_idx": [
+      "torch.int64",
+      [
+        1,
+        4
+      ],
+      [
+        4,
+        1
+      ]
+    ],
+    "topk_weights": [
+      "torch.float32",
+      [
+        1,
+        4
+      ],
+      [
+        4,
+        1
+      ]
+    ],
+    "scores": [
+      "torch.float32",
+      [
+        1,
+        128
+      ],
+      [
+        128,
+        1
+      ]
+    ],
+    "force_random": [
+      "torch.bool",
+      [
+        1
+      ],
+      [
+        1
+      ]
+    ],
+    "_num_shared_experts": 0,
+    "routed_scaling_factor": 1.0,
+    "ep_rank": 0
+  },
+  "indirect": [],
+  "status": "PASS",
+  "checked": [
+    "topk_idx (set)"
+  ],
+  "core": [
+    "vector"
+  ],
+  "vf": [
+    "simd",
+    "simt"
+  ],
+  "asc_sha256": "a853be92a0ed47fd48aed0db29e72f525fa7a63463a3b9411c92ab60d3f483c0"
+}

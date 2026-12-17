@@ -9,6 +9,12 @@
     "torch_npu": "2.14.0",
     "tilelang": "0.1.16"
   },
+  "profile": "base",
+  "parameters": {
+    "layout_compress_ratio": "2",
+    "cp_size": "2",
+    "compress_ratios": "(1, 2)"
+  },
   "config": "((2, (1, 2), 2), {})",
   "inputs": {
     "cu_seqlens_q": [
@@ -82,6 +88,7 @@
     ],
     "cp_rank": 0
   },
+  "indirect": [],
   "status": "PASS",
   "checked": [
     "mirror_cp_reverse_index",

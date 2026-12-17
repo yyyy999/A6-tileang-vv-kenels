@@ -9,6 +9,44 @@
     "torch_npu": "2.14.0",
     "tilelang": "0.1.16"
   },
+  "profile": "base",
+  "parameters": {
+    "heads_per_simd": "0",
+    "pipeline_stages": "0",
+    "post_rows": "1",
+    "rstd_rows": "0",
+    "retain_input": "True",
+    "input_is_flat": "True",
+    "input_head_burst": "True",
+    "num_heads": "1",
+    "head_dim": "128",
+    "do_norm": "True",
+    "norm_eps": "1e-06",
+    "do_rope": "True",
+    "rotary_dim": "64",
+    "rope_offset": "64",
+    "positions_dtype": "'int32'",
+    "is_neox": "False",
+    "conjugate": "False",
+    "cast_fmt": "'e4m3'",
+    "num_per_channels": "32",
+    "round_sf": "True",
+    "sf_format": "'ue8m0'",
+    "return_bf16": "True",
+    "bf16_stage": "'transform'",
+    "return_quant": "True",
+    "do_cast": "True",
+    "is_fp4": "False",
+    "quantized_elements": "128",
+    "elements_per_sf": "32",
+    "num_scales": "4",
+    "sf_storage": "4",
+    "cache_sf_format": "'ue8m0'",
+    "store_cache": "False",
+    "token_interleaved": "False",
+    "block_size": "64",
+    "small_batch": "True"
+  },
   "config": "((1, 128), {'do_norm': True, 'norm_eps': 1e-06, 'do_rope': True, 'rotary_dim': 64, 'rope_offset': 64, 'positions_dtype': 'int32', 'is_neox': False, 'conjugate': False, 'cast_fmt': 'e4m3', 'num_per_channels': 32, 'round_sf': True, 'sf_format': 'ue8m0', 'return_bf16': True, 'bf16_stage': 'transform', 'return_quant': True, 'do_cast': True, 'is_fp4': False, 'quantized_elements': 128, 'elements_per_sf': 32, 'num_scales': 4, 'sf_storage': 4, 'cache_sf_format': 'ue8m0', 'store_cache': False, 'token_interleaved': False, 'block_size': 64, 'small_batch': True})",
   "inputs": {
     "x": [
@@ -107,6 +145,7 @@
       ]
     ]
   },
+  "indirect": [],
   "status": "PASS",
   "checked": [
     "out_bf16"

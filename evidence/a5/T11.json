@@ -9,6 +9,12 @@
     "torch_npu": "2.14.0",
     "tilelang": "0.1.16"
   },
+  "profile": "base",
+  "parameters": {
+    "mhc_pre_eps": "1e-06",
+    "token_block_size": "64",
+    "num_vec_cores": "56"
+  },
   "config": "((1e-06, 64, 56), {})",
   "inputs": {
     "0": [
@@ -52,6 +58,7 @@
       ]
     ]
   },
+  "indirect": [],
   "status": "PASS",
   "checked": [
     "3"

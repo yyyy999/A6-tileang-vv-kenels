@@ -9,6 +9,15 @@
     "torch_npu": "2.14.0",
     "tilelang": "0.1.16"
   },
+  "profile": "base",
+  "parameters": {
+    "max_ngram_size": "3",
+    "num_ngram_layers": "2",
+    "num_embed_table_per_ngram": "2",
+    "has_reciprocal": "False",
+    "has_image_token_mask": "False",
+    "num_vec_cores": "56"
+  },
   "config": "((3, 2, 2, False, False, 56), {})",
   "inputs": {
     "ngram_token_ids": [
@@ -93,6 +102,7 @@
       ]
     ]
   },
+  "indirect": [],
   "status": "PASS",
   "checked": [
     "output"

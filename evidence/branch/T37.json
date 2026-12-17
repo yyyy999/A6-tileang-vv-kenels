@@ -1,0 +1,140 @@
+{
+  "id": "T37",
+  "name": "get_norm_forward_kernel_asc",
+  "source": "e551d3a1236294af0bd504887c4bed517ccb659a45e7b8f0e72c4620de3243c0",
+  "environment": {
+    "device": "Ascend950DT_9572",
+    "cores": 56,
+    "torch": "2.14.0+cpu",
+    "torch_npu": "2.14.0",
+    "tilelang": "0.1.16"
+  },
+  "profile": "branch",
+  "parameters": {
+    "with_out_bf16": "False",
+    "with_rstd": "True",
+    "hidden": "128",
+    "rms_group_size": "128",
+    "with_weight": "False",
+    "with_residual": "False",
+    "eps": "1e-06",
+    "out_scale": "1.0",
+    "x_dtype": "dtype('bfloat16')",
+    "weight_dtype": "dtype('float32')",
+    "out_config": "CastOutputConfig(torch_dtype=torch.float8_e4m3fn, sf_block=(1, 32), use_tma_aligned_col_major_sf=False, use_packed_ue8m0=False, use_e4m3_sf=False, round_sf=True, clamp_min_value=0.0001)",
+    "num_vec_cores": "56"
+  },
+  "config": "((128, 128, False, False, 1e-06, 1.0, dtype('bfloat16'), dtype('float32'), CastOutputConfig(torch_dtype=torch.float8_e4m3fn, sf_block=(1, 32), use_tma_aligned_col_major_sf=False, use_packed_ue8m0=False, use_e4m3_sf=False, round_sf=True, clamp_min_value=0.0001), 56, False, True), {})",
+  "inputs": {
+    "x": [
+      "torch.bfloat16",
+      [
+        1,
+        1,
+        128
+      ],
+      [
+        128,
+        128,
+        1
+      ]
+    ],
+    "out": [
+      "torch.float8_e4m3fn",
+      [
+        1,
+        1,
+        128
+      ],
+      [
+        128,
+        128,
+        1
+      ]
+    ],
+    "out_sf": [
+      "torch.float32",
+      [
+        1,
+        1,
+        4
+      ],
+      [
+        4,
+        4,
+        1
+      ]
+    ],
+    "out_bf16": [
+      "torch.bfloat16",
+      [
+        1,
+        1,
+        128
+      ],
+      [
+        128,
+        128,
+        1
+      ]
+    ],
+    "weight": [
+      "torch.float32",
+      [
+        128
+      ],
+      [
+        1
+      ]
+    ],
+    "rstd": [
+      "torch.float32",
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "residual": [
+      "torch.bfloat16",
+      [
+        1,
+        1,
+        128
+      ],
+      [
+        128,
+        128,
+        1
+      ]
+    ],
+    "residual_out": [
+      "torch.bfloat16",
+      [
+        1,
+        1,
+        128
+      ],
+      [
+        128,
+        128,
+        1
+      ]
+    ]
+  },
+  "indirect": [],
+  "status": "PASS",
+  "checked": [
+    "rstd"
+  ],
+  "core": [
+    "vector"
+  ],
+  "vf": [
+    "simd"
+  ],
+  "asc_sha256": "82a59b734e51f1684a3b6537fb6c5abff16ab09d857236d2fd1c0b16fcc3b6cb"
+}

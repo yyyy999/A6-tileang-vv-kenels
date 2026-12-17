@@ -9,6 +9,15 @@
     "torch_npu": "2.14.0",
     "tilelang": "0.1.16"
   },
+  "profile": "base",
+  "parameters": {
+    "has_draft_logprobs": "False",
+    "topk_n": "8",
+    "has_sum_smaller_probs": "False",
+    "has_confidence": "False",
+    "num_steps": "2",
+    "num_stop_tokens": "1"
+  },
   "config": "((False, False, 2, 1, False, 8), {})",
   "inputs": {
     "effective_token_ids": [
@@ -297,6 +306,7 @@
     ],
     "eos_token_id": 2
   },
+  "indirect": [],
   "status": "PASS",
   "checked": [
     "first_token_positions"

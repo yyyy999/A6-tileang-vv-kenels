@@ -9,6 +9,13 @@
     "torch_npu": "2.14.0",
     "tilelang": "0.1.16"
   },
+  "profile": "base",
+  "parameters": {
+    "hidden_size": "2048",
+    "hc_mult": "4",
+    "dtype": "dtype('bfloat16')",
+    "num_vec_cores": "56"
+  },
   "config": "((2048, 4, dtype('bfloat16'), 56), {})",
   "inputs": {
     "weight_hidden": [
@@ -45,6 +52,7 @@
       ]
     ]
   },
+  "indirect": [],
   "status": "PASS",
   "checked": [
     "weight_fused"

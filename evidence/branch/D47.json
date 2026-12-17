@@ -1,0 +1,62 @@
+{
+  "id": "D47",
+  "name": "apply_token_bitmask_tl",
+  "source": "cdbcb574ac06ee682d9634aaeb9d3ded4492c00c9309ebb0bc02c4a5459f34d0",
+  "environment": {
+    "device": "Ascend950DT_9572",
+    "cores": 56,
+    "torch": "2.14.0+cpu",
+    "torch_npu": "2.14.0",
+    "tilelang": "0.1.16"
+  },
+  "profile": "branch",
+  "parameters": {
+    "vocab_size": "64"
+  },
+  "config": "((64,), {})",
+  "inputs": {
+    "logits": [
+      "torch.float32",
+      [
+        1,
+        64
+      ],
+      [
+        64,
+        1
+      ]
+    ],
+    "bitmask": [
+      "torch.int32",
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "row_mask": [
+      "torch.bool",
+      [
+        1
+      ],
+      [
+        1
+      ]
+    ]
+  },
+  "indirect": [],
+  "status": "PASS",
+  "checked": [
+    "logits"
+  ],
+  "core": [
+    "vector"
+  ],
+  "vf": [
+    "simd"
+  ],
+  "asc_sha256": "d9bb7bb8f5988b02bfb2c62eb756f18373777789f3ec2786b3dd5eeaca918394"
+}
