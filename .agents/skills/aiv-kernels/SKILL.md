@@ -22,6 +22,10 @@ description: 在 yyyy999/A6-tileang-vv-kenels 中定位 DeepInfer 和 TileKernel
 * 批量执行 `python run.py D12 D13 --profile small --out runs/pair-01`。每次指定未用过的目录。不传 ID 会执行该模式全部入口。仅整套完成后用 `python audit.py --profile small runs/small-01` 核验对应整套目录。分批方案见 [PLAN.md](../../../PLAN.md)。
 * 保持 JIT、编译选项、种子、核数和校验阈值。未被要求修改算子时，不用替代实现、CPU 回退、删检查或跳过失败项来取得通过。新实验独立保存，避免覆盖 `evidence/`。重建清单会写文件，单纯查询不用执行 catalog.py 或 extract.py。
 
+## 性能用例
+
+从 [PERF_MICRO.md](../../../PERF_MICRO.md) 确认选形和分支，运行 `python perf_micro.py --list`。当前共有 14 个入口和 15 个设备任务。仅在空闲 A5 上用 `python profile_micro.py --out runs/perf-01` 串行采集。已有原始数据时用 `python profile_micro.py --audit --out runs/perf-01` 复核。对比时保留输入哈希、ASC、block 编号和采样范围。D00 两段要分开，D37 和 D45 的不同 block 走不同路径。缺少 PMU 时将周期标为缺失，不用 Event 推算。性能用例与原有 base、small、branch 独立归档。
+
 ## 报告
 
 列出 ID、函数、上游文件与行号、请求及实际 profile、主要 shape、命令、设备与版本、状态和记录路径。区分历史 A5 记录、本次 A5 执行与 A6 仿真。说明检查的是哪些输出或性质。性质检查、切片检查和 ASC 相同均不能证明所有数值或分支等价。

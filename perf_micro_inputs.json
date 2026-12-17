@@ -1,0 +1,1445 @@
+{
+  "D15": {
+    "name": "fused_sample_tl",
+    "upstream": "https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/deepinfer/model_executor/layers/tilelang_ops/asc/fused_sample.py#L94",
+    "seed": 1217,
+    "parameters": {
+      "has_outside_mass": "False",
+      "vocab_size": "16384",
+      "do_sample": "True",
+      "do_reject_sampling": "False",
+      "has_token_index": "False",
+      "has_sample_position_offsets": "False"
+    },
+    "inputs": {
+      "logits": {
+        "dtype": "torch.float32",
+        "shape": [
+          1,
+          16384
+        ],
+        "stride": [
+          16384,
+          1
+        ],
+        "sha256": "ce098b7c3a15e8f305b39283aad301c0439ca0ce05b50cc94ce7fc4f6e4fd82b"
+      },
+      "temperatures": {
+        "dtype": "torch.float32",
+        "shape": [
+          1
+        ],
+        "stride": [
+          1
+        ],
+        "sha256": "e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c"
+      },
+      "top_p": {
+        "dtype": "torch.float32",
+        "shape": [
+          1
+        ],
+        "stride": [
+          1
+        ],
+        "sha256": "d388666e2351caf97e32db79dd5efdff3de2d4073eff49ef61edc7d7fd6a6250"
+      },
+      "top_k": {
+        "dtype": "torch.int32",
+        "shape": [
+          1
+        ],
+        "stride": [
+          1
+        ],
+        "sha256": "097328e8c957de2428283954f6a1ee8ff7ad7def12e100a600178407f5decf24"
+      },
+      "sample_positions": {
+        "dtype": "torch.int32",
+        "shape": [
+          1
+        ],
+        "stride": [
+          1
+        ],
+        "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+      },
+      "sample_position_offsets": {
+        "dtype": "torch.int32",
+        "shape": [
+          1
+        ],
+        "stride": [
+          1
+        ],
+        "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+      },
+      "sample_position_delta": 0,
+      "seq_seeds": {
+        "dtype": "torch.uint64",
+        "shape": [
+          1
+        ],
+        "stride": [
+          1
+        ],
+        "sha256": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc"
+      },
+      "is_verify": {
+        "dtype": "torch.bool",
+        "shape": [
+          1
+        ],
+        "stride": [
+          1
+        ],
+        "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+      },
+      "logprobs": {
+        "dtype": "torch.float32",
+        "shape": [
+          1,
+          16384
+        ],
+        "stride": [
+          16384,
+          1
+        ],
+        "sha256": "928f2cfa2b76eb639314cc7ee85cb019f0af21a538d50b460ae2dd261a8a63c5"
+      },
+      "candidate_token_ids": {
+        "dtype": "torch.int32",
+        "shape": [
+          1
+        ],
+        "stride": [
+          1
+        ],
+        "sha256": "ad95131bc0b799c0b1af477fb14fcf26a6a9f76079e48bf090acb7e8367bfd0e"
+      },
+      "token_index": {
+        "dtype": "torch.int32",
+        "shape": [
+          1,
+          16384
+        ],
+        "stride": [
+          16384,
+          1
+        ],
+        "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31"
+      },
+      "last_nextn_token_logprobs": {
+        "dtype": "torch.float32",
+        "shape": [
+          0,
+          16384
+        ],
+        "stride": [
+          16384,
+          1
+        ],
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "mtp_info_read_rows": {
+        "dtype": "torch.int32",
+        "shape": [
+          1
+        ],
+        "stride": [
+          1
+        ],
+        "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+      },
+      "last_next_n_token_ids": {
+        "dtype": "torch.int32",
+        "shape": [
+          0
+        ],
+        "stride": [
+          1
+        ],
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "accept_result_verify": {
+        "dtype": "torch.bool",
+        "shape": [
+          1
+        ],
+        "stride": [
+          1
+        ],
+        "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+      },
+      "draft_selected_logprobs": {
+        "dtype": "torch.float32",
+        "shape": [
+          1
+        ],
+        "stride": [
+          1
+        ],
+        "sha256": "88ed01462501e8934e7604d9f80fcbc2ef6c1bcb78f0f0b81ce8789fd79d15b4"
+      },
+      "seed_offset": 0,
+      "eos_token_id": 2,
+      "lse_workspace": {
+        "dtype": "torch.float32",
+        "shape": [
+          1,
+          2
+        ],
+        "stride": [
+          2,
+          1
+        ],
+        "sha256": "9fa47e0f7de670393edb3160c240c851ed386c89441edbdcc7c9644f640ee1de"
+      },
+      "draft_outside_mass": {
+        "dtype": "torch.uint32",
+        "shape": [
+          1
+        ],
+        "stride": [
+          1
+        ],
+        "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+      }
+    }
+  },
+  "T22": {
+    "name": "mhc_pre_big_fuse_fwd_asc",
+    "upstream": "https://github.com/deepseek-ai/TileKernels/blob/370fc7fcc09a6f7ea04679ee65c9a9f3b50f4a18/tile_kernels/mhc/pre_big_fuse_asc.py#L52",
+    "seed": 1217,
+    "parameters": {
+      "x_dtype": "dtype('bfloat16')",
+      "rms_eps": "1e-06",
+      "mhc_pre_eps": "1e-06",
+      "mhc_sinkhorn_eps": "1e-06",
+      "mhc_post_mult_value": "2.0",
+      "sinkhorn_repeat": "4",
+      "h_blk": "256",
+      "n_splits": "2",
+      "token_block": "16",
+      "num_stages": "4",
+      "num_vec_cores": "56"
+    },
+    "inputs": {
+      "0": {
+        "dtype": "torch.float32",
+        "shape": [
+          2,
+          16,
+          24
+        ],
+        "stride": [
+          384,
+          24,
+          1
+        ],
+        "sha256": "b36be6af65cf457ba589b2f3ba6c4f85d98e8cfd1b451a0bf243e2e89046d685"
+      },
+      "1": {
+        "dtype": "torch.float32",
+        "shape": [
+          2,
+          16
+        ],
+        "stride": [
+          16,
+          1
+        ],
+        "sha256": "590fc26496b2a8e8950c05945bef2cfbb7c2107cf354db0ac365734c9347ddae"
+      },
+      "2": {
+        "dtype": "torch.float32",
+        "shape": [
+          3
+        ],
+        "stride": [
+          1
+        ],
+        "sha256": "a5b4d290ff7126439ef456dbd6b126ffc619c07146c45b9ba15a3bdb40bab57e"
+      },
+      "3": {
+        "dtype": "torch.float32",
+        "shape": [
+          24
+        ],
+        "stride": [
+          1
+        ],
+        "sha256": "ff09d8b3b55d7f3077294616f14de8d4ef528eaffaf80602756aa8c4d65af106"
+      },
+      "4": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          16,
+          4,
+          512
+        ],
+        "stride": [
+          2048,
+          512,
+          1
+        ],
+        "sha256": "d8da00a72a497309fc8ae61b4cf38081dd0cb04ef94fb55b646bb42b92457b34"
+      },
+      "5": {
+        "dtype": "torch.float32",
+        "shape": [
+          16,
+          4
+        ],
+        "stride": [
+          4,
+          1
+        ],
+        "sha256": "dbd880c08b0fb4a95e219f468b28b7ef23bc76caef1d1683b86f2ce81a1f0c2f"
+      },
+      "6": {
+        "dtype": "torch.float32",
+        "shape": [
+          16,
+          16
+        ],
+        "stride": [
+          16,
+          1
+        ],
+        "sha256": "4a18e7fe7bbb312a59e3fa060100bab712f87c84bfaa4cf7995da39116b41054"
+      },
+      "7": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          16,
+          512
+        ],
+        "stride": [
+          512,
+          1
+        ],
+        "sha256": "0fb65e1e1e1289498aaf25716e30c77ce10dbd5aa43ac56b430061c5f333dbdb"
+      }
+    }
+  },
+  "D45": {
+    "name": "store_kv_cache_tl",
+    "upstream": "https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/deepinfer/model_executor/layers/tilelang_ops/asc/store_kv_cache.py#L25",
+    "seed": 1217,
+    "parameters": {
+      "simt_store": "True",
+      "scatter_word_bytes": "4",
+      "swa_tail": "False",
+      "swa_rank_order": "False",
+      "layout": "KVCacheFormat(quantized_dtype='e4m3', quantized_elements=512, elements_per_sf=32, do_cast=True, sf_format='ue8m0', note='V41, main/swa kv.', token_interleaved=True)",
+      "block_size": "64"
+    },
+    "inputs": {
+      "kv": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          64,
+          512
+        ],
+        "stride": [
+          512,
+          1
+        ],
+        "sha256": "45895ca845f14b87411ba466534bb2e98063ba50c8bd3b4f74e8fae54fde7869"
+      },
+      "kv_cache": {
+        "dtype": "torch.uint8",
+        "shape": [
+          2,
+          64,
+          528
+        ],
+        "stride": [
+          33792,
+          528,
+          1
+        ],
+        "sha256": "2e1d1f24ad4c0336267e3f21f9e4083cfc299a1a41b208c12f42e166ce33f631"
+      },
+      "slot_mapping": {
+        "dtype": "torch.int32",
+        "shape": [
+          64
+        ],
+        "stride": [
+          1
+        ],
+        "sha256": "6a73bd554802e39b9bb210f0c8ec1c871efece731b33666ee8f1341ff1b2e237"
+      }
+    }
+  },
+  "T30": {
+    "name": "get_moe_topk_gate_forward_kernel_asc",
+    "upstream": "https://github.com/deepseek-ai/TileKernels/blob/370fc7fcc09a6f7ea04679ee65c9a9f3b50f4a18/tile_kernels/moe/moe_topk_gate_forward_asc.py#L14",
+    "seed": 1217,
+    "parameters": {
+      "num_topk": "4",
+      "num_routed_experts": "128",
+      "num_shared_experts": "0",
+      "num_duplicate_experts": "1",
+      "mask_exists": "False",
+      "fix_routing_mask_exists": "False",
+      "unmapped_topk_idx_exists": "False",
+      "to_physical_map_exists": "False",
+      "bias_exists": "False",
+      "image_token_mask_exists": "False",
+      "force_random_exists": "False",
+      "scores_exists": "False",
+      "num_vec_cores": "56"
+    },
+    "inputs": {
+      "logits": {
+        "dtype": "torch.float32",
+        "shape": [
+          112,
+          128
+        ],
+        "stride": [
+          128,
+          1
+        ],
+        "sha256": "55e16d04975eeb272fdc7608d7b8052e94b5d6202f4d034b6ae6373bbc55ab80"
+      },
+      "bias": {
+        "dtype": "torch.float32",
+        "shape": [
+          128
+        ],
+        "stride": [
+          1
+        ],
+        "sha256": "8527dffb801f17d275453d9e82940be611ebebc16b5363147a1a0789a1420eb6"
+      },
+      "image_bias": {
+        "dtype": "torch.float32",
+        "shape": [
+          128
+        ],
+        "stride": [
+          1
+        ],
+        "sha256": "c059bf6cf9e634528ee389fe7006d4104926ac3f9dbf6e9e41b50c18d25149bf"
+      },
+      "image_token_mask": {
+        "dtype": "torch.bool",
+        "shape": [
+          112
+        ],
+        "stride": [
+          1
+        ],
+        "sha256": "b5fdab78d8947eacc864bfeecb4d2100780e5afe1cd8efafb124887913ac49fa"
+      },
+      "mask": {
+        "dtype": "torch.bool",
+        "shape": [
+          112
+        ],
+        "stride": [
+          1
+        ],
+        "sha256": "b5fdab78d8947eacc864bfeecb4d2100780e5afe1cd8efafb124887913ac49fa"
+      },
+      "fix_routing_mask": {
+        "dtype": "torch.bool",
+        "shape": [
+          112
+        ],
+        "stride": [
+          1
+        ],
+        "sha256": "b5fdab78d8947eacc864bfeecb4d2100780e5afe1cd8efafb124887913ac49fa"
+      },
+      "to_physical_map": {
+        "dtype": "torch.int32",
+        "shape": [
+          128,
+          1
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "sha256": "076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560"
+      },
+      "logical_count": {
+        "dtype": "torch.int32",
+        "shape": [
+          128
+        ],
+        "stride": [
+          1
+        ],
+        "sha256": "d585e10d1e2240e9af79fc1cf8d11e11420b5306480b469b587e85630fcb0c9f"
+      },
+      "topk_idx": {
+        "dtype": "torch.int64",
+        "shape": [
+          112,
+          4
+        ],
+        "stride": [
+          4,
+          1
+        ],
+        "sha256": "6cf1b57d59e7111bc218dfb01dda93ac0f776715599a1c69f89035bd20c16a10"
+      },
+      "unmapped_topk_idx": {
+        "dtype": "torch.int64",
+        "shape": [
+          112,
+          4
+        ],
+        "stride": [
+          4,
+          1
+        ],
+        "sha256": "6cf1b57d59e7111bc218dfb01dda93ac0f776715599a1c69f89035bd20c16a10"
+      },
+      "topk_weights": {
+        "dtype": "torch.float32",
+        "shape": [
+          112,
+          4
+        ],
+        "stride": [
+          4,
+          1
+        ],
+        "sha256": "840b7565eda36cf8374e8effd88db0304de12543d3b2337dd3ffaec4e4e75eb4"
+      },
+      "scores": {
+        "dtype": "torch.float32",
+        "shape": [
+          112,
+          128
+        ],
+        "stride": [
+          128,
+          1
+        ],
+        "sha256": "90aaeac4fc03dc710d5d2d43aca3103a4e94b56af4d36c8740b15d37e67f1505"
+      },
+      "force_random": {
+        "dtype": "torch.bool",
+        "shape": [
+          112
+        ],
+        "stride": [
+          1
+        ],
+        "sha256": "b5fdab78d8947eacc864bfeecb4d2100780e5afe1cd8efafb124887913ac49fa"
+      },
+      "_num_shared_experts": 0,
+      "routed_scaling_factor": 1.0,
+      "ep_rank": 0
+    }
+  },
+  "D37": {
+    "name": "rejection_sampling_tl",
+    "upstream": "https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/deepinfer/model_executor/layers/tilelang_ops/asc/random_sampling.py#L544",
+    "seed": 1217,
+    "parameters": {
+      "has_outside_mass": "False",
+      "mode": "'seed'",
+      "debug_config": "None",
+      "vocab_size": "4096"
+    },
+    "inputs": {
+      "probs": {
+        "dtype": "torch.float32",
+        "shape": [
+          2,
+          4096
+        ],
+        "stride": [
+          4096,
+          1
+        ],
+        "sha256": "86ce5313879d302621f20d9c26161aebab760baedf772f8198a6237cb7017ed1"
+      },
+      "draft_probs": {
+        "dtype": "torch.float32",
+        "shape": [
+          2,
+          4096
+        ],
+        "stride": [
+          4096,
+          1
+        ],
+        "sha256": "9b0b01c13f6dc04d1d3721cd2cb2d0d810c6e147c0da42fd71d19b6efa6accc6"
+      },
+      "draft_token_ids": {
+        "dtype": "torch.int32",
+        "shape": [
+          2
+        ],
+        "stride": [
+          1
+        ],
+        "sha256": "4b14e0b40b16df41e99ddd15fadc5ec747b124ca81f1275f592b4b0035a72cbb"
+      },
+      "seq_seeds": {
+        "dtype": "torch.uint64",
+        "shape": [
+          2
+        ],
+        "stride": [
+          1
+        ],
+        "sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb"
+      },
+      "sample_positions": {
+        "dtype": "torch.int32",
+        "shape": [
+          2
+        ],
+        "stride": [
+          1
+        ],
+        "sha256": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc"
+      },
+      "draft_outside_mass": {
+        "dtype": "torch.uint32",
+        "shape": [
+          2
+        ],
+        "stride": [
+          1
+        ],
+        "sha256": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc"
+      },
+      "out": {
+        "dtype": "torch.int32",
+        "shape": [
+          2
+        ],
+        "stride": [
+          1
+        ],
+        "sha256": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc"
+      }
+    }
+  },
+  "D00": {
+    "name": "candidate_block_max_tl",
+    "upstream": "https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/deepinfer/model_executor/layers/tilelang_ops/asc/candidate_blocks.py#L9",
+    "seed": 1217,
+    "parameters": {
+      "max_model_len": "512",
+      "block_size": "16"
+    },
+    "inputs": {
+      "logits": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          65,
+          512
+        ],
+        "stride": [
+          512,
+          1
+        ],
+        "sha256": "eac1f7c167c0004f4d544f944b129a22bdc890d13c4f5b787d29e0f4772ef22b"
+      },
+      "valid_lens": {
+        "dtype": "torch.int32",
+        "shape": [
+          65
+        ],
+        "stride": [
+          1
+        ],
+        "sha256": "03d2e79acf549cf6c991bdb4fb7079fae6b9a66d695b5add5b515113f1918c1e"
+      },
+      "block_scores": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          65,
+          32
+        ],
+        "stride": [
+          32,
+          1
+        ],
+        "sha256": "1272b4bdc4d11bfaa0b1eee98824a0739c3e289d08707811226deaeb1d9fb27c"
+      },
+      "valid_blocks": {
+        "dtype": "torch.int32",
+        "shape": [
+          65
+        ],
+        "stride": [
+          1
+        ],
+        "sha256": "9c0095c04ef53d9df41602f3783c90ef3c3e27cc9d0b38262d23930db6313f5a"
+      },
+      "task_records": {
+        "dtype": "torch.uint64",
+        "shape": [
+          65
+        ],
+        "stride": [
+          1
+        ],
+        "sha256": "20aa497d9bd4c19e851e3df6e386700faada213db38acf7679f6365832830b3d"
+      },
+      "num_tasks": {
+        "dtype": "torch.int32",
+        "shape": [
+          1
+        ],
+        "stride": [
+          1
+        ],
+        "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+      },
+      "core_offsets": {
+        "dtype": "torch.int32",
+        "shape": [
+          448
+        ],
+        "stride": [
+          1
+        ],
+        "sha256": "7b4fc1a8dbe6b6121f16ada516e2ac27e02964716bacea5fb7d07cf30595948e"
+      }
+    }
+  },
+  "T01": {
+    "name": "get_engram_gate_bwd_kernel_asc",
+    "upstream": "https://github.com/deepseek-ai/TileKernels/blob/370fc7fcc09a6f7ea04679ee65c9a9f3b50f4a18/tile_kernels/engram/engram_gate_bwd_asc.py#L9",
+    "seed": 1217,
+    "parameters": {
+      "hidden_size": "256",
+      "scalar": "1.0",
+      "clamp_value": "1e-06",
+      "hc_mult": "4",
+      "has_image_token_mask": "False",
+      "has_value_norm": "False",
+      "x_dtype": "dtype('bfloat16')",
+      "wv_dtype": "dtype('bfloat16')",
+      "num_vec_cores": "56"
+    },
+    "inputs": {
+      "grad_out": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          57,
+          4,
+          256
+        ],
+        "stride": [
+          1024,
+          256,
+          1
+        ],
+        "sha256": "ee642e5fecd82dd042b820f3df9df2d5612d928b66ca1d8ac64678727403dc60"
+      },
+      "hidden_states": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          57,
+          4,
+          256
+        ],
+        "stride": [
+          1024,
+          256,
+          1
+        ],
+        "sha256": "56bcb5a7c4aa9b4fc5d2147b5e50bd6de6c45687a39db37e422e0b55b04d46f3"
+      },
+      "kv": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          57,
+          5,
+          256
+        ],
+        "stride": [
+          1280,
+          256,
+          1
+        ],
+        "sha256": "251a7d917d328fa9a5405f1f8c9910baebf40ecaef1df424526c2243532a3723"
+      },
+      "weight_xk_fused": {
+        "dtype": "torch.float32",
+        "shape": [
+          4,
+          256
+        ],
+        "stride": [
+          256,
+          1
+        ],
+        "sha256": "a53397f15dbb3aec3a9a6ab962b5c8eca5097dd8decf2e4324708be882203205"
+      },
+      "weight_value": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          256
+        ],
+        "stride": [
+          1
+        ],
+        "sha256": "3240c68b16e9952ea775eada9cef4b64420bd9662906e3dfceaca5469e739366"
+      },
+      "dot": {
+        "dtype": "torch.float32",
+        "shape": [
+          57,
+          4
+        ],
+        "stride": [
+          4,
+          1
+        ],
+        "sha256": "57fe780cc6b7af239bbd13c6614c6d7ad03203f06411ec7d169614dbcfb23a68"
+      },
+      "gate_score": {
+        "dtype": "torch.float32",
+        "shape": [
+          57,
+          4
+        ],
+        "stride": [
+          4,
+          1
+        ],
+        "sha256": "72cc8464e673b507d44f664b632731e9d436e1450fa116517ab66603bfb72677"
+      },
+      "rstd_x": {
+        "dtype": "torch.float32",
+        "shape": [
+          57,
+          4
+        ],
+        "stride": [
+          4,
+          1
+        ],
+        "sha256": "d8e564d92eb4b519107a834332dc10918e7581cf10d3e6aaa4410b62508d98ef"
+      },
+      "rstd_kv": {
+        "dtype": "torch.float32",
+        "shape": [
+          57,
+          4
+        ],
+        "stride": [
+          4,
+          1
+        ],
+        "sha256": "1cf83d0ea0e80fee25a39b54951324a763574a5a675f824d3dc4f5b28a699328"
+      },
+      "image_token_mask": {
+        "dtype": "torch.bool",
+        "shape": [
+          57
+        ],
+        "stride": [
+          1
+        ],
+        "sha256": "65a16cb7861335d5ace3c60718b5052e44660726da4cd13bb745381b235a1785"
+      },
+      "grad_x": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          57,
+          4,
+          256
+        ],
+        "stride": [
+          1024,
+          256,
+          1
+        ],
+        "sha256": "03a13f778c66c9919bfb192d15383915879beb6cbff453597ec48a6179c4ead5"
+      },
+      "grad_kv": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          57,
+          5,
+          256
+        ],
+        "stride": [
+          1280,
+          256,
+          1
+        ],
+        "sha256": "6f422ee97ab03e0902f7bcf24be63b04644b319cfe4e2c9605289793f673e7ae"
+      },
+      "grad_w_partial": {
+        "dtype": "torch.float32",
+        "shape": [
+          56,
+          4,
+          256
+        ],
+        "stride": [
+          1024,
+          256,
+          1
+        ],
+        "sha256": "3b514620a85732b9db38ab6effb593e8aa665f6c45d419db6d3ec78bc2c7df53"
+      }
+    }
+  },
+  "D29": {
+    "name": "yoco_cp_boundary_fused_tl",
+    "upstream": "https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/deepinfer/model_executor/layers/tilelang_ops/asc/prepare_cp_mirror.py#L418",
+    "seed": 1217,
+    "parameters": {
+      "cp_size": "2",
+      "layout_compress_ratio": "2"
+    },
+    "inputs": {
+      "cu_seqlens_q": {
+        "dtype": "torch.int32",
+        "shape": [
+          3
+        ],
+        "stride": [
+          1
+        ],
+        "sha256": "b96dbe9c3b96883d33acfb52d7c45bcc34fdb42ace8ddb07939f5c48777b91f8"
+      },
+      "cu_seqlens_k": {
+        "dtype": "torch.int32",
+        "shape": [
+          3
+        ],
+        "stride": [
+          1
+        ],
+        "sha256": "b96dbe9c3b96883d33acfb52d7c45bcc34fdb42ace8ddb07939f5c48777b91f8"
+      },
+      "cu_seqlens_q_c": {
+        "dtype": "torch.int32",
+        "shape": [
+          3
+        ],
+        "stride": [
+          1
+        ],
+        "sha256": "a09a24f5e990366b86c28704df00ad4e49555046769c28a158b1c2d0069a391e"
+      },
+      "cu_lens": {
+        "dtype": "torch.int32",
+        "shape": [
+          3,
+          3
+        ],
+        "stride": [
+          3,
+          1
+        ],
+        "sha256": "c38236f1e6d5ba2e8616b0c8a115bf8bf0814ddae740ac6cbea93d063417cd0e"
+      },
+      "yoco_contrib_index": {
+        "dtype": "torch.int32",
+        "shape": [
+          256
+        ],
+        "stride": [
+          1
+        ],
+        "sha256": "5f4ecdb7b71c3e403983fe405cddcdc2f2576b655fdb3e80d94a6f7c32e58bc2"
+      },
+      "yoco_gathered_reverse_index": {
+        "dtype": "torch.int32",
+        "shape": [
+          512
+        ],
+        "stride": [
+          1
+        ],
+        "sha256": "d0ff1b294b5288d1ae1421eadf5b2d38a8752b76d472ff30bed9028e25b1c5b8"
+      },
+      "cp_rank": 0
+    }
+  },
+  "T37": {
+    "name": "get_norm_forward_kernel_asc",
+    "upstream": "https://github.com/deepseek-ai/TileKernels/blob/370fc7fcc09a6f7ea04679ee65c9a9f3b50f4a18/tile_kernels/quant/norm_forward_asc.py#L33",
+    "seed": 1217,
+    "parameters": {
+      "with_out_bf16": "True",
+      "with_rstd": "True",
+      "hidden": "1024",
+      "rms_group_size": "1024",
+      "with_weight": "True",
+      "with_residual": "False",
+      "eps": "1e-06",
+      "out_scale": "1.0",
+      "x_dtype": "dtype('bfloat16')",
+      "weight_dtype": "dtype('float32')",
+      "out_config": "CastOutputConfig(torch_dtype=torch.float8_e4m3fn, sf_block=(1, 32), use_tma_aligned_col_major_sf=False, use_packed_ue8m0=False, use_e4m3_sf=False, round_sf=True, clamp_min_value=0.0001)",
+      "num_vec_cores": "56"
+    },
+    "inputs": {
+      "x": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          1,
+          16,
+          1024
+        ],
+        "stride": [
+          16384,
+          1024,
+          1
+        ],
+        "sha256": "c964ec02ca87811a32a9bc535c58166072647f36c47db6ab5cefc7cb3216247f"
+      },
+      "out": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          1,
+          16,
+          1024
+        ],
+        "stride": [
+          16384,
+          1024,
+          1
+        ],
+        "sha256": "cdc9bf38e4a08af90136fde3838752c717382edd2b719ce95322f9034836d655"
+      },
+      "out_sf": {
+        "dtype": "torch.float32",
+        "shape": [
+          1,
+          16,
+          32
+        ],
+        "stride": [
+          512,
+          32,
+          1
+        ],
+        "sha256": "e2bccd848ec4c4396a4af2ac843402b6c1e1a5efb8057c7090a26366f55da5dd"
+      },
+      "out_bf16": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          1,
+          16,
+          1024
+        ],
+        "stride": [
+          16384,
+          1024,
+          1
+        ],
+        "sha256": "2f51d7ae119f1bb06ede7dce176a7f3eea905e96c97033ea1f07f3ad2d624173"
+      },
+      "weight": {
+        "dtype": "torch.float32",
+        "shape": [
+          1024
+        ],
+        "stride": [
+          1
+        ],
+        "sha256": "d532cbd74f5f94a1a015fe2b60aa7576a9c61a187995bd0ee0788e14be55de70"
+      },
+      "rstd": {
+        "dtype": "torch.float32",
+        "shape": [
+          1,
+          16
+        ],
+        "stride": [
+          16,
+          1
+        ],
+        "sha256": "21945155048f1d305d106efb2de0c3a69a7148496e65d5b9e8d8abc1c748e012"
+      },
+      "residual": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          1,
+          16,
+          1024
+        ],
+        "stride": [
+          16384,
+          1024,
+          1
+        ],
+        "sha256": "1a4ee580683d8c85e6e3cbba3b779515881bf6fc4e044b9b704e39be396eb2c6"
+      },
+      "residual_out": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          1,
+          16,
+          1024
+        ],
+        "stride": [
+          16384,
+          1024,
+          1
+        ],
+        "sha256": "026c33bbf57d15e83955239f700b2bee4b3223f2b9e325a5ba31691e4dac50a8"
+      }
+    }
+  },
+  "D16": {
+    "name": "_fused_norm_rope_cast_store_kvcache_kernel",
+    "upstream": "https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/deepinfer/model_executor/layers/tilelang_ops/asc/fused_transform.py#L27",
+    "seed": 1217,
+    "parameters": {
+      "heads_per_simd": "1",
+      "pipeline_stages": "3",
+      "post_rows": "1",
+      "rstd_rows": "0",
+      "retain_input": "True",
+      "input_is_flat": "True",
+      "input_head_burst": "True",
+      "num_heads": "1",
+      "head_dim": "128",
+      "do_norm": "True",
+      "norm_eps": "1e-06",
+      "do_rope": "True",
+      "rotary_dim": "64",
+      "rope_offset": "64",
+      "positions_dtype": "'int32'",
+      "is_neox": "False",
+      "conjugate": "False",
+      "cast_fmt": "'e4m3'",
+      "num_per_channels": "32",
+      "round_sf": "True",
+      "sf_format": "'ue8m0'",
+      "return_bf16": "True",
+      "bf16_stage": "'transform'",
+      "return_quant": "True",
+      "do_cast": "True",
+      "is_fp4": "False",
+      "quantized_elements": "128",
+      "elements_per_sf": "32",
+      "num_scales": "4",
+      "sf_storage": "4",
+      "cache_sf_format": "'ue8m0'",
+      "store_cache": "True",
+      "token_interleaved": "False",
+      "block_size": "64",
+      "small_batch": "False"
+    },
+    "inputs": {
+      "x": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          4,
+          128
+        ],
+        "stride": [
+          128,
+          1
+        ],
+        "sha256": "8d39127f6b91f7e438d14a2b76e98d1ff37a82883a5aa86469c940d8c64e40c1"
+      },
+      "weight": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          128
+        ],
+        "stride": [
+          1
+        ],
+        "sha256": "dedc15a81ca39a987cdfd488a715c3b2490b99ac956b0a519d1c155e267f0e4b"
+      },
+      "positions": {
+        "dtype": "torch.int32",
+        "shape": [
+          4
+        ],
+        "stride": [
+          1
+        ],
+        "sha256": "baed642339816affb3fe8719792d0e4ce82f12db72b7373d244eaa65445800fe"
+      },
+      "cossin": {
+        "dtype": "torch.float32",
+        "shape": [
+          4,
+          64
+        ],
+        "stride": [
+          64,
+          1
+        ],
+        "sha256": "078da46d8535f5324707211370ca944c74eb152cef97d80fea5a05cd15d1f939"
+      },
+      "out_bf16": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          4,
+          128
+        ],
+        "stride": [
+          128,
+          1
+        ],
+        "sha256": "6885a003a5792787dc00987b4dfda3ad1fee81d52cad8661cd4d7d7debbaa2f4"
+      },
+      "out_quant": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          4,
+          128
+        ],
+        "stride": [
+          128,
+          1
+        ],
+        "sha256": "c4a9617222a9d067b2733d9507863f1203d3311d7993d1cf903ec1b90ae258be"
+      },
+      "out_sf": {
+        "dtype": "torch.uint8",
+        "shape": [
+          4,
+          4
+        ],
+        "stride": [
+          4,
+          1
+        ],
+        "sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb"
+      },
+      "kv_cache": {
+        "dtype": "torch.uint8",
+        "shape": [
+          1,
+          64,
+          132
+        ],
+        "stride": [
+          8448,
+          132,
+          1
+        ],
+        "sha256": "0f47ecf52af95b17e5b78e1ac181dc092897de95163da5d708eee4331918cf16"
+      },
+      "slot_mapping": {
+        "dtype": "torch.int32",
+        "shape": [
+          4
+        ],
+        "stride": [
+          1
+        ],
+        "sha256": "c59c3a4e0ab1f7190a61448fc4c987e8fc0ec7da71c1764ac5f2f4c4f8a83c17"
+      }
+    }
+  },
+  "D43": {
+    "name": "select_state_slice_tl",
+    "upstream": "https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/deepinfer/model_executor/layers/tilelang_ops/asc/state_cache.py#L73",
+    "seed": 1217,
+    "parameters": {
+      "block_size_kvstore": "64",
+      "block_size_inference": "32",
+      "num_layers": "2",
+      "feature_dim": "1024"
+    },
+    "inputs": {
+      "state_tensor": {
+        "dtype": "torch.uint8",
+        "shape": [
+          2,
+          32,
+          1024
+        ],
+        "stride": [
+          32768,
+          1024,
+          1
+        ],
+        "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31"
+      },
+      "state_cache": {
+        "dtype": "torch.uint8",
+        "shape": [
+          2,
+          64,
+          1024
+        ],
+        "stride": [
+          65536,
+          1024,
+          1
+        ],
+        "sha256": "7290e81119bc0895d4d91b03908a87c205ad2add65b19fe55826f5b740c714f7"
+      },
+      "last_hit_position": 73
+    }
+  },
+  "T00": {
+    "name": "get_engram_fused_weight_kernel_asc",
+    "upstream": "https://github.com/deepseek-ai/TileKernels/blob/370fc7fcc09a6f7ea04679ee65c9a9f3b50f4a18/tile_kernels/engram/engram_fused_weight_asc.py#L9",
+    "seed": 1217,
+    "parameters": {
+      "hidden_size": "512",
+      "hc_mult": "4",
+      "dtype": "dtype('bfloat16')",
+      "num_vec_cores": "56"
+    },
+    "inputs": {
+      "weight_hidden": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          4,
+          512
+        ],
+        "stride": [
+          512,
+          1
+        ],
+        "sha256": "618184d9259126cdf1b4c2387b45aff277b684cee1438a205fb5c172db210be1"
+      },
+      "weight_embed": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          4,
+          512
+        ],
+        "stride": [
+          512,
+          1
+        ],
+        "sha256": "4bf7a2e42f87d3c6442af5019924f2245085d678221f5da40ea4100c967d945f"
+      },
+      "weight_fused": {
+        "dtype": "torch.float32",
+        "shape": [
+          4,
+          512
+        ],
+        "stride": [
+          512,
+          1
+        ],
+        "sha256": "a59d406cd13142c70c788c2a1e5d621d43e15e0d52f4b03d2844a87bd401f61a"
+      }
+    }
+  },
+  "T42": {
+    "name": "get_per_token_cast_kernel_asc",
+    "upstream": "https://github.com/deepseek-ai/TileKernels/blob/370fc7fcc09a6f7ea04679ee65c9a9f3b50f4a18/tile_kernels/quant/per_token_cast_asc.py#L13",
+    "seed": 1217,
+    "parameters": {
+      "hidden": "512",
+      "token_stride": "512",
+      "in_config": "CastInputConfig(torch_dtype=torch.bfloat16, sf_block=(1, 1), use_tma_aligned_col_major_sf=False, use_packed_ue8m0=False, use_e4m3_sf=False)",
+      "out_config": "CastOutputConfig(torch_dtype=torch.float8_e4m3fn, sf_block=(1, 32), use_tma_aligned_col_major_sf=False, use_packed_ue8m0=False, use_e4m3_sf=False, round_sf=True, clamp_min_value=0.0001)",
+      "sf_only": "False",
+      "cast_only": "False",
+      "small_batch": "False",
+      "stochastic_cast": "False",
+      "num_vec_cores": "56"
+    },
+    "inputs": {
+      "x": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          32,
+          512
+        ],
+        "stride": [
+          512,
+          1
+        ],
+        "sha256": "c964ec02ca87811a32a9bc535c58166072647f36c47db6ab5cefc7cb3216247f"
+      },
+      "x_sf": {
+        "dtype": "torch.float32",
+        "shape": [
+          1,
+          1
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "sha256": "65a1a0e26b4f12486146f36688af0adb0cec647adba1693de3306b2b6944ba4f"
+      },
+      "out": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          32,
+          512
+        ],
+        "stride": [
+          512,
+          1
+        ],
+        "sha256": "21f64f696c0dd3dce1f6a7846913e87c526ca025d0dd23d9b254874b1bb7fe58"
+      },
+      "out_sf": {
+        "dtype": "torch.float32",
+        "shape": [
+          32,
+          16
+        ],
+        "stride": [
+          16,
+          1
+        ],
+        "sha256": "2cc29b7e8a4c06ba4229766e1fedf513047985d1c65b46b221642c38b3bac835"
+      }
+    }
+  },
+  "T27": {
+    "name": "mhc_sinkhorn_fwd_asc",
+    "upstream": "https://github.com/deepseek-ai/TileKernels/blob/370fc7fcc09a6f7ea04679ee65c9a9f3b50f4a18/tile_kernels/mhc/sinkhorn_asc.py#L28",
+    "seed": 1217,
+    "parameters": {
+      "repeat": "4",
+      "eps": "1e-06",
+      "token_block_size": "4",
+      "num_vec_cores": "56"
+    },
+    "inputs": {
+      "0": {
+        "dtype": "torch.float32",
+        "shape": [
+          4,
+          4,
+          4
+        ],
+        "stride": [
+          16,
+          4,
+          1
+        ],
+        "sha256": "464d3ad667ad194e00e8174b05bc49caf42fd8942415d4dc3f1b8586213e3c1a"
+      },
+      "1": {
+        "dtype": "torch.float32",
+        "shape": [
+          4,
+          4,
+          4
+        ],
+        "stride": [
+          16,
+          4,
+          1
+        ],
+        "sha256": "f07897c03b8b468a0b59a8eb05c716d6347e1834c4afa0f40614dbce57209e20"
+      }
+    }
+  }
+}

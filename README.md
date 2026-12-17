@@ -6,6 +6,8 @@
 
 打开 Excel 的「算子清单」，按编号或函数名筛选，复制 E 列命令到仓库根目录执行。「最小实参」按编号列出每个张量和标量。「复测命令」列出 233 个用例和各自的 JSON、ASC 链接。「开关覆盖」列出布尔参数尚未测试的取值。
 
+研究性能时，先看 [14 个 perf_micro 用例](PERF_MICRO.md) 和 [完整输入清单](perf_micro_inputs.json)。`perf_micro.py` 负责构造输入、验证和 Event 测量，`profile_micro.py` 负责采集及核对 msprof op 的逐核周期。Excel 中的最小用例仍用于功能测试。
+
 ## 第一次使用
 
 ```bash
