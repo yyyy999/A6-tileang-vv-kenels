@@ -1,0 +1,59 @@
+{
+  "id": "T33",
+  "name": "get_batched_transpose_weight_sf_kernel_asc",
+  "source": "33617978c2536a15f670cbdac04171b7643c4b2fc1497fdda3943d33ae9bbfc7",
+  "environment": {
+    "device": "Ascend950DT_9572",
+    "cores": 56,
+    "torch": "2.14.0+cpu",
+    "torch_npu": "2.14.0",
+    "tilelang": "0.1.16"
+  },
+  "config": "((32, 56), {})",
+  "inputs": {
+    "num_blocks": [
+      "torch.int32",
+      [
+        1
+      ],
+      [
+        1
+      ]
+    ],
+    "weight_infos": [
+      "torch.int32",
+      [
+        1,
+        3
+      ],
+      [
+        3,
+        1
+      ]
+    ],
+    "ptrs": [
+      "torch.int64",
+      [
+        1,
+        3
+      ],
+      [
+        3,
+        1
+      ]
+    ],
+    "num_tasks": 1
+  },
+  "status": "PASS",
+  "checked": [
+    "ptr1",
+    "ptr2"
+  ],
+  "core": [
+    "vector"
+  ],
+  "vf": [
+    "simd"
+  ],
+  "asc_sha256": "625aa739a12a4de41c26bf85f24d8323629d270e6a25f2cf7d28767ecadd9511"
+}

@@ -1,0 +1,72 @@
+{
+  "id": "D10",
+  "name": "eplb_replicate_gain_tl",
+  "source": "519f09439264c7b99a066b41bcf4e24f57a053d795f4d866aaf749eb26f311a5",
+  "environment": {
+    "device": "Ascend950DT_9572",
+    "cores": 56,
+    "torch": "2.14.0+cpu",
+    "torch_npu": "2.14.0",
+    "tilelang": "0.1.16"
+  },
+  "config": "((64, 2, 8, 1), {})",
+  "inputs": {
+    "tokens": [
+      "torch.float32",
+      [
+        64,
+        2,
+        8
+      ],
+      [
+        16,
+        8,
+        1
+      ]
+    ],
+    "counts_f32": [
+      "torch.float32",
+      [
+        2,
+        8
+      ],
+      [
+        8,
+        1
+      ]
+    ],
+    "tie_offsets": [
+      "torch.float32",
+      [
+        8
+      ],
+      [
+        1
+      ]
+    ],
+    "gain_partial": [
+      "torch.float32",
+      [
+        2,
+        1,
+        8
+      ],
+      [
+        8,
+        8,
+        1
+      ]
+    ]
+  },
+  "status": "PASS",
+  "checked": [
+    "gain_partial"
+  ],
+  "core": [
+    "vector"
+  ],
+  "vf": [
+    "simd"
+  ],
+  "asc_sha256": "52ded230f9c4c047d0e7d52dc34b777d6ed31b148d99a1661b92df4778e13524"
+}

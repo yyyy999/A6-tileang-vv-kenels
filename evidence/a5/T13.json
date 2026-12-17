@@ -1,0 +1,93 @@
+{
+  "id": "T13",
+  "name": "mhc_multilayer_recompute_asc",
+  "source": "8e5e787732db301cf753713e0f4e218ad705b7bacb616677b7deed437bedc78e",
+  "environment": {
+    "device": "Ascend950DT_9572",
+    "cores": 56,
+    "torch": "2.14.0+cpu",
+    "torch_npu": "2.14.0",
+    "tilelang": "0.1.16"
+  },
+  "config": "((512, 56, dtype('bfloat16')), {})",
+  "inputs": {
+    "0": [
+      "torch.bfloat16",
+      [
+        64,
+        4,
+        1024
+      ],
+      [
+        4096,
+        1024,
+        1
+      ]
+    ],
+    "1": [
+      "torch.int64",
+      [
+        2
+      ],
+      [
+        1
+      ]
+    ],
+    "2": [
+      "torch.int64",
+      [
+        1
+      ],
+      [
+        1
+      ]
+    ],
+    "3": [
+      "torch.int64",
+      [
+        1
+      ],
+      [
+        1
+      ]
+    ],
+    "4": [
+      "torch.int64",
+      [
+        1
+      ],
+      [
+        1
+      ]
+    ],
+    "5": [
+      "torch.int64",
+      [
+        2
+      ],
+      [
+        1
+      ]
+    ],
+    "6": [
+      "torch.int64",
+      [
+        1
+      ],
+      [
+        1
+      ]
+    ]
+  },
+  "status": "PASS",
+  "checked": [
+    "ptr5"
+  ],
+  "core": [
+    "vector"
+  ],
+  "vf": [
+    "simd"
+  ],
+  "asc_sha256": "d1e9f71817f0186da11fdc6cdc87eb29c5fc9a706ca11af25ef6dcd64f1fc885"
+}

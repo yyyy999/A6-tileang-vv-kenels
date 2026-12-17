@@ -1,0 +1,65 @@
+{
+  "id": "D36",
+  "name": "random_sampling_tl",
+  "source": "02738b474fbd4030f6cea083e9ea2d0328c11723577cbf4fc2d31d325fb2b617",
+  "environment": {
+    "device": "Ascend950DT_9572",
+    "cores": 56,
+    "torch": "2.14.0+cpu",
+    "torch_npu": "2.14.0",
+    "tilelang": "0.1.16"
+  },
+  "config": "((4096, False), {})",
+  "inputs": {
+    "probs": [
+      "torch.float32",
+      [
+        64,
+        4096
+      ],
+      [
+        4096,
+        1
+      ]
+    ],
+    "seq_seeds": [
+      "torch.uint64",
+      [
+        64
+      ],
+      [
+        1
+      ]
+    ],
+    "sample_positions": [
+      "torch.int32",
+      [
+        64
+      ],
+      [
+        1
+      ]
+    ],
+    "out": [
+      "torch.int32",
+      [
+        64
+      ],
+      [
+        1
+      ]
+    ]
+  },
+  "status": "PASS",
+  "checked": [
+    "out"
+  ],
+  "core": [
+    "vector"
+  ],
+  "vf": [
+    "simd",
+    "simt"
+  ],
+  "asc_sha256": "6b7e06f9abc63be1332c6eecd1623b035181741ca0c537373879ce15795387cd"
+}

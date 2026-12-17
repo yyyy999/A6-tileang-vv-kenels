@@ -1,0 +1,78 @@
+{
+  "id": "T15",
+  "name": "mhc_fn_normw_merge_bwd_asc",
+  "source": "63c6d364ec61a651a7f1bb7e287147018e89b85f5684e1614dd491560053daeb",
+  "environment": {
+    "device": "Ascend950DT_9572",
+    "cores": 56,
+    "torch": "2.14.0+cpu",
+    "torch_npu": "2.14.0",
+    "tilelang": "0.1.16"
+  },
+  "config": "((24, 128, 3, 56), {})",
+  "inputs": {
+    "0": [
+      "torch.float32",
+      [
+        24,
+        1024
+      ],
+      [
+        1024,
+        1
+      ]
+    ],
+    "1": [
+      "torch.float32",
+      [
+        1024
+      ],
+      [
+        1
+      ]
+    ],
+    "2": [
+      "torch.float32",
+      [
+        24,
+        1024
+      ],
+      [
+        1024,
+        1
+      ]
+    ],
+    "3": [
+      "torch.float32",
+      [
+        24,
+        1024
+      ],
+      [
+        1024,
+        1
+      ]
+    ],
+    "4": [
+      "torch.float32",
+      [
+        1024
+      ],
+      [
+        1
+      ]
+    ]
+  },
+  "status": "PASS",
+  "checked": [
+    "3",
+    "4"
+  ],
+  "core": [
+    "vector"
+  ],
+  "vf": [
+    "simd"
+  ],
+  "asc_sha256": "dc727d54386637c16aa14c143b7ef550f5c4b06401f2ec44fcce827803171ce2"
+}

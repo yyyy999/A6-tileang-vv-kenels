@@ -1,0 +1,202 @@
+{
+  "id": "D15",
+  "name": "fused_sample_tl",
+  "source": "7b0c75e0cfaf094b6e9bae7af8d0d5a7fd2f4348050106371256ebfc6ce2936f",
+  "environment": {
+    "device": "Ascend950DT_9572",
+    "cores": 56,
+    "torch": "2.14.0+cpu",
+    "torch_npu": "2.14.0",
+    "tilelang": "0.1.16"
+  },
+  "config": "((4096, True, False, False, False, False), {})",
+  "inputs": {
+    "logits": [
+      "torch.float32",
+      [
+        8,
+        4096
+      ],
+      [
+        4096,
+        1
+      ]
+    ],
+    "temperatures": [
+      "torch.float32",
+      [
+        8
+      ],
+      [
+        1
+      ]
+    ],
+    "top_p": [
+      "torch.float32",
+      [
+        8
+      ],
+      [
+        1
+      ]
+    ],
+    "top_k": [
+      "torch.int32",
+      [
+        8
+      ],
+      [
+        1
+      ]
+    ],
+    "sample_positions": [
+      "torch.int32",
+      [
+        8
+      ],
+      [
+        1
+      ]
+    ],
+    "sample_position_offsets": [
+      "torch.int32",
+      [
+        8
+      ],
+      [
+        1
+      ]
+    ],
+    "sample_position_delta": 0,
+    "seq_seeds": [
+      "torch.uint64",
+      [
+        8
+      ],
+      [
+        1
+      ]
+    ],
+    "is_verify": [
+      "torch.bool",
+      [
+        8
+      ],
+      [
+        1
+      ]
+    ],
+    "logprobs": [
+      "torch.float32",
+      [
+        8,
+        4096
+      ],
+      [
+        4096,
+        1
+      ]
+    ],
+    "candidate_token_ids": [
+      "torch.int32",
+      [
+        8
+      ],
+      [
+        1
+      ]
+    ],
+    "token_index": [
+      "torch.int32",
+      [
+        8,
+        4096
+      ],
+      [
+        4096,
+        1
+      ]
+    ],
+    "last_nextn_token_logprobs": [
+      "torch.float32",
+      [
+        0,
+        4096
+      ],
+      [
+        4096,
+        1
+      ]
+    ],
+    "mtp_info_read_rows": [
+      "torch.int32",
+      [
+        8
+      ],
+      [
+        1
+      ]
+    ],
+    "last_next_n_token_ids": [
+      "torch.int32",
+      [
+        0
+      ],
+      [
+        1
+      ]
+    ],
+    "accept_result_verify": [
+      "torch.bool",
+      [
+        8
+      ],
+      [
+        1
+      ]
+    ],
+    "draft_selected_logprobs": [
+      "torch.float32",
+      [
+        8
+      ],
+      [
+        1
+      ]
+    ],
+    "seed_offset": 0,
+    "eos_token_id": 2,
+    "lse_workspace": [
+      "torch.float32",
+      [
+        8,
+        2
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "draft_outside_mass": [
+      "torch.uint32",
+      [
+        8
+      ],
+      [
+        1
+      ]
+    ]
+  },
+  "status": "PASS",
+  "checked": [
+    "logprobs"
+  ],
+  "core": [
+    "vector"
+  ],
+  "vf": [
+    "simd",
+    "simt"
+  ],
+  "asc_sha256": "0f7edd22e83f8b11d933d33d8e67e75b5b906258f1fc1e39dcaa371fa3e9d9f3"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "T45",
+  "name": "get_randn_kernel_asc",
+  "source": "448f4c29c63e939c08e5c6d87b7c6ed486e7186a608bcbfe7256c332a885d210",
+  "environment": {
+    "device": "Ascend950DT_9572",
+    "cores": 56,
+    "torch": "2.14.0+cpu",
+    "torch_npu": "2.14.0",
+    "tilelang": "0.1.16"
+  },
+  "config": "((dtype('float32'), 56, 1024, 2, 256, 1), {})",
+  "inputs": {
+    "output": [
+      "torch.float32",
+      [
+        4096
+      ],
+      [
+        1
+      ]
+    ],
+    "seed": 123
+  },
+  "status": "PASS",
+  "checked": [
+    "invariant: randn moments"
+  ],
+  "core": [
+    "vector"
+  ],
+  "vf": [
+    "simt"
+  ],
+  "asc_sha256": "b0ac15ed4ef96df8608800285b138c26cb36207bfc55172538f2788e6c1d1bee"
+}

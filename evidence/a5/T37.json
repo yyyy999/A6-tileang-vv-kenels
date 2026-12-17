@@ -1,0 +1,124 @@
+{
+  "id": "T37",
+  "name": "get_norm_forward_kernel_asc",
+  "source": "e551d3a1236294af0bd504887c4bed517ccb659a45e7b8f0e72c4620de3243c0",
+  "environment": {
+    "device": "Ascend950DT_9572",
+    "cores": 56,
+    "torch": "2.14.0+cpu",
+    "torch_npu": "2.14.0",
+    "tilelang": "0.1.16"
+  },
+  "config": "((1024, 1024, True, False, 1e-06, 1.0, dtype('bfloat16'), dtype('float32'), CastOutputConfig(torch_dtype=torch.float8_e4m3fn, sf_block=(1, 32), use_tma_aligned_col_major_sf=False, use_packed_ue8m0=False, use_e4m3_sf=False, round_sf=True, clamp_min_value=0.0001), 56, True, True), {})",
+  "inputs": {
+    "x": [
+      "torch.bfloat16",
+      [
+        2,
+        64,
+        1024
+      ],
+      [
+        65536,
+        1024,
+        1
+      ]
+    ],
+    "out": [
+      "torch.float8_e4m3fn",
+      [
+        2,
+        64,
+        1024
+      ],
+      [
+        65536,
+        1024,
+        1
+      ]
+    ],
+    "out_sf": [
+      "torch.float32",
+      [
+        2,
+        64,
+        32
+      ],
+      [
+        2048,
+        32,
+        1
+      ]
+    ],
+    "out_bf16": [
+      "torch.bfloat16",
+      [
+        2,
+        64,
+        1024
+      ],
+      [
+        65536,
+        1024,
+        1
+      ]
+    ],
+    "weight": [
+      "torch.float32",
+      [
+        1024
+      ],
+      [
+        1
+      ]
+    ],
+    "rstd": [
+      "torch.float32",
+      [
+        2,
+        64
+      ],
+      [
+        64,
+        1
+      ]
+    ],
+    "residual": [
+      "torch.bfloat16",
+      [
+        2,
+        64,
+        1024
+      ],
+      [
+        65536,
+        1024,
+        1
+      ]
+    ],
+    "residual_out": [
+      "torch.bfloat16",
+      [
+        2,
+        64,
+        1024
+      ],
+      [
+        65536,
+        1024,
+        1
+      ]
+    ]
+  },
+  "status": "PASS",
+  "checked": [
+    "rstd"
+  ],
+  "core": [
+    "vector"
+  ],
+  "vf": [
+    "simd"
+  ],
+  "asc_sha256": "5457682e9aa76ab9cf817c46a2c873e284bdd35baaf32c8cecdf39cfd29f2593"
+}

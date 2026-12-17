@@ -1,0 +1,64 @@
+{
+  "id": "D32",
+  "name": "prepare_prefill_ngram_tl",
+  "source": "1d63ce4ba2d8ebcff662e2a156e78e436ba9b611f9d27b8188701bf68fe32abb",
+  "environment": {
+    "device": "Ascend950DT_9572",
+    "cores": 56,
+    "torch": "2.14.0+cpu",
+    "torch_npu": "2.14.0",
+    "tilelang": "0.1.16"
+  },
+  "config": "((3, 0, -1), {})",
+  "inputs": {
+    "tokens": [
+      "torch.int32",
+      [
+        12
+      ],
+      [
+        1
+      ]
+    ],
+    "cu_q": [
+      "torch.int32",
+      [
+        3
+      ],
+      [
+        1
+      ]
+    ],
+    "query_index": [
+      "torch.int32",
+      [
+        8
+      ],
+      [
+        1
+      ]
+    ],
+    "output": [
+      "torch.int32",
+      [
+        8,
+        3
+      ],
+      [
+        3,
+        1
+      ]
+    ]
+  },
+  "status": "PASS",
+  "checked": [
+    "output"
+  ],
+  "core": [
+    "vector"
+  ],
+  "vf": [
+    "simt"
+  ],
+  "asc_sha256": "d069fa33e8c240d773d53fdc927c92ffbe388612f375fbe337607b8605532005"
+}

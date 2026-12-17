@@ -1,0 +1,64 @@
+{
+  "id": "T46",
+  "name": "get_rope_kernel_asc",
+  "source": "02b4036842f59f98ba2841306dd218c6e4638a45f9a31d27dc9b66a80633b5c6",
+  "environment": {
+    "device": "Ascend950DT_9572",
+    "cores": 56,
+    "torch": "2.14.0+cpu",
+    "torch_npu": "2.14.0",
+    "tilelang": "0.1.16"
+  },
+  "config": "((dtype('bfloat16'), dtype('int32'), 4, 64, True, False, False, 64, 256, 64, 56), {})",
+  "inputs": {
+    "x": [
+      "torch.bfloat16",
+      [
+        2,
+        16,
+        4,
+        64
+      ],
+      [
+        4096,
+        256,
+        64,
+        1
+      ]
+    ],
+    "cos_sin_cache": [
+      "torch.float32",
+      [
+        64,
+        64
+      ],
+      [
+        64,
+        1
+      ]
+    ],
+    "positions": [
+      "torch.int32",
+      [
+        2,
+        16
+      ],
+      [
+        16,
+        1
+      ]
+    ],
+    "seqlen_offsets": 0
+  },
+  "status": "PASS",
+  "checked": [
+    "x"
+  ],
+  "core": [
+    "vector"
+  ],
+  "vf": [
+    "simd"
+  ],
+  "asc_sha256": "8081a014a470a4433dc762db636b29133889dacaf609d45d70b81e3581490c50"
+}

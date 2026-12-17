@@ -1,0 +1,91 @@
+{
+  "id": "D31",
+  "name": "prepare_cp_compressed_metadata_tl",
+  "source": "c9f3b872d0c817825fa6a8d7628b908a3bd0211dee4bf8aeb1c50d863d00d5a6",
+  "environment": {
+    "device": "Ascend950DT_9572",
+    "cores": 56,
+    "torch": "2.14.0+cpu",
+    "torch_npu": "2.14.0",
+    "tilelang": "0.1.16"
+  },
+  "config": "((64, 2), {})",
+  "inputs": {
+    "cu_q": [
+      "torch.int32",
+      [
+        3
+      ],
+      [
+        1
+      ]
+    ],
+    "cu_k": [
+      "torch.int32",
+      [
+        3
+      ],
+      [
+        1
+      ]
+    ],
+    "cu_cq": [
+      "torch.int32",
+      [
+        3
+      ],
+      [
+        1
+      ]
+    ],
+    "seq_info": [
+      "torch.int32",
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        1
+      ]
+    ],
+    "blocks": [
+      "torch.int32",
+      [
+        8
+      ],
+      [
+        1
+      ]
+    ],
+    "positions": [
+      "torch.int32",
+      [
+        4
+      ],
+      [
+        1
+      ]
+    ],
+    "slots": [
+      "torch.int32",
+      [
+        4
+      ],
+      [
+        1
+      ]
+    ]
+  },
+  "status": "PASS",
+  "checked": [
+    "positions"
+  ],
+  "core": [
+    "vector"
+  ],
+  "vf": [
+    "simt"
+  ],
+  "asc_sha256": "23f26efc164ad8d0fc2fc4eaa506dc354c8449914d0b6cdd5bc006619035622b"
+}

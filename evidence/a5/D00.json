@@ -1,0 +1,95 @@
+{
+  "id": "D00",
+  "name": "candidate_block_max_tl",
+  "source": "e6b7ca56d88a9b352205a7aa96b3685fd70ea696816ced0fd7484f581561012d",
+  "environment": {
+    "device": "Ascend950DT_9572",
+    "cores": 56,
+    "torch": "2.14.0+cpu",
+    "torch_npu": "2.14.0",
+    "tilelang": "0.1.16"
+  },
+  "config": "((128, 16), {})",
+  "inputs": {
+    "logits": [
+      "torch.bfloat16",
+      [
+        32,
+        128
+      ],
+      [
+        128,
+        1
+      ]
+    ],
+    "valid_lens": [
+      "torch.int32",
+      [
+        32
+      ],
+      [
+        1
+      ]
+    ],
+    "block_scores": [
+      "torch.bfloat16",
+      [
+        32,
+        8
+      ],
+      [
+        8,
+        1
+      ]
+    ],
+    "valid_blocks": [
+      "torch.int32",
+      [
+        32
+      ],
+      [
+        1
+      ]
+    ],
+    "task_records": [
+      "torch.uint64",
+      [
+        32
+      ],
+      [
+        1
+      ]
+    ],
+    "num_tasks": [
+      "torch.int32",
+      [
+        1
+      ],
+      [
+        1
+      ]
+    ],
+    "core_offsets": [
+      "torch.int32",
+      [
+        448
+      ],
+      [
+        1
+      ]
+    ]
+  },
+  "status": "PASS",
+  "checked": [
+    "valid_blocks",
+    "block_scores (slice)"
+  ],
+  "core": [
+    "vector",
+    "vector"
+  ],
+  "vf": [
+    "simd"
+  ],
+  "asc_sha256": "2d33d47eac1cebdd682a85c8cf9265f68f705a1e07113e24d99d9f14c1e53716"
+}

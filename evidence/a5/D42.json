@@ -1,0 +1,88 @@
+{
+  "id": "D42",
+  "name": "compute_seqlens_q_by_confidence_rates_tl",
+  "source": "cc56942d9d3c2da1781bf5b197488fbc761437d289859583e727ed2ac53dc6bb",
+  "environment": {
+    "device": "Ascend950DT_9572",
+    "cores": 56,
+    "torch": "2.14.0+cpu",
+    "torch_npu": "2.14.0",
+    "tilelang": "0.1.16"
+  },
+  "config": "((2,), {})",
+  "inputs": {
+    "remap": [
+      "torch.int32",
+      [
+        8
+      ],
+      [
+        1
+      ]
+    ],
+    "prev_confidence_rates": [
+      "torch.float32",
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "cum_rates": [
+      "torch.float32",
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "seqlens_q": [
+      "torch.int32",
+      [
+        8
+      ],
+      [
+        1
+      ]
+    ],
+    "cu_seqlens_q": [
+      "torch.int32",
+      [
+        8
+      ],
+      [
+        1
+      ]
+    ],
+    "seqlens_q_cpu": [
+      "torch.int32",
+      [
+        8
+      ],
+      [
+        1
+      ]
+    ],
+    "total_q": 4,
+    "n_seq": 2
+  },
+  "status": "PASS",
+  "checked": [
+    "cu_seqlens_q (slice)",
+    "seqlens_q_cpu (slice)"
+  ],
+  "core": [
+    "vector"
+  ],
+  "vf": [
+    "simd",
+    "simt"
+  ],
+  "asc_sha256": "cab5ff0ec85efb822c67ff1f56f27d54f071ab64e288b0654d2dbedbdbdfd2f4"
+}

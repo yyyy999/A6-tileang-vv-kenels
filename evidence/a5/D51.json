@@ -1,0 +1,83 @@
+{
+  "id": "D51",
+  "name": "update_eplb_step_tl",
+  "source": "ad7f9509a0069191ee977744a9313e46ee3854a3cc14856af0aabaecbf3460ae",
+  "environment": {
+    "device": "Ascend950DT_9572",
+    "cores": 56,
+    "torch": "2.14.0+cpu",
+    "torch_npu": "2.14.0",
+    "tilelang": "0.1.16"
+  },
+  "config": "((2, 8, 4, 2, True), {})",
+  "inputs": {
+    "expert_count": [
+      "torch.int32",
+      [
+        2,
+        8
+      ],
+      [
+        8,
+        1
+      ]
+    ],
+    "expert_count_window": [
+      "torch.int32",
+      [
+        4,
+        2,
+        8
+      ],
+      [
+        16,
+        8,
+        1
+      ]
+    ],
+    "expert_count_window_index": [
+      "torch.int64",
+      [
+        1
+      ],
+      [
+        1
+      ]
+    ],
+    "local_tokens_per_step": [
+      "torch.int64",
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "load_balance_stat_index": [
+      "torch.int64",
+      [
+        1
+      ],
+      [
+        1
+      ]
+    ]
+  },
+  "status": "PASS",
+  "checked": [
+    "expert_count",
+    "expert_count_window (slice)",
+    "expert_count_window_index",
+    "load_balance_stat_index",
+    "local_tokens_per_step (slice)"
+  ],
+  "core": [
+    "vector"
+  ],
+  "vf": [
+    "simt"
+  ],
+  "asc_sha256": "2dddd282facccb4a0964c7696de33973800a2843a2313254b68ae2511224c3fb"
+}

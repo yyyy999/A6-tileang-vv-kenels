@@ -1,0 +1,71 @@
+{
+  "id": "D33",
+  "name": "copy_block_tables_tl",
+  "source": "c3594e4e4a71320ce6773856eb3681d596a0efd510dbc631e44c4379bd410572",
+  "environment": {
+    "device": "Ascend950DT_9572",
+    "cores": 56,
+    "torch": "2.14.0+cpu",
+    "torch_npu": "2.14.0",
+    "tilelang": "0.1.16"
+  },
+  "config": "((4, 8), {})",
+  "inputs": {
+    "seqlens_q": [
+      "torch.int32",
+      [
+        2
+      ],
+      [
+        1
+      ]
+    ],
+    "cu_seqlens_q": [
+      "torch.int32",
+      [
+        2
+      ],
+      [
+        1
+      ]
+    ],
+    "block_tables_in": [
+      "torch.int32",
+      [
+        16
+      ],
+      [
+        1
+      ]
+    ],
+    "block_tables_offsets": [
+      "torch.int32",
+      [
+        3
+      ],
+      [
+        1
+      ]
+    ],
+    "block_tables_out": [
+      "torch.int32",
+      [
+        8,
+        8
+      ],
+      [
+        8,
+        1
+      ]
+    ]
+  },
+  "status": "PASS",
+  "checked": [
+    "block_tables_out"
+  ],
+  "core": [
+    "vector"
+  ],
+  "vf": [],
+  "asc_sha256": "9ae864542345ecf50b13a31491afb244375ea90a67a236b75fafb6f97d960f2e"
+}

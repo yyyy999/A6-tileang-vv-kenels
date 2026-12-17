@@ -1,0 +1,46 @@
+{
+  "id": "T07",
+  "name": "get_engram_sinkhorn_step_reduce_kernel_asc",
+  "source": "e33c0d59c6af6ffc9fa7a9608091ea25ae4990b80b768c42de0431d2538adde5",
+  "environment": {
+    "device": "Ascend950DT_9572",
+    "cores": 56,
+    "torch": "2.14.0+cpu",
+    "torch_npu": "2.14.0",
+    "tilelang": "0.1.16"
+  },
+  "config": "((1024, 2, 56), {})",
+  "inputs": {
+    "col_sumsq_partial": [
+      "torch.float32",
+      [
+        2,
+        1024
+      ],
+      [
+        1024,
+        1
+      ]
+    ],
+    "col_sumsq": [
+      "torch.float32",
+      [
+        1024
+      ],
+      [
+        1
+      ]
+    ]
+  },
+  "status": "PASS",
+  "checked": [
+    "col_sumsq"
+  ],
+  "core": [
+    "vector"
+  ],
+  "vf": [
+    "simd"
+  ],
+  "asc_sha256": "a31a98ff0729e56d228aa51f966baab9920e6ac78b13efcb85045ef5b5238da2"
+}

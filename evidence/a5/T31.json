@@ -1,0 +1,58 @@
+{
+  "id": "T31",
+  "name": "get_normalize_weight_kernel_asc",
+  "source": "9c08de34c05bf28447e5f0b8d511d670ea1fd323c79bd442e32f2a336d7a9d25",
+  "environment": {
+    "device": "Ascend950DT_9572",
+    "cores": 56,
+    "torch": "2.14.0+cpu",
+    "torch_npu": "2.14.0",
+    "tilelang": "0.1.16"
+  },
+  "config": "((4, 56), {})",
+  "inputs": {
+    "topk_weights": [
+      "torch.float32",
+      [
+        64,
+        4
+      ],
+      [
+        4,
+        1
+      ]
+    ],
+    "denominator": [
+      "torch.float32",
+      [
+        64
+      ],
+      [
+        1
+      ]
+    ],
+    "normalized_weights": [
+      "torch.float32",
+      [
+        64,
+        4
+      ],
+      [
+        4,
+        1
+      ]
+    ]
+  },
+  "status": "PASS",
+  "checked": [
+    "denominator",
+    "normalized_weights"
+  ],
+  "core": [
+    "vector"
+  ],
+  "vf": [
+    "simt"
+  ],
+  "asc_sha256": "22d2cfa372f31c32d7d8a67e13642e67f62d5cb06c77fb01c2691bb4c5917015"
+}

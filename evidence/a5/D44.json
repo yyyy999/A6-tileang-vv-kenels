@@ -1,0 +1,51 @@
+{
+  "id": "D44",
+  "name": "load_state_to_cache_tl",
+  "source": "f27087305dc287a72f574af5b33f4d1bbf9ecddd046359aeba4470ed43c7e5a5",
+  "environment": {
+    "device": "Ascend950DT_9572",
+    "cores": 56,
+    "torch": "2.14.0+cpu",
+    "torch_npu": "2.14.0",
+    "tilelang": "0.1.16"
+  },
+  "config": "((64, 16, 2, 128), {})",
+  "inputs": {
+    "state_tensor": [
+      "torch.uint8",
+      [
+        2,
+        16,
+        128
+      ],
+      [
+        2048,
+        128,
+        1
+      ]
+    ],
+    "state_cache": [
+      "torch.uint8",
+      [
+        2,
+        64,
+        128
+      ],
+      [
+        8192,
+        128,
+        1
+      ]
+    ],
+    "last_hit_position": 16
+  },
+  "status": "PASS",
+  "checked": [
+    "state_cache (slice)"
+  ],
+  "core": [
+    "vector"
+  ],
+  "vf": [],
+  "asc_sha256": "9583ceeee3c125ccf06c2eb1765fdec283eeb6478a896ddaed193e954b3c75d9"
+}

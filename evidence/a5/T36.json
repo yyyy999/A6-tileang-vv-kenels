@@ -1,0 +1,119 @@
+{
+  "id": "T36",
+  "name": "get_norm_backward_kernel_asc",
+  "source": "dd0cf3b9217484aab8addf644d682a1f9ffef1b14e83f7bda53db8375e430f37",
+  "environment": {
+    "device": "Ascend950DT_9572",
+    "cores": 56,
+    "torch": "2.14.0+cpu",
+    "torch_npu": "2.14.0",
+    "tilelang": "0.1.16"
+  },
+  "config": "((1024, 1024, True, False, False, 1.0, dtype('bfloat16'), dtype('bfloat16'), dtype('bfloat16'), dtype('float32'), dtype('float32'), 56, False, True), {})",
+  "inputs": {
+    "io_src": [
+      "torch.bfloat16",
+      [
+        64,
+        1024
+      ],
+      [
+        1024,
+        1
+      ]
+    ],
+    "weight": [
+      "torch.float32",
+      [
+        1024
+      ],
+      [
+        1
+      ]
+    ],
+    "input_src": [
+      "torch.bfloat16",
+      [
+        64,
+        1024
+      ],
+      [
+        1024,
+        1
+      ]
+    ],
+    "rstd": [
+      "torch.float32",
+      [
+        64
+      ],
+      [
+        1
+      ]
+    ],
+    "x_grad": [
+      "torch.bfloat16",
+      [
+        64,
+        1024
+      ],
+      [
+        1024,
+        1
+      ]
+    ],
+    "weight_grad_partial": [
+      "torch.float32",
+      [
+        56,
+        1024
+      ],
+      [
+        1024,
+        1
+      ]
+    ],
+    "weight_grad": [
+      "torch.float32",
+      [
+        1024
+      ],
+      [
+        1
+      ]
+    ],
+    "residual_out_grad": [
+      "torch.bfloat16",
+      [
+        64,
+        1024
+      ],
+      [
+        1024,
+        1
+      ]
+    ],
+    "out": [
+      "torch.bfloat16",
+      [
+        64,
+        1024
+      ],
+      [
+        1024,
+        1
+      ]
+    ]
+  },
+  "status": "PASS",
+  "checked": [
+    "x_grad"
+  ],
+  "core": [
+    "vector"
+  ],
+  "vf": [
+    "simd"
+  ],
+  "asc_sha256": "20c548c6a284ff9f2e64c1d3c0cb08c7672b156acf6d78eb0d225f1c4d31e8ad"
+}

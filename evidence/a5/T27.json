@@ -1,0 +1,52 @@
+{
+  "id": "T27",
+  "name": "mhc_sinkhorn_fwd_asc",
+  "source": "7d68a29bab0efb212f84cff027520f56d60faa645312560cb611e3345d980513",
+  "environment": {
+    "device": "Ascend950DT_9572",
+    "cores": 56,
+    "torch": "2.14.0+cpu",
+    "torch_npu": "2.14.0",
+    "tilelang": "0.1.16"
+  },
+  "config": "((4, 1e-06, 4, 56), {})",
+  "inputs": {
+    "0": [
+      "torch.float32",
+      [
+        64,
+        4,
+        4
+      ],
+      [
+        16,
+        4,
+        1
+      ]
+    ],
+    "1": [
+      "torch.float32",
+      [
+        64,
+        4,
+        4
+      ],
+      [
+        16,
+        4,
+        1
+      ]
+    ]
+  },
+  "status": "PASS",
+  "checked": [
+    "1"
+  ],
+  "core": [
+    "vector"
+  ],
+  "vf": [
+    "simd"
+  ],
+  "asc_sha256": "d278319c34a7fc6f414c34558ed5170502521155d20f73eedaa2a15a68538b0d"
+}

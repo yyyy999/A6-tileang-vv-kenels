@@ -1,0 +1,132 @@
+{
+  "id": "T43",
+  "name": "get_swiglu_backward_kernel_asc",
+  "source": "b698ab6e84c398df3121b2954b181373e241f64d018037855fac4e346051bb15",
+  "environment": {
+    "device": "Ascend950DT_9572",
+    "cores": 56,
+    "torch": "2.14.0+cpu",
+    "torch_npu": "2.14.0",
+    "tilelang": "0.1.16"
+  },
+  "config": "((1024, 4, 128, False, False, False, dtype('bfloat16'), dtype('bfloat16'), CastOutputConfig(torch_dtype=torch.bfloat16, sf_block=(1, 1), use_tma_aligned_col_major_sf=False, use_packed_ue8m0=False, use_e4m3_sf=False, round_sf=False, clamp_min_value=None), False, 56), {})",
+  "inputs": {
+    "x": [
+      "torch.bfloat16",
+      [
+        128,
+        2048
+      ],
+      [
+        2048,
+        1
+      ]
+    ],
+    "x_sf": [
+      "torch.float32",
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "act_x_grad": [
+      "torch.bfloat16",
+      [
+        128,
+        1024
+      ],
+      [
+        1024,
+        1
+      ]
+    ],
+    "topk_weights": [
+      "torch.float32",
+      [
+        128
+      ],
+      [
+        1
+      ]
+    ],
+    "routed_scaling_factor": 1.0,
+    "psum_num_tokens_per_expert": [
+      "torch.int32",
+      [
+        4
+      ],
+      [
+        1
+      ]
+    ],
+    "out": [
+      "torch.bfloat16",
+      [
+        128,
+        1024
+      ],
+      [
+        1024,
+        1
+      ]
+    ],
+    "x_grad_fp8": [
+      "torch.bfloat16",
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "x_grad_fp8_sf": [
+      "torch.float32",
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "x_grad": [
+      "torch.bfloat16",
+      [
+        128,
+        2048
+      ],
+      [
+        2048,
+        1
+      ]
+    ],
+    "weight_grad": [
+      "torch.float32",
+      [
+        128
+      ],
+      [
+        1
+      ]
+    ],
+    "clamp_value": 0
+  },
+  "status": "PASS",
+  "checked": [
+    "x_grad"
+  ],
+  "core": [
+    "vector"
+  ],
+  "vf": [
+    "simd"
+  ],
+  "asc_sha256": "3aeaf279956be81a8dece0858ebbd517c4786f0da05781f0c66bd730ff8a4a73"
+}

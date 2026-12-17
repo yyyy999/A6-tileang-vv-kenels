@@ -1,0 +1,57 @@
+{
+  "id": "D02",
+  "name": "restore_candidate_indices_inplace_tl",
+  "source": "e6b7ca56d88a9b352205a7aa96b3685fd70ea696816ced0fd7484f581561012d",
+  "environment": {
+    "device": "Ascend950DT_9572",
+    "cores": 56,
+    "torch": "2.14.0+cpu",
+    "torch_npu": "2.14.0",
+    "tilelang": "0.1.16"
+  },
+  "config": "((16, 4, 16, False), {})",
+  "inputs": {
+    "compact_indices": [
+      "torch.int32",
+      [
+        32,
+        16
+      ],
+      [
+        16,
+        1
+      ]
+    ],
+    "candidate_blocks": [
+      "torch.int32",
+      [
+        32,
+        4
+      ],
+      [
+        8,
+        1
+      ]
+    ],
+    "output_idx_offset": [
+      "torch.int32",
+      [
+        32
+      ],
+      [
+        1
+      ]
+    ]
+  },
+  "status": "PASS",
+  "checked": [
+    "compact_indices"
+  ],
+  "core": [
+    "vector"
+  ],
+  "vf": [
+    "simd"
+  ],
+  "asc_sha256": "208f4b14f4aeed0bcf61c07656889074f8a3953ed00cce8bc50cd2a25290c6ba"
+}

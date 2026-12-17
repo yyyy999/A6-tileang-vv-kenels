@@ -1,0 +1,66 @@
+{
+  "id": "T08",
+  "name": "get_engram_sinkhorn_finalize_kernel_asc",
+  "source": "e33c0d59c6af6ffc9fa7a9608091ea25ae4990b80b768c42de0431d2538adde5",
+  "environment": {
+    "device": "Ascend950DT_9572",
+    "cores": 56,
+    "torch": "2.14.0+cpu",
+    "torch_npu": "2.14.0",
+    "tilelang": "0.1.16"
+  },
+  "config": "((1024, 1e-06, 1.0, 56), {})",
+  "inputs": {
+    "matrix": [
+      "torch.float32",
+      [
+        32,
+        1024
+      ],
+      [
+        1024,
+        1
+      ]
+    ],
+    "row_scale": [
+      "torch.float32",
+      [
+        32
+      ],
+      [
+        1
+      ]
+    ],
+    "col_scale": [
+      "torch.float32",
+      [
+        1024
+      ],
+      [
+        1
+      ]
+    ],
+    "out": [
+      "torch.float32",
+      [
+        32,
+        1024
+      ],
+      [
+        1024,
+        1
+      ]
+    ]
+  },
+  "status": "PASS",
+  "checked": [
+    "out"
+  ],
+  "core": [
+    "vector"
+  ],
+  "vf": [
+    "simd"
+  ],
+  "asc_sha256": "f2f0a1d66002c8a730ee456eece5f7175446d6c7c22f67cf30f90dd936cac1a2"
+}

@@ -1,0 +1,102 @@
+{
+  "id": "D24",
+  "name": "batch_downsample_tl",
+  "source": "de0eba00ec4784d470c3935ce9b5b2354b8943cca7245566f8dc26173e514e7e",
+  "environment": {
+    "device": "Ascend950DT_9572",
+    "cores": 56,
+    "torch": "2.14.0+cpu",
+    "torch_npu": "2.14.0",
+    "tilelang": "0.1.16"
+  },
+  "config": "((2, 128, True, torch.bfloat16), {})",
+  "inputs": {
+    "images_feature": [
+      "torch.bfloat16",
+      [
+        4,
+        128
+      ],
+      [
+        128,
+        1
+      ]
+    ],
+    "images_id": [
+      "torch.int64",
+      [
+        1
+      ],
+      [
+        1
+      ]
+    ],
+    "images_spatial_crop": [
+      "torch.int64",
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "cu_seqlen_downsp": [
+      "torch.int64",
+      [
+        2
+      ],
+      [
+        1
+      ]
+    ],
+    "cu_seqlen": [
+      "torch.int64",
+      [
+        2
+      ],
+      [
+        1
+      ]
+    ],
+    "images_embeds": [
+      "torch.bfloat16",
+      [
+        1,
+        128,
+        2,
+        2
+      ],
+      [
+        512,
+        4,
+        2,
+        1
+      ]
+    ],
+    "images_embeds_sum": [
+      "torch.bfloat16",
+      [
+        1,
+        128
+      ],
+      [
+        128,
+        1
+      ]
+    ]
+  },
+  "status": "PASS",
+  "checked": [
+    "images_embeds_sum"
+  ],
+  "core": [
+    "vector"
+  ],
+  "vf": [
+    "simd",
+    "simt"
+  ],
+  "asc_sha256": "1a7080bc03f6aacbdc2afac5854b7f4d5379ac646622e22fc960d31eba0006b4"
+}

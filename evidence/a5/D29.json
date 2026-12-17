@@ -1,0 +1,83 @@
+{
+  "id": "D29",
+  "name": "yoco_cp_boundary_fused_tl",
+  "source": "c0f59429ce2d6fd25e8cd0f8244426e5cd88bab95ccf682b3dc995344c233bfb",
+  "environment": {
+    "device": "Ascend950DT_9572",
+    "cores": 56,
+    "torch": "2.14.0+cpu",
+    "torch_npu": "2.14.0",
+    "tilelang": "0.1.16"
+  },
+  "config": "((2, 2), {})",
+  "inputs": {
+    "cu_seqlens_q": [
+      "torch.int32",
+      [
+        3
+      ],
+      [
+        1
+      ]
+    ],
+    "cu_seqlens_k": [
+      "torch.int32",
+      [
+        3
+      ],
+      [
+        1
+      ]
+    ],
+    "cu_seqlens_q_c": [
+      "torch.int32",
+      [
+        3
+      ],
+      [
+        1
+      ]
+    ],
+    "cu_lens": [
+      "torch.int32",
+      [
+        3,
+        3
+      ],
+      [
+        3,
+        1
+      ]
+    ],
+    "yoco_contrib_index": [
+      "torch.int32",
+      [
+        64
+      ],
+      [
+        1
+      ]
+    ],
+    "yoco_gathered_reverse_index": [
+      "torch.int32",
+      [
+        4
+      ],
+      [
+        1
+      ]
+    ],
+    "cp_rank": 0
+  },
+  "status": "PASS",
+  "checked": [
+    "invariant: unique CP slots in range"
+  ],
+  "core": [
+    "vector"
+  ],
+  "vf": [
+    "simt"
+  ],
+  "asc_sha256": "cbc54698994e9f1109385e9d361c795d65be93f3a151260f7397dc1253f38f74"
+}

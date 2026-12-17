@@ -1,0 +1,1255 @@
+[
+  {
+    "repo": "DeepInfer",
+    "ref": "cdd32f0ce5827ccdb817745d961d27c5353ec61e",
+    "path": "deepinfer/model_executor/layers/tilelang_ops/asc/candidate_blocks.py",
+    "source_sha256": "3dcc9fb61226967b1fc847fa07d304a17ff29bb8f715591b685f4f72d4a00612",
+    "file": "kernels/di/asc/candidate_blocks.py",
+    "sha256": "e6b7ca56d88a9b352205a7aa96b3685fd70ea696816ced0fd7484f581561012d",
+    "entries": [
+      {
+        "name": "candidate_block_max_tl",
+        "line": 10,
+        "upstream_line": 9
+      },
+      {
+        "name": "get_candidate_compact_lens_tl",
+        "line": 231,
+        "upstream_line": 230
+      },
+      {
+        "name": "restore_candidate_indices_inplace_tl",
+        "line": 284,
+        "upstream_line": 283
+      }
+    ]
+  },
+  {
+    "repo": "DeepInfer",
+    "ref": "cdd32f0ce5827ccdb817745d961d27c5353ec61e",
+    "path": "deepinfer/model_executor/layers/tilelang_ops/asc/compress.py",
+    "source_sha256": "6e780397b1aace9c571cedd6e8d579abd8f75f3bd1b7353ac2f6cd511bbedc08",
+    "file": "kernels/di/asc/compress.py",
+    "sha256": "7b2e79c72a58b860356ff8af64d7992fac106b1a4ba8cfd65bb9d3befae8a3e3",
+    "entries": [
+      {
+        "name": "compress_and_update_state_prefill_tl",
+        "line": 13,
+        "upstream_line": 12
+      },
+      {
+        "name": "compress_and_update_state_decode_tl",
+        "line": 230,
+        "upstream_line": 229
+      }
+    ]
+  },
+  {
+    "repo": "DeepInfer",
+    "ref": "cdd32f0ce5827ccdb817745d961d27c5353ec61e",
+    "path": "deepinfer/model_executor/layers/tilelang_ops/asc/compute_seqlens_k_zos.py",
+    "source_sha256": "1234fd505a820e165cd4feea912752aca656641360011cee79f7fa7dc2b07a52",
+    "file": "kernels/di/asc/compute_seqlens_k_zos.py",
+    "sha256": "a424cd41a10d39a004cbb4cbb6841094e87aca7371d5842e0ac15695caa3e93a",
+    "entries": [
+      {
+        "name": "compute_seqlens_k_zos_tl",
+        "line": 16,
+        "upstream_line": 15
+      }
+    ]
+  },
+  {
+    "repo": "DeepInfer",
+    "ref": "cdd32f0ce5827ccdb817745d961d27c5353ec61e",
+    "path": "deepinfer/model_executor/layers/tilelang_ops/asc/cp_compress_plan.py",
+    "source_sha256": "b8fec2f17ccfbb3ccc3c98be127b6ee6ad61a426f45d996cae8c58abe24173ad",
+    "file": "kernels/di/asc/cp_compress_plan.py",
+    "sha256": "dea41eafebe552a6f8573c6a71f7e2366cf0a10989fb88a8961001d4cab6bdca",
+    "entries": [
+      {
+        "name": "cp_compress_plan_tl",
+        "line": 15,
+        "upstream_line": 14
+      }
+    ]
+  },
+  {
+    "repo": "DeepInfer",
+    "ref": "cdd32f0ce5827ccdb817745d961d27c5353ec61e",
+    "path": "deepinfer/model_executor/layers/tilelang_ops/asc/dflash.py",
+    "source_sha256": "d70183b7dd0552f67f935cb7c1731db07942dfd26c513dd975f1fad42db277b4",
+    "file": "kernels/di/asc/dflash.py",
+    "sha256": "a31e159d15435bdd2e9fbb7c90abb87b8d084f1fa42a49a0983633b8c4903595",
+    "entries": [
+      {
+        "name": "confidence_head_fused_tl",
+        "line": 15,
+        "upstream_line": 14
+      },
+      {
+        "name": "dflash_input_store_tl",
+        "line": 109,
+        "upstream_line": 108
+      }
+    ]
+  },
+  {
+    "repo": "DeepInfer",
+    "ref": "cdd32f0ce5827ccdb817745d961d27c5353ec61e",
+    "path": "deepinfer/model_executor/layers/tilelang_ops/asc/dflash_copy.py",
+    "source_sha256": "10f9a1c073ec45c8310dacdbae7eae7c62543602736d938ca4b28ee9ae15c523",
+    "file": "kernels/di/asc/dflash_copy.py",
+    "sha256": "d8e31b1651ae4f646da7db6bd047998512ea840e0db89b08b953c77bcc74d57b",
+    "entries": [
+      {
+        "name": "copy_dflash_decode_input_tl",
+        "line": 16,
+        "upstream_line": 15
+      }
+    ]
+  },
+  {
+    "repo": "DeepInfer",
+    "ref": "cdd32f0ce5827ccdb817745d961d27c5353ec61e",
+    "path": "deepinfer/model_executor/layers/tilelang_ops/asc/eplb_schedule.py",
+    "source_sha256": "b36ad22a49a556fa283492f82286062f43060989a3531493533f07e9455fdeb4",
+    "file": "kernels/di/asc/eplb_schedule.py",
+    "sha256": "519f09439264c7b99a066b41bcf4e24f57a053d795f4d866aaf749eb26f311a5",
+    "entries": [
+      {
+        "name": "eplb_replicate_gain_tl",
+        "line": 14,
+        "upstream_line": 13
+      },
+      {
+        "name": "eplb_replicate_apply_tl",
+        "line": 121,
+        "upstream_line": 120
+      },
+      {
+        "name": "eplb_batch_greedy_score_tl",
+        "line": 199,
+        "upstream_line": 198
+      },
+      {
+        "name": "eplb_batch_greedy_place_tl",
+        "line": 266,
+        "upstream_line": 265
+      }
+    ]
+  },
+  {
+    "repo": "DeepInfer",
+    "ref": "cdd32f0ce5827ccdb817745d961d27c5353ec61e",
+    "path": "deepinfer/model_executor/layers/tilelang_ops/asc/flash_mla_utils.py",
+    "source_sha256": "2c6f6b2151790f68f60eb1937020e6aac495ed555c714feee4a0cb4668836e41",
+    "file": "kernels/di/asc/flash_mla_utils.py",
+    "sha256": "601d2b281dc8d31e4acea2b4cda43280e1f653ab6f4a9fb4fa0e17cddf0bfb4e",
+    "entries": [
+      {
+        "name": "convert_kv_index_tl",
+        "line": 15,
+        "upstream_line": 14
+      }
+    ]
+  },
+  {
+    "repo": "DeepInfer",
+    "ref": "cdd32f0ce5827ccdb817745d961d27c5353ec61e",
+    "path": "deepinfer/model_executor/layers/tilelang_ops/asc/fused_sample.py",
+    "source_sha256": "46cf88efa8e008800bcb6c09626660263b2dc8b4eb7b561304c44144ec9aec31",
+    "file": "kernels/di/asc/fused_sample.py",
+    "sha256": "7b0c75e0cfaf094b6e9bae7af8d0d5a7fd2f4348050106371256ebfc6ce2936f",
+    "entries": [
+      {
+        "name": "fused_sample_tl",
+        "line": 95,
+        "upstream_line": 94
+      }
+    ]
+  },
+  {
+    "repo": "DeepInfer",
+    "ref": "cdd32f0ce5827ccdb817745d961d27c5353ec61e",
+    "path": "deepinfer/model_executor/layers/tilelang_ops/asc/fused_transform.py",
+    "source_sha256": "fe544a131ae8cd79ee36bb6566f88925481292779da51d833c35ea8de7828a51",
+    "file": "kernels/di/asc/fused_transform.py",
+    "sha256": "271620fa82f89959a1be5029b43d2e114cd8d2098b4033085094c64e5fd76e34",
+    "entries": [
+      {
+        "name": "_fused_norm_rope_cast_store_kvcache_kernel",
+        "line": 28,
+        "upstream_line": 27
+      }
+    ]
+  },
+  {
+    "repo": "DeepInfer",
+    "ref": "cdd32f0ce5827ccdb817745d961d27c5353ec61e",
+    "path": "deepinfer/model_executor/layers/tilelang_ops/asc/gather.py",
+    "source_sha256": "e2d7fdac8a1f952c5da94ed75460ed4fecaaa35727fc9404ba2296d3cd75cfef",
+    "file": "kernels/di/asc/gather.py",
+    "sha256": "7edbe3cac06465559c5e077af1a35e82f29fcd23cf38ef3813a535ac16747515",
+    "entries": [
+      {
+        "name": "gather_tl",
+        "line": 17,
+        "upstream_line": 16
+      }
+    ]
+  },
+  {
+    "repo": "DeepInfer",
+    "ref": "cdd32f0ce5827ccdb817745d961d27c5353ec61e",
+    "path": "deepinfer/model_executor/layers/tilelang_ops/asc/gather_engram_tokens_zos.py",
+    "source_sha256": "a8d19c8323c6ddce2f52c9fb31b51b9ec256d139100e4213a360bbe8e08be847",
+    "file": "kernels/di/asc/gather_engram_tokens_zos.py",
+    "sha256": "87ac33d9bb595e83d97d6dc3af6950e4adca4fb4ac114c7d782a5aa7e07d573b",
+    "entries": [
+      {
+        "name": "gather_engram_tokens_zos_tl",
+        "line": 30,
+        "upstream_line": 29
+      }
+    ]
+  },
+  {
+    "repo": "DeepInfer",
+    "ref": "cdd32f0ce5827ccdb817745d961d27c5353ec61e",
+    "path": "deepinfer/model_executor/layers/tilelang_ops/asc/gather_input_ids_zos.py",
+    "source_sha256": "834229979c126855a3e00be36b11751f41a7a0d9a578528d86f65c979e305b3e",
+    "file": "kernels/di/asc/gather_input_ids_zos.py",
+    "sha256": "12148cd3013f29a17611f4d1baf3bed4d6baf02c311f877dbbfb315cd47e42be",
+    "entries": [
+      {
+        "name": "gather_input_ids_zos_tl",
+        "line": 16,
+        "upstream_line": 15
+      }
+    ]
+  },
+  {
+    "repo": "DeepInfer",
+    "ref": "cdd32f0ce5827ccdb817745d961d27c5353ec61e",
+    "path": "deepinfer/model_executor/layers/tilelang_ops/asc/get_kv_index.py",
+    "source_sha256": "f3349edf078228d86a103be436f5c3f264db8a9b7b392de7157d3c0479afc0a0",
+    "file": "kernels/di/asc/get_kv_index.py",
+    "sha256": "f803353bf1148db82ebbcc4068733970ebf346f3341587113780319661d253b4",
+    "entries": [
+      {
+        "name": "load_kv_index_tl",
+        "line": 8,
+        "upstream_line": 7
+      },
+      {
+        "name": "get_fused_dflash_get_input_tl",
+        "line": 116,
+        "upstream_line": 115
+      }
+    ]
+  },
+  {
+    "repo": "DeepInfer",
+    "ref": "cdd32f0ce5827ccdb817745d961d27c5353ec61e",
+    "path": "deepinfer/model_executor/layers/tilelang_ops/asc/image_embed_ops.py",
+    "source_sha256": "0ec328275cd000755cbb76c771fc2a807a727e6ce4ab3237f6724244654a2c91",
+    "file": "kernels/di/asc/image_embed_ops.py",
+    "sha256": "de0eba00ec4784d470c3935ce9b5b2354b8943cca7245566f8dc26173e514e7e",
+    "entries": [
+      {
+        "name": "replace_input_embeds_tl",
+        "line": 18,
+        "upstream_line": 17
+      },
+      {
+        "name": "rgb_pad_to_patches_tl",
+        "line": 149,
+        "upstream_line": 148
+      },
+      {
+        "name": "batch_downsample_tl",
+        "line": 253,
+        "upstream_line": 252
+      },
+      {
+        "name": "prepare_image_attn_pos_id_tl",
+        "line": 411,
+        "upstream_line": 410
+      }
+    ]
+  },
+  {
+    "repo": "DeepInfer",
+    "ref": "cdd32f0ce5827ccdb817745d961d27c5353ec61e",
+    "path": "deepinfer/model_executor/layers/tilelang_ops/asc/kv_index_cat.py",
+    "source_sha256": "58528d157972575155cc1b6542d35b44374d9e6118bfa8cc5ff6f541412724e7",
+    "file": "kernels/di/asc/kv_index_cat.py",
+    "sha256": "4e7a781afee029c7a76fe68bf99b9294fc6dcd938403d2cce6c9eec50bd5559c",
+    "entries": [
+      {
+        "name": "kv_index_cat_tl",
+        "line": 10,
+        "upstream_line": 9
+      }
+    ]
+  },
+  {
+    "repo": "DeepInfer",
+    "ref": "cdd32f0ce5827ccdb817745d961d27c5353ec61e",
+    "path": "deepinfer/model_executor/layers/tilelang_ops/asc/kv_quant.py",
+    "source_sha256": "453bb9cf4428c974f78a86ddf8e0f475076862366fd6bb48839951ddcbd222be",
+    "file": "kernels/di/asc/kv_quant.py",
+    "sha256": "d585eb5319d8359600a6b58aeacaf7b4d6393353456d0993e833a8a4fe302345",
+    "entries": []
+  },
+  {
+    "repo": "DeepInfer",
+    "ref": "cdd32f0ce5827ccdb817745d961d27c5353ec61e",
+    "path": "deepinfer/model_executor/layers/tilelang_ops/asc/load_paged_kv_cache.py",
+    "source_sha256": "ceb6815cf90d9de34c57b1f6f4a78c7ba8007847244dfebae388406a42d4bd6d",
+    "file": "kernels/di/asc/load_paged_kv_cache.py",
+    "sha256": "40e9be346651d1a3ed87cde534611e8edb159763768d6c1becccd0c6f1fbeb8a",
+    "entries": [
+      {
+        "name": "load_paged_kv_cache_tl",
+        "line": 18,
+        "upstream_line": 17
+      }
+    ]
+  },
+  {
+    "repo": "DeepInfer",
+    "ref": "cdd32f0ce5827ccdb817745d961d27c5353ec61e",
+    "path": "deepinfer/model_executor/layers/tilelang_ops/asc/prepare_cp_mirror.py",
+    "source_sha256": "88b90a0ce14051c2cc936cb1f9477decd786ddb624a4f2513087947e687d7044",
+    "file": "kernels/di/asc/prepare_cp_mirror.py",
+    "sha256": "c0f59429ce2d6fd25e8cd0f8244426e5cd88bab95ccf682b3dc995344c233bfb",
+    "entries": [
+      {
+        "name": "prepare_cp_mirror_tl",
+        "line": 16,
+        "upstream_line": 15
+      },
+      {
+        "name": "yoco_cp_boundary_fused_tl",
+        "line": 419,
+        "upstream_line": 418
+      }
+    ]
+  },
+  {
+    "repo": "DeepInfer",
+    "ref": "cdd32f0ce5827ccdb817745d961d27c5353ec61e",
+    "path": "deepinfer/model_executor/layers/tilelang_ops/asc/prepare_cp_prefill_metadata.py",
+    "source_sha256": "96deeb38beef3022ec67daf182ad7bf81b152294fe9318d3f710ea690752ec02",
+    "file": "kernels/di/asc/prepare_cp_prefill_metadata.py",
+    "sha256": "c9f3b872d0c817825fa6a8d7628b908a3bd0211dee4bf8aeb1c50d863d00d5a6",
+    "entries": [
+      {
+        "name": "prepare_cp_prefill_metadata_tl",
+        "line": 16,
+        "upstream_line": 15
+      },
+      {
+        "name": "prepare_cp_compressed_metadata_tl",
+        "line": 81,
+        "upstream_line": 80
+      }
+    ]
+  },
+  {
+    "repo": "DeepInfer",
+    "ref": "cdd32f0ce5827ccdb817745d961d27c5353ec61e",
+    "path": "deepinfer/model_executor/layers/tilelang_ops/asc/prepare_prefill_ngram.py",
+    "source_sha256": "7c6580cde853bafcc7aa00871260f322bd74d018614bb1d82740bdc4b5e5a4cf",
+    "file": "kernels/di/asc/prepare_prefill_ngram.py",
+    "sha256": "1d63ce4ba2d8ebcff662e2a156e78e436ba9b611f9d27b8188701bf68fe32abb",
+    "entries": [
+      {
+        "name": "prepare_prefill_ngram_tl",
+        "line": 16,
+        "upstream_line": 15
+      }
+    ]
+  },
+  {
+    "repo": "DeepInfer",
+    "ref": "cdd32f0ce5827ccdb817745d961d27c5353ec61e",
+    "path": "deepinfer/model_executor/layers/tilelang_ops/asc/prepare_v4_decode_metadata.py",
+    "source_sha256": "842747b9184fe88e7f0703d15a906814da9a13480d2296721c044eed3022426d",
+    "file": "kernels/di/asc/prepare_v4_decode_metadata.py",
+    "sha256": "c3594e4e4a71320ce6773856eb3681d596a0efd510dbc631e44c4379bd410572",
+    "entries": [
+      {
+        "name": "copy_block_tables_tl",
+        "line": 16,
+        "upstream_line": 15
+      },
+      {
+        "name": "prepare_v4_decode_metadata_tl",
+        "line": 79,
+        "upstream_line": 78
+      }
+    ]
+  },
+  {
+    "repo": "DeepInfer",
+    "ref": "cdd32f0ce5827ccdb817745d961d27c5353ec61e",
+    "path": "deepinfer/model_executor/layers/tilelang_ops/asc/prepare_verification_input.py",
+    "source_sha256": "da255997ec0e4fa6d9f650dca03ca9219ce496bd22f3ef491c36103eb59c9f1e",
+    "file": "kernels/di/asc/prepare_verification_input.py",
+    "sha256": "b2a651f39b502f60fd8c64743df5a7df6c31fec16a09792fc3bb439578caf1cd",
+    "entries": [
+      {
+        "name": "prepare_verification_input_tl",
+        "line": 18,
+        "upstream_line": 17
+      }
+    ]
+  },
+  {
+    "repo": "DeepInfer",
+    "ref": "cdd32f0ce5827ccdb817745d961d27c5353ec61e",
+    "path": "deepinfer/model_executor/layers/tilelang_ops/asc/random_sampling.py",
+    "source_sha256": "6eba636157ca4606b707cc13e2923ae57a729669c37d49d5883bf6b1e0f65e6c",
+    "file": "kernels/di/asc/random_sampling.py",
+    "sha256": "02738b474fbd4030f6cea083e9ea2d0328c11723577cbf4fc2d31d325fb2b617",
+    "entries": [
+      {
+        "name": "random_sampling_tl",
+        "line": 246,
+        "upstream_line": 245
+      },
+      {
+        "name": "rejection_sampling_tl",
+        "line": 545,
+        "upstream_line": 544
+      }
+    ]
+  },
+  {
+    "repo": "DeepInfer",
+    "ref": "cdd32f0ce5827ccdb817745d961d27c5353ec61e",
+    "path": "deepinfer/model_executor/layers/tilelang_ops/asc/sampler.py",
+    "source_sha256": "7cd12af8081d7bf7a8f3d4bf54e67f39ab9d6de1f153254c30aa767a78df5281",
+    "file": "kernels/di/asc/sampler.py",
+    "sha256": "3b6fab774e00584b0fb8ac527cdd564ff4c697dbb48040b50904d9c61e583797",
+    "entries": [
+      {
+        "name": "map_lookup_tl",
+        "line": 18,
+        "upstream_line": 17
+      },
+      {
+        "name": "remap_draft_topk_tl",
+        "line": 100,
+        "upstream_line": 99
+      },
+      {
+        "name": "get_accept_result_tl",
+        "line": 233,
+        "upstream_line": 232
+      },
+      {
+        "name": "finalize_sampling_tl",
+        "line": 327,
+        "upstream_line": 326
+      }
+    ]
+  },
+  {
+    "repo": "DeepInfer",
+    "ref": "cdd32f0ce5827ccdb817745d961d27c5353ec61e",
+    "path": "deepinfer/model_executor/layers/tilelang_ops/asc/schedule_mtp_varlen.py",
+    "source_sha256": "be4e8067178e9f45fa376f1e3ddb327b8fa1605fe30cedf323ef66637a47f7ae",
+    "file": "kernels/di/asc/schedule_mtp_varlen.py",
+    "sha256": "cc56942d9d3c2da1781bf5b197488fbc761437d289859583e727ed2ac53dc6bb",
+    "entries": [
+      {
+        "name": "compute_seqlens_q_by_confidence_rates_tl",
+        "line": 18,
+        "upstream_line": 17
+      }
+    ]
+  },
+  {
+    "repo": "DeepInfer",
+    "ref": "cdd32f0ce5827ccdb817745d961d27c5353ec61e",
+    "path": "deepinfer/model_executor/layers/tilelang_ops/asc/state_cache.py",
+    "source_sha256": "67060817908b6441d5c259ce2bf59d8e46fcf9e66a8a57ad935125bd78facbce",
+    "file": "kernels/di/asc/state_cache.py",
+    "sha256": "f27087305dc287a72f574af5b33f4d1bbf9ecddd046359aeba4470ed43c7e5a5",
+    "entries": [
+      {
+        "name": "select_state_slice_tl",
+        "line": 74,
+        "upstream_line": 73
+      },
+      {
+        "name": "load_state_to_cache_tl",
+        "line": 91,
+        "upstream_line": 90
+      }
+    ]
+  },
+  {
+    "repo": "DeepInfer",
+    "ref": "cdd32f0ce5827ccdb817745d961d27c5353ec61e",
+    "path": "deepinfer/model_executor/layers/tilelang_ops/asc/store_kv_cache.py",
+    "source_sha256": "6de05b93845925ff586b2e250227393b1482b54756427fb22cbc7321e98ca829",
+    "file": "kernels/di/asc/store_kv_cache.py",
+    "sha256": "7cff5620bee995c322a28fda0ac751fa846d55057c6a4f4f3df9b2123288af3a",
+    "entries": [
+      {
+        "name": "store_kv_cache_tl",
+        "line": 26,
+        "upstream_line": 25
+      }
+    ]
+  },
+  {
+    "repo": "DeepInfer",
+    "ref": "cdd32f0ce5827ccdb817745d961d27c5353ec61e",
+    "path": "deepinfer/model_executor/layers/tilelang_ops/asc/store_mtp_info.py",
+    "source_sha256": "a975019eb58ab07e98006c2f01dda308f6d738f792b21afcce5475fa061dc1b0",
+    "file": "kernels/di/asc/store_mtp_info.py",
+    "sha256": "0535bdd2d0df7755a938252666cadfbd4e0192c4ea8902bee45b4baa2f0991ce",
+    "entries": [
+      {
+        "name": "store_mtp_info_tl",
+        "line": 10,
+        "upstream_line": 9
+      }
+    ]
+  },
+  {
+    "repo": "DeepInfer",
+    "ref": "cdd32f0ce5827ccdb817745d961d27c5353ec61e",
+    "path": "deepinfer/model_executor/layers/tilelang_ops/asc/structure_output.py",
+    "source_sha256": "827615eb5a765c3ee43c6c864ef780486ae80a292ec05405c40c57d2049c6011",
+    "file": "kernels/di/asc/structure_output.py",
+    "sha256": "cdbcb574ac06ee682d9634aaeb9d3ded4492c00c9309ebb0bc02c4a5459f34d0",
+    "entries": [
+      {
+        "name": "apply_token_bitmask_tl",
+        "line": 18,
+        "upstream_line": 17
+      }
+    ]
+  },
+  {
+    "repo": "DeepInfer",
+    "ref": "cdd32f0ce5827ccdb817745d961d27c5353ec61e",
+    "path": "deepinfer/model_executor/layers/tilelang_ops/asc/sum_smaller_probs.py",
+    "source_sha256": "9e8cdeb8b2e51c9b39ce2ec0e85b29b442bfcb211b6eb6963f18091cbc1d4805",
+    "file": "kernels/di/asc/sum_smaller_probs.py",
+    "sha256": "a0867070ebb3fad4ef8d0d2cddbbb140b533ef8c40ee13118126bcd572ba3b7d",
+    "entries": [
+      {
+        "name": "sum_smaller_probs_tl",
+        "line": 16,
+        "upstream_line": 15
+      }
+    ]
+  },
+  {
+    "repo": "DeepInfer",
+    "ref": "cdd32f0ce5827ccdb817745d961d27c5353ec61e",
+    "path": "deepinfer/model_executor/layers/tilelang_ops/asc/swa_index.py",
+    "source_sha256": "20ff8951c94fab2ccf9c48184bce0e7a77403f2196a91a8bb5de0aa9ca4a8e93",
+    "file": "kernels/di/asc/swa_index.py",
+    "sha256": "50d080530ae8e49b34d356233fb253658c4b3cc73a598f6ae1a5b0086c36907c",
+    "entries": [
+      {
+        "name": "expand_swa_index_tl",
+        "line": 13,
+        "upstream_line": 12
+      },
+      {
+        "name": "expand_swa_index_remap_tl",
+        "line": 70,
+        "upstream_line": 69
+      }
+    ]
+  },
+  {
+    "repo": "DeepInfer",
+    "ref": "cdd32f0ce5827ccdb817745d961d27c5353ec61e",
+    "path": "deepinfer/model_executor/layers/tilelang_ops/asc/update_eplb_step.py",
+    "source_sha256": "b0bdee8671228a3b638ca22264979b48e8e8f6e6582ace79e51908312bd3fd77",
+    "file": "kernels/di/asc/update_eplb_step.py",
+    "sha256": "ad7f9509a0069191ee977744a9313e46ee3854a3cc14856af0aabaecbf3460ae",
+    "entries": [
+      {
+        "name": "update_eplb_step_tl",
+        "line": 15,
+        "upstream_line": 14
+      }
+    ]
+  },
+  {
+    "repo": "DeepInfer",
+    "ref": "cdd32f0ce5827ccdb817745d961d27c5353ec61e",
+    "path": "deepinfer/model_executor/layers/tilelang_ops/cache_common.py",
+    "source_sha256": "6e49b8b1af12d178b32131c476ddb1060333c59ccfd8d48cdab984c09aca7f75",
+    "file": "kernels/di/cache_common.py",
+    "sha256": "ebb14d40d255e9c10e0462eedf75f8b954c7d9d0b0726b230ab127a2480ab44c",
+    "entries": []
+  },
+  {
+    "repo": "DeepInfer",
+    "ref": "cdd32f0ce5827ccdb817745d961d27c5353ec61e",
+    "path": "deepinfer/model_executor/layers/tilelang_ops/common.py",
+    "source_sha256": "687771296176af29dfffc0542dda4af4e40be2584a6494a111ff77ffd97dcdc7",
+    "file": "kernels/di/common.py",
+    "sha256": "0f620b8489f5c1f0a9b718f73fea34eb504b65a202b5bc50fdb3b1ebc9e4e3a8",
+    "entries": []
+  },
+  {
+    "repo": "TileKernels",
+    "ref": "370fc7fcc09a6f7ea04679ee65c9a9f3b50f4a18",
+    "path": "tile_kernels/config.py",
+    "source_sha256": "d081ab35dec0d1e949425405ffbacb9ca4797bc07062011f664a64ef7f03920f",
+    "file": "kernels/tk/config.py",
+    "sha256": "98e3d7f9f143c10c380c248733635bf548a922e563b7b88e5c0d566fc4a0ed7b",
+    "entries": []
+  },
+  {
+    "repo": "TileKernels",
+    "ref": "370fc7fcc09a6f7ea04679ee65c9a9f3b50f4a18",
+    "path": "tile_kernels/engram/engram_fused_weight_asc.py",
+    "source_sha256": "b44b7dfa762d0586b488700458afb603695f3e6abbbcb2f8d39c45147555b366",
+    "file": "kernels/tk/engram/engram_fused_weight_asc.py",
+    "sha256": "c1ece0cb9b9033dba608a83d044bd70b57880d884200b26f218437f916f52a33",
+    "entries": [
+      {
+        "name": "get_engram_fused_weight_kernel_asc",
+        "line": 10,
+        "upstream_line": 9
+      }
+    ]
+  },
+  {
+    "repo": "TileKernels",
+    "ref": "370fc7fcc09a6f7ea04679ee65c9a9f3b50f4a18",
+    "path": "tile_kernels/engram/engram_gate_bwd_asc.py",
+    "source_sha256": "e6d55b1c7070714236faa754f4abc4a04a30bc9f0158ed0ef6cb25f282919345",
+    "file": "kernels/tk/engram/engram_gate_bwd_asc.py",
+    "sha256": "0802157986324844f9d2ad3938d872c6574214713f65cc881dc7a7cda7efb493",
+    "entries": [
+      {
+        "name": "get_engram_gate_bwd_kernel_asc",
+        "line": 10,
+        "upstream_line": 9
+      }
+    ]
+  },
+  {
+    "repo": "TileKernels",
+    "ref": "370fc7fcc09a6f7ea04679ee65c9a9f3b50f4a18",
+    "path": "tile_kernels/engram/engram_gate_fwd_asc.py",
+    "source_sha256": "dc0bcb427878a78609ff63a50644d287b15a45937b2b94d213abd7df67cd934a",
+    "file": "kernels/tk/engram/engram_gate_fwd_asc.py",
+    "sha256": "049679cf978210c8e2457be502ae1715207ba524307b2f0b7b93cb65fc3c4d2e",
+    "entries": [
+      {
+        "name": "get_engram_gate_fwd_kernel_asc",
+        "line": 11,
+        "upstream_line": 10
+      }
+    ]
+  },
+  {
+    "repo": "TileKernels",
+    "ref": "370fc7fcc09a6f7ea04679ee65c9a9f3b50f4a18",
+    "path": "tile_kernels/engram/engram_grad_w_reduce_asc.py",
+    "source_sha256": "81d85f9f7150d7d7b07b2164a45edc2bfd179e2b723de2b42c1324fc45fecec4",
+    "file": "kernels/tk/engram/engram_grad_w_reduce_asc.py",
+    "sha256": "1a7eaf70caec95de1835fedebaeea1e924b2bb0c524b7677dafe272f621a8791",
+    "entries": [
+      {
+        "name": "get_engram_grad_w_reduce_kernel_asc",
+        "line": 13,
+        "upstream_line": 12
+      }
+    ]
+  },
+  {
+    "repo": "TileKernels",
+    "ref": "370fc7fcc09a6f7ea04679ee65c9a9f3b50f4a18",
+    "path": "tile_kernels/engram/engram_hash_asc.py",
+    "source_sha256": "886b68113639ed748a07607ee91ffd88d58482af167d63f245b86483b9b6c5b0",
+    "file": "kernels/tk/engram/engram_hash_asc.py",
+    "sha256": "51bcc6798f6d9219163becb6b3bbd7955849c26dfba3b9ccd581be2632710333",
+    "entries": [
+      {
+        "name": "get_engram_hash_kernel_asc",
+        "line": 24,
+        "upstream_line": 23
+      }
+    ]
+  },
+  {
+    "repo": "TileKernels",
+    "ref": "370fc7fcc09a6f7ea04679ee65c9a9f3b50f4a18",
+    "path": "tile_kernels/engram/engram_sinkhorn_asc.py",
+    "source_sha256": "da7809bb7ddeea239a16cb13166bbe48ae86d7ca56412f0cbb5e1f0cd806ec93",
+    "file": "kernels/tk/engram/engram_sinkhorn_asc.py",
+    "sha256": "e33c0d59c6af6ffc9fa7a9608091ea25ae4990b80b768c42de0431d2538adde5",
+    "entries": [
+      {
+        "name": "get_engram_sinkhorn_momentum_kernel_asc",
+        "line": 8,
+        "upstream_line": 7
+      },
+      {
+        "name": "get_engram_sinkhorn_step_kernel_asc",
+        "line": 91,
+        "upstream_line": 90
+      },
+      {
+        "name": "get_engram_sinkhorn_step_reduce_kernel_asc",
+        "line": 185,
+        "upstream_line": 184
+      },
+      {
+        "name": "get_engram_sinkhorn_finalize_kernel_asc",
+        "line": 230,
+        "upstream_line": 229
+      }
+    ]
+  },
+  {
+    "repo": "TileKernels",
+    "ref": "370fc7fcc09a6f7ea04679ee65c9a9f3b50f4a18",
+    "path": "tile_kernels/engram/utils.py",
+    "source_sha256": "8577b8fe46711d6b177fee4e09668613e0d936f73ae8b5bae692511f2f09e2ae",
+    "file": "kernels/tk/engram/utils.py",
+    "sha256": "d7447bc7d0771ca3f4d802277c29f8096392e166ee6160c934a4bd64bbd1d469",
+    "entries": []
+  },
+  {
+    "repo": "TileKernels",
+    "ref": "370fc7fcc09a6f7ea04679ee65c9a9f3b50f4a18",
+    "path": "tile_kernels/mhc/common_asc.py",
+    "source_sha256": "5681c70793181bc5c00bb8f654d7037305ff72c021f64ea98727998161dcc702",
+    "file": "kernels/tk/mhc/common_asc.py",
+    "sha256": "a1d10390197f875b76ae48f9af8570c583a44660a1e65148a77d0ee90e1788fc",
+    "entries": []
+  },
+  {
+    "repo": "TileKernels",
+    "ref": "370fc7fcc09a6f7ea04679ee65c9a9f3b50f4a18",
+    "path": "tile_kernels/mhc/expand_asc.py",
+    "source_sha256": "2dfe6c904a252a9ac0a9bb1271f4c022c7321ec152b05563d1b00febd6ca6162",
+    "file": "kernels/tk/mhc/expand_asc.py",
+    "sha256": "635188eab13805f8e6150d047f4fad0d177c779c1a8ae417942f641fbac7c9ae",
+    "entries": [
+      {
+        "name": "expand_to_mhc_fwd_asc",
+        "line": 9,
+        "upstream_line": 8
+      },
+      {
+        "name": "expand_to_mhc_bwd_asc",
+        "line": 46,
+        "upstream_line": 45
+      }
+    ]
+  },
+  {
+    "repo": "TileKernels",
+    "ref": "370fc7fcc09a6f7ea04679ee65c9a9f3b50f4a18",
+    "path": "tile_kernels/mhc/head_compute_mix_asc.py",
+    "source_sha256": "6ba321b9afc191ce9f3501c55dd1eaf87ef1d74b26076765b4f4cae252cf4940",
+    "file": "kernels/tk/mhc/head_compute_mix_asc.py",
+    "sha256": "34e1a92f90b5312c5d5b17bfd192bab35c3f7d78e982e2612d938a68fc4f11a3",
+    "entries": [
+      {
+        "name": "mhc_head_compute_mix_fwd_asc",
+        "line": 7,
+        "upstream_line": 6
+      },
+      {
+        "name": "mhc_head_compute_mix_bwd_asc",
+        "line": 44,
+        "upstream_line": 43
+      }
+    ]
+  },
+  {
+    "repo": "TileKernels",
+    "ref": "370fc7fcc09a6f7ea04679ee65c9a9f3b50f4a18",
+    "path": "tile_kernels/mhc/multilayer_recompute_asc.py",
+    "source_sha256": "5a755638e3950ba171a3ec4b01d9910a4c68e116831078f557d582f87fb62f32",
+    "file": "kernels/tk/mhc/multilayer_recompute_asc.py",
+    "sha256": "8e5e787732db301cf753713e0f4e218ad705b7bacb616677b7deed437bedc78e",
+    "entries": [
+      {
+        "name": "mhc_multilayer_recompute_asc",
+        "line": 14,
+        "upstream_line": 13
+      }
+    ]
+  },
+  {
+    "repo": "TileKernels",
+    "ref": "370fc7fcc09a6f7ea04679ee65c9a9f3b50f4a18",
+    "path": "tile_kernels/mhc/norm_fn_asc.py",
+    "source_sha256": "8741cd6d34328baf0c1cb5e755177bd5f786a22d8a1009b642028beb2548451d",
+    "file": "kernels/tk/mhc/norm_fn_asc.py",
+    "sha256": "63c6d364ec61a651a7f1bb7e287147018e89b85f5684e1614dd491560053daeb",
+    "entries": [
+      {
+        "name": "mhc_fn_normw_merge_fwd_asc",
+        "line": 14,
+        "upstream_line": 13
+      },
+      {
+        "name": "mhc_fn_normw_merge_bwd_asc",
+        "line": 69,
+        "upstream_line": 68
+      },
+      {
+        "name": "mhc_reduce_partials_and_rmsnorm_fwd_asc",
+        "line": 164,
+        "upstream_line": 163
+      },
+      {
+        "name": "mhc_reduce_partials_and_rmsnorm_bwd_asc",
+        "line": 311,
+        "upstream_line": 310
+      }
+    ]
+  },
+  {
+    "repo": "TileKernels",
+    "ref": "370fc7fcc09a6f7ea04679ee65c9a9f3b50f4a18",
+    "path": "tile_kernels/mhc/post_asc.py",
+    "source_sha256": "746b35d27e5b978d579c2471f3325e183969b79cfed3faeb784087ca67fa766e",
+    "file": "kernels/tk/mhc/post_asc.py",
+    "sha256": "9bdf5fa500a0ca45c1e04e3b115627ce40cfa6e550381f7ab5b8059e03f2fd17",
+    "entries": [
+      {
+        "name": "mhc_post_fwd_asc",
+        "line": 10,
+        "upstream_line": 9
+      },
+      {
+        "name": "mhc_post_bwd_asc",
+        "line": 88,
+        "upstream_line": 87
+      }
+    ]
+  },
+  {
+    "repo": "TileKernels",
+    "ref": "370fc7fcc09a6f7ea04679ee65c9a9f3b50f4a18",
+    "path": "tile_kernels/mhc/pre_apply_mix_asc.py",
+    "source_sha256": "41f21ca2319c8e3aa959da3a2cd045428bce6c292647977bdc8631e52fbb4876",
+    "file": "kernels/tk/mhc/pre_apply_mix_asc.py",
+    "sha256": "a9d08c2b2809a830b03addc2debab954241f7cf23a5865ccc70115cda4e48ac6",
+    "entries": [
+      {
+        "name": "mhc_pre_apply_mix_fwd_asc",
+        "line": 10,
+        "upstream_line": 9
+      },
+      {
+        "name": "mhc_pre_apply_mix_bwd_asc",
+        "line": 54,
+        "upstream_line": 53
+      }
+    ]
+  },
+  {
+    "repo": "TileKernels",
+    "ref": "370fc7fcc09a6f7ea04679ee65c9a9f3b50f4a18",
+    "path": "tile_kernels/mhc/pre_big_fuse_asc.py",
+    "source_sha256": "65ab4144cf0b44d125ea15d0b9fe3e67a0d6dc5af133859b2365ea9b9ba7d99c",
+    "file": "kernels/tk/mhc/pre_big_fuse_asc.py",
+    "sha256": "02de5b6918a7f19467bbe052f5efae10f4d1f25e0116dc4273baa0b216391b88",
+    "entries": [
+      {
+        "name": "mhc_pre_big_fuse_fwd_asc",
+        "line": 53,
+        "upstream_line": 52
+      }
+    ]
+  },
+  {
+    "repo": "TileKernels",
+    "ref": "370fc7fcc09a6f7ea04679ee65c9a9f3b50f4a18",
+    "path": "tile_kernels/mhc/pre_split_mixes_asc.py",
+    "source_sha256": "8091a956e6f91ea25d98e116e22339dbe226c742861b8f94e8241b3594768e43",
+    "file": "kernels/tk/mhc/pre_split_mixes_asc.py",
+    "sha256": "896780956c3929cde8ff5a311e56ec877d194dc961dabe5db4306b651d7cf378",
+    "entries": [
+      {
+        "name": "mhc_pre_split_mixes_fwd_asc",
+        "line": 12,
+        "upstream_line": 11
+      },
+      {
+        "name": "mhc_pre_split_mixes_fwd_simd_mhc4_asc",
+        "line": 91,
+        "upstream_line": 90
+      },
+      {
+        "name": "mhc_pre_split_mixes_bwd_asc",
+        "line": 199,
+        "upstream_line": 198
+      },
+      {
+        "name": "mhc_pre_split_mixes_bwd_mhc4_asc",
+        "line": 290,
+        "upstream_line": 289
+      }
+    ]
+  },
+  {
+    "repo": "TileKernels",
+    "ref": "370fc7fcc09a6f7ea04679ee65c9a9f3b50f4a18",
+    "path": "tile_kernels/mhc/sinkhorn_asc.py",
+    "source_sha256": "d820140532211c7403529abdcd2bcfa289ff4643445243f10fb054083d0c436e",
+    "file": "kernels/tk/mhc/sinkhorn_asc.py",
+    "sha256": "7d68a29bab0efb212f84cff027520f56d60faa645312560cb611e3345d980513",
+    "entries": [
+      {
+        "name": "mhc_sinkhorn_fwd_asc",
+        "line": 29,
+        "upstream_line": 28
+      },
+      {
+        "name": "mhc_sinkhorn_bwd_asc",
+        "line": 171,
+        "upstream_line": 170
+      }
+    ]
+  },
+  {
+    "repo": "TileKernels",
+    "ref": "370fc7fcc09a6f7ea04679ee65c9a9f3b50f4a18",
+    "path": "tile_kernels/moe/moe_topk_gate_backward_asc.py",
+    "source_sha256": "16ac47f7a25155673534ed9c402acf4316fdef16822dd1fcfebf86886ee26c92",
+    "file": "kernels/tk/moe/moe_topk_gate_backward_asc.py",
+    "sha256": "ca62b382c57b828d52e2d540911d1bc89ac5d8e108af805dc6203205b101e849",
+    "entries": [
+      {
+        "name": "get_moe_topk_gate_backward_kernel_asc",
+        "line": 11,
+        "upstream_line": 10
+      }
+    ]
+  },
+  {
+    "repo": "TileKernels",
+    "ref": "370fc7fcc09a6f7ea04679ee65c9a9f3b50f4a18",
+    "path": "tile_kernels/moe/moe_topk_gate_forward_asc.py",
+    "source_sha256": "eae19566ee6aba16d08d7b6eaaa19013f57791ebc7d7910e1f8bab345cdf92b2",
+    "file": "kernels/tk/moe/moe_topk_gate_forward_asc.py",
+    "sha256": "c32745925e499b1f10c1e8c70a8b63a32ad6555c1fc048c724be77706a95a3b5",
+    "entries": [
+      {
+        "name": "get_moe_topk_gate_forward_kernel_asc",
+        "line": 15,
+        "upstream_line": 14
+      }
+    ]
+  },
+  {
+    "repo": "TileKernels",
+    "ref": "370fc7fcc09a6f7ea04679ee65c9a9f3b50f4a18",
+    "path": "tile_kernels/moe/normalize_weight_asc.py",
+    "source_sha256": "b28182d8455c968d57fb1ce544f321d9908f1fa947bc599ef321a12a774ead6d",
+    "file": "kernels/tk/moe/normalize_weight_asc.py",
+    "sha256": "9c08de34c05bf28447e5f0b8d511d670ea1fd323c79bd442e32f2a336d7a9d25",
+    "entries": [
+      {
+        "name": "get_normalize_weight_kernel_asc",
+        "line": 7,
+        "upstream_line": 6
+      }
+    ]
+  },
+  {
+    "repo": "TileKernels",
+    "ref": "370fc7fcc09a6f7ea04679ee65c9a9f3b50f4a18",
+    "path": "tile_kernels/moe/sqrt_softplus.py",
+    "source_sha256": "40732a4f026d5596f7a9bc328f3fe904329fbb246aaeadd65c38076585250fc6",
+    "file": "kernels/tk/moe/sqrt_softplus.py",
+    "sha256": "9b2cbe80d7fc6d441b95d177299cb42db0a22f8b7d18b147a992d586ae8041d2",
+    "entries": []
+  },
+  {
+    "repo": "TileKernels",
+    "ref": "370fc7fcc09a6f7ea04679ee65c9a9f3b50f4a18",
+    "path": "tile_kernels/moe/topk_gate_asc.py",
+    "source_sha256": "8cd03a8175dcb79b08caad7fe95648b421cfff9648ad9aa0114db2c1400fbd7a",
+    "file": "kernels/tk/moe/topk_gate_asc.py",
+    "sha256": "79af7f49d913817853062a8bad6dc6412a68d02cf4195802034940cedc550e08",
+    "entries": [
+      {
+        "name": "get_topk_gate_kernel_asc",
+        "line": 10,
+        "upstream_line": 9
+      }
+    ]
+  },
+  {
+    "repo": "TileKernels",
+    "ref": "370fc7fcc09a6f7ea04679ee65c9a9f3b50f4a18",
+    "path": "tile_kernels/quant/batched_transpose_weight_sf_asc.py",
+    "source_sha256": "76beb07e8d5da693c3f431939a31a783afbac702d1c9cff6ca7f99c98a8160de",
+    "file": "kernels/tk/quant/batched_transpose_weight_sf_asc.py",
+    "sha256": "33617978c2536a15f670cbdac04171b7643c4b2fc1497fdda3943d33ae9bbfc7",
+    "entries": [
+      {
+        "name": "get_batched_transpose_weight_sf_kernel_asc",
+        "line": 10,
+        "upstream_line": 9
+      }
+    ]
+  },
+  {
+    "repo": "TileKernels",
+    "ref": "370fc7fcc09a6f7ea04679ee65c9a9f3b50f4a18",
+    "path": "tile_kernels/quant/cast_asc.py",
+    "source_sha256": "cbf4486097bb5df0379b500334f8aa7e1526197d0150f1c035de7b9515d05fad",
+    "file": "kernels/tk/quant/cast_asc.py",
+    "sha256": "530c86f70e7e8c9b872e08b59c08b527d87200aa5dbbf3cd32f4a39a3fcbc9ac",
+    "entries": [
+      {
+        "name": "get_cast_kernel_asc",
+        "line": 10,
+        "upstream_line": 9
+      }
+    ]
+  },
+  {
+    "repo": "TileKernels",
+    "ref": "370fc7fcc09a6f7ea04679ee65c9a9f3b50f4a18",
+    "path": "tile_kernels/quant/cast_back_asc.py",
+    "source_sha256": "83f383dac575ba9ce027624c7a79a3d3ba9a9852f50172c4249b7e9d11ca96c3",
+    "file": "kernels/tk/quant/cast_back_asc.py",
+    "sha256": "b8d607625fdb41cce34466616ce9a78c0b9d366db9d2364eb200b4f636e764b4",
+    "entries": [
+      {
+        "name": "get_cast_back_kernel_asc",
+        "line": 14,
+        "upstream_line": 13
+      }
+    ]
+  },
+  {
+    "repo": "TileKernels",
+    "ref": "370fc7fcc09a6f7ea04679ee65c9a9f3b50f4a18",
+    "path": "tile_kernels/quant/common.py",
+    "source_sha256": "9cd2dc3d2121b703d5d95cf00f9e7c451f886cc40a44139c33914688c43bd581",
+    "file": "kernels/tk/quant/common.py",
+    "sha256": "efc5051d4c5597b7706f6f0666a91c9999919a5c4aa33dad3ee22aaf9c753d78",
+    "entries": []
+  },
+  {
+    "repo": "TileKernels",
+    "ref": "370fc7fcc09a6f7ea04679ee65c9a9f3b50f4a18",
+    "path": "tile_kernels/quant/norm_backward_asc.py",
+    "source_sha256": "1f9672c6439d8ffe154e12c640d054093fd288cce9fc0d717d5d2b1e24207c7c",
+    "file": "kernels/tk/quant/norm_backward_asc.py",
+    "sha256": "dd0cf3b9217484aab8addf644d682a1f9ffef1b14e83f7bda53db8375e430f37",
+    "entries": [
+      {
+        "name": "get_norm_backward_kernel_asc",
+        "line": 12,
+        "upstream_line": 11
+      }
+    ]
+  },
+  {
+    "repo": "TileKernels",
+    "ref": "370fc7fcc09a6f7ea04679ee65c9a9f3b50f4a18",
+    "path": "tile_kernels/quant/norm_forward_asc.py",
+    "source_sha256": "e17704c40b63287ac0c889940e3989fbfee7c00c132c488c430310131ce2ac88",
+    "file": "kernels/tk/quant/norm_forward_asc.py",
+    "sha256": "e551d3a1236294af0bd504887c4bed517ccb659a45e7b8f0e72c4620de3243c0",
+    "entries": [
+      {
+        "name": "get_norm_forward_kernel_asc",
+        "line": 34,
+        "upstream_line": 33
+      }
+    ]
+  },
+  {
+    "repo": "TileKernels",
+    "ref": "370fc7fcc09a6f7ea04679ee65c9a9f3b50f4a18",
+    "path": "tile_kernels/quant/per_block_cast_asc.py",
+    "source_sha256": "3a9f1c7e1a488eb459e446bc91bf43570651335f1defb3b834470015bf2ccc07",
+    "file": "kernels/tk/quant/per_block_cast_asc.py",
+    "sha256": "9ec79a697e3546fcd908c90e228d8ff0b752974919ab5a071b0b1b660724c2a7",
+    "entries": [
+      {
+        "name": "get_per_block_cast_kernel_asc",
+        "line": 14,
+        "upstream_line": 13
+      }
+    ]
+  },
+  {
+    "repo": "TileKernels",
+    "ref": "370fc7fcc09a6f7ea04679ee65c9a9f3b50f4a18",
+    "path": "tile_kernels/quant/per_block_cast_lossless_asc.py",
+    "source_sha256": "9b28f3a4c985cc45eb5b41b2c426d7a7a7449a400177d25497413e38fb29d0ec",
+    "file": "kernels/tk/quant/per_block_cast_lossless_asc.py",
+    "sha256": "0675ca254376dc818b7ec19f2f1291b79a9c1fe94b1fbc8e5bdb02825813a252",
+    "entries": [
+      {
+        "name": "get_per_block_cast_lossless_kernel_asc",
+        "line": 50,
+        "upstream_line": 49
+      }
+    ]
+  },
+  {
+    "repo": "TileKernels",
+    "ref": "370fc7fcc09a6f7ea04679ee65c9a9f3b50f4a18",
+    "path": "tile_kernels/quant/per_channel_cast_asc.py",
+    "source_sha256": "eab59d6f71901910727bb8cada50e11b94d051dfd07207aaa46a13b55f0678b3",
+    "file": "kernels/tk/quant/per_channel_cast_asc.py",
+    "sha256": "ed8d5299a6555b37a7e60937ad795ead8f93f764d441e46d8de39d7fd8467c78",
+    "entries": [
+      {
+        "name": "get_per_channel_cast_kernel_asc",
+        "line": 14,
+        "upstream_line": 13
+      }
+    ]
+  },
+  {
+    "repo": "TileKernels",
+    "ref": "370fc7fcc09a6f7ea04679ee65c9a9f3b50f4a18",
+    "path": "tile_kernels/quant/per_token_cast_and_cast_back_asc.py",
+    "source_sha256": "f60456af8072c9e9d16deb812e2b914e963d1a065c14f0631dc15ae968e7c9c4",
+    "file": "kernels/tk/quant/per_token_cast_and_cast_back_asc.py",
+    "sha256": "41b4668b9057f6fd1fd1db8a5cdc0b1b3bab6cec606a49811cc1558528d90153",
+    "entries": [
+      {
+        "name": "get_per_token_cast_and_cast_back_kernel_asc",
+        "line": 33,
+        "upstream_line": 32
+      }
+    ]
+  },
+  {
+    "repo": "TileKernels",
+    "ref": "370fc7fcc09a6f7ea04679ee65c9a9f3b50f4a18",
+    "path": "tile_kernels/quant/per_token_cast_asc.py",
+    "source_sha256": "9f307237e6a4c6afca0f39acd3c1f8ca2d31bbd2bd3807b174835bc8396ad4aa",
+    "file": "kernels/tk/quant/per_token_cast_asc.py",
+    "sha256": "578638a774cd5afbd7cf81496dcaa4832216ca1fa53ff9e0c9854a9feda107c6",
+    "entries": [
+      {
+        "name": "get_per_token_cast_kernel_asc",
+        "line": 14,
+        "upstream_line": 13
+      }
+    ]
+  },
+  {
+    "repo": "TileKernels",
+    "ref": "370fc7fcc09a6f7ea04679ee65c9a9f3b50f4a18",
+    "path": "tile_kernels/quant/rstd.py",
+    "source_sha256": "71b97f6eeb5a24f9284d91b5c68011ef586d707f3a41e9637be60ce406327bdf",
+    "file": "kernels/tk/quant/rstd.py",
+    "sha256": "8c179d51fca788de26f61640c8ce2aff876e3259e0eb6e0b1fb697ebac0e2fc1",
+    "entries": []
+  },
+  {
+    "repo": "TileKernels",
+    "ref": "370fc7fcc09a6f7ea04679ee65c9a9f3b50f4a18",
+    "path": "tile_kernels/quant/stochastic_rounding.py",
+    "source_sha256": "c45ae54211fe4130ab2063d13b6cc8e559057d3678b432fbb91a44958048b7df",
+    "file": "kernels/tk/quant/stochastic_rounding.py",
+    "sha256": "15284ebdecae711e1bc723834d277132032a04b4a3f27d04ea06e7cc29eaf2a4",
+    "entries": []
+  },
+  {
+    "repo": "TileKernels",
+    "ref": "370fc7fcc09a6f7ea04679ee65c9a9f3b50f4a18",
+    "path": "tile_kernels/quant/swiglu_backward_asc.py",
+    "source_sha256": "c9ac4c23834c5b475f55775bf9d39bacf93dc28b465abdf3383be54955620a5b",
+    "file": "kernels/tk/quant/swiglu_backward_asc.py",
+    "sha256": "b698ab6e84c398df3121b2954b181373e241f64d018037855fac4e346051bb15",
+    "entries": [
+      {
+        "name": "get_swiglu_backward_kernel_asc",
+        "line": 13,
+        "upstream_line": 12
+      }
+    ]
+  },
+  {
+    "repo": "TileKernels",
+    "ref": "370fc7fcc09a6f7ea04679ee65c9a9f3b50f4a18",
+    "path": "tile_kernels/quant/swiglu_forward_asc.py",
+    "source_sha256": "435ea9d9b97e939e947280f35d32bb2646c2d53a836979fd863d49ac492fdf7c",
+    "file": "kernels/tk/quant/swiglu_forward_asc.py",
+    "sha256": "c0f0dbfac19eceae777dfb48727848b77a244f08e22638f146028c349d4be784",
+    "entries": [
+      {
+        "name": "get_swiglu_forward_kernel_asc",
+        "line": 13,
+        "upstream_line": 12
+      }
+    ]
+  },
+  {
+    "repo": "TileKernels",
+    "ref": "370fc7fcc09a6f7ea04679ee65c9a9f3b50f4a18",
+    "path": "tile_kernels/quant/types.py",
+    "source_sha256": "e2f64526705b146f16041d5eba4159b678a43fca0d474e3d33795bbbc9113465",
+    "file": "kernels/tk/quant/types.py",
+    "sha256": "5de2f497b8c43a880dd23c998f76bdf069dac09963857c9738d93f117b95011f",
+    "entries": []
+  },
+  {
+    "repo": "TileKernels",
+    "ref": "370fc7fcc09a6f7ea04679ee65c9a9f3b50f4a18",
+    "path": "tile_kernels/rand/randn_asc.py",
+    "source_sha256": "22aac5b97a6b73676477c3fa4248d828edbb4bde05ac414b6d972fd9b037b60c",
+    "file": "kernels/tk/rand/randn_asc.py",
+    "sha256": "448f4c29c63e939c08e5c6d87b7c6ed486e7186a608bcbfe7256c332a885d210",
+    "entries": [
+      {
+        "name": "get_randn_kernel_asc",
+        "line": 9,
+        "upstream_line": 8
+      }
+    ]
+  },
+  {
+    "repo": "TileKernels",
+    "ref": "370fc7fcc09a6f7ea04679ee65c9a9f3b50f4a18",
+    "path": "tile_kernels/transform/rope_asc.py",
+    "source_sha256": "b3cb36044b2dd27f34c97af5d4309e2eb2b34cc27bea84af74213b2c815622f0",
+    "file": "kernels/tk/transform/rope_asc.py",
+    "sha256": "02b4036842f59f98ba2841306dd218c6e4638a45f9a31d27dc9b66a80633b5c6",
+    "entries": [
+      {
+        "name": "get_rope_kernel_asc",
+        "line": 14,
+        "upstream_line": 13
+      }
+    ]
+  },
+  {
+    "repo": "TileKernels",
+    "ref": "370fc7fcc09a6f7ea04679ee65c9a9f3b50f4a18",
+    "path": "tile_kernels/utils.py",
+    "source_sha256": "dd0ea4217d1cb1d3eadb957920ee8239cdad5025e0c91201396c253dfe8bdd70",
+    "file": "kernels/tk/utils.py",
+    "sha256": "f0ba5872e67a7ff1e156439c0a75f4732d8258db920d45ebd8d743a8ed2371fe",
+    "entries": []
+  }
+]

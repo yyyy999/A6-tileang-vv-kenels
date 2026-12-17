@@ -1,0 +1,115 @@
+{
+  "id": "T22",
+  "name": "mhc_pre_big_fuse_fwd_asc",
+  "source": "02de5b6918a7f19467bbe052f5efae10f4d1f25e0116dc4273baa0b216391b88",
+  "environment": {
+    "device": "Ascend950DT_9572",
+    "cores": 56,
+    "torch": "2.14.0+cpu",
+    "torch_npu": "2.14.0",
+    "tilelang": "0.1.16"
+  },
+  "config": "((1e-06, 1e-06, 1e-06, 2.0, 4, 256, 2, 16, 4, 56, dtype('bfloat16')), {})",
+  "inputs": {
+    "0": [
+      "torch.float32",
+      [
+        2,
+        64,
+        24
+      ],
+      [
+        1536,
+        24,
+        1
+      ]
+    ],
+    "1": [
+      "torch.float32",
+      [
+        2,
+        64
+      ],
+      [
+        64,
+        1
+      ]
+    ],
+    "2": [
+      "torch.float32",
+      [
+        3
+      ],
+      [
+        1
+      ]
+    ],
+    "3": [
+      "torch.float32",
+      [
+        24
+      ],
+      [
+        1
+      ]
+    ],
+    "4": [
+      "torch.bfloat16",
+      [
+        64,
+        4,
+        1024
+      ],
+      [
+        4096,
+        1024,
+        1
+      ]
+    ],
+    "5": [
+      "torch.float32",
+      [
+        64,
+        4
+      ],
+      [
+        4,
+        1
+      ]
+    ],
+    "6": [
+      "torch.float32",
+      [
+        64,
+        16
+      ],
+      [
+        16,
+        1
+      ]
+    ],
+    "7": [
+      "torch.bfloat16",
+      [
+        64,
+        1024
+      ],
+      [
+        1024,
+        1
+      ]
+    ]
+  },
+  "status": "PASS",
+  "checked": [
+    "invariant: Sinkhorn column sums"
+  ],
+  "core": [
+    "vector"
+  ],
+  "vf": [
+    "simd",
+    "simt"
+  ],
+  "asc_sha256": "e139ece10e70bb782b07d30936da3840b6ecb695191965fe0f7cfc1a3f542573"
+}

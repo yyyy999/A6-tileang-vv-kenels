@@ -1,0 +1,59 @@
+{
+  "id": "T00",
+  "name": "get_engram_fused_weight_kernel_asc",
+  "source": "c1ece0cb9b9033dba608a83d044bd70b57880d884200b26f218437f916f52a33",
+  "environment": {
+    "device": "Ascend950DT_9572",
+    "cores": 56,
+    "torch": "2.14.0+cpu",
+    "torch_npu": "2.14.0",
+    "tilelang": "0.1.16"
+  },
+  "config": "((2048, 4, dtype('bfloat16'), 56), {})",
+  "inputs": {
+    "weight_hidden": [
+      "torch.bfloat16",
+      [
+        4,
+        2048
+      ],
+      [
+        2048,
+        1
+      ]
+    ],
+    "weight_embed": [
+      "torch.bfloat16",
+      [
+        4,
+        2048
+      ],
+      [
+        2048,
+        1
+      ]
+    ],
+    "weight_fused": [
+      "torch.float32",
+      [
+        4,
+        2048
+      ],
+      [
+        2048,
+        1
+      ]
+    ]
+  },
+  "status": "PASS",
+  "checked": [
+    "weight_fused"
+  ],
+  "core": [
+    "vector"
+  ],
+  "vf": [
+    "simd"
+  ],
+  "asc_sha256": "9495431e5b29c2af8db7d8fec5ba67b11256ed4eb2167894e349fb8deac0ae55"
+}

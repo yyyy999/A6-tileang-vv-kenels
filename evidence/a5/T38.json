@@ -1,0 +1,59 @@
+{
+  "id": "T38",
+  "name": "get_per_block_cast_kernel_asc",
+  "source": "9ec79a697e3546fcd908c90e228d8ff0b752974919ab5a071b0b1b660724c2a7",
+  "environment": {
+    "device": "Ascend950DT_9572",
+    "cores": 56,
+    "torch": "2.14.0+cpu",
+    "torch_npu": "2.14.0",
+    "tilelang": "0.1.16"
+  },
+  "config": "((1024, CastInputConfig(torch_dtype=torch.bfloat16, sf_block=(1, 1), use_tma_aligned_col_major_sf=False, use_packed_ue8m0=False, use_e4m3_sf=False), CastOutputConfig(torch_dtype=torch.float8_e4m3fn, sf_block=(32, 32), use_tma_aligned_col_major_sf=False, use_packed_ue8m0=False, use_e4m3_sf=False, round_sf=True, clamp_min_value=0.0001), False, False, 56), {})",
+  "inputs": {
+    "x": [
+      "torch.bfloat16",
+      [
+        64,
+        1024
+      ],
+      [
+        1024,
+        1
+      ]
+    ],
+    "out": [
+      "torch.float8_e4m3fn",
+      [
+        64,
+        1024
+      ],
+      [
+        1024,
+        1
+      ]
+    ],
+    "output_sf": [
+      "torch.float32",
+      [
+        2,
+        32
+      ],
+      [
+        32,
+        1
+      ]
+    ]
+  },
+  "status": "PASS",
+  "checked": [
+    "invariant: E4M3 reconstruction"
+  ],
+  "core": [
+    "vector"
+  ],
+  "vf": [
+    "simd"
+  ],
+  "asc_sha256": "f64d8db8e95afd19a1feac9709e92b8f8f7d47a15509545778daa3499b738f10"
+}

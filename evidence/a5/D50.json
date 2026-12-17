@@ -1,0 +1,59 @@
+{
+  "id": "D50",
+  "name": "expand_swa_index_remap_tl",
+  "source": "50d080530ae8e49b34d356233fb253658c4b3cc73a598f6ae1a5b0086c36907c",
+  "environment": {
+    "device": "Ascend950DT_9572",
+    "cores": 56,
+    "torch": "2.14.0+cpu",
+    "torch_npu": "2.14.0",
+    "tilelang": "0.1.16"
+  },
+  "config": "((128,), {})",
+  "inputs": {
+    "pivots": [
+      "torch.int32",
+      [
+        8,
+        4
+      ],
+      [
+        4,
+        1
+      ]
+    ],
+    "reverse_index": [
+      "torch.int32",
+      [
+        128
+      ],
+      [
+        1
+      ]
+    ],
+    "output": [
+      "torch.int32",
+      [
+        8,
+        128
+      ],
+      [
+        128,
+        1
+      ]
+    ],
+    "total_k_swa": 64
+  },
+  "status": "PASS",
+  "checked": [
+    "output"
+  ],
+  "core": [
+    "vector"
+  ],
+  "vf": [
+    "simd",
+    "simt"
+  ],
+  "asc_sha256": "1d62806308fc3255e8d3e0efbdc66e9eb42864597e26f1a5dd5b38eaf0c49312"
+}

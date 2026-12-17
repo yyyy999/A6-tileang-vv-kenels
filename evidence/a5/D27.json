@@ -1,0 +1,85 @@
+{
+  "id": "D27",
+  "name": "load_paged_kv_cache_tl",
+  "source": "40e9be346651d1a3ed87cde534611e8edb159763768d6c1becccd0c6f1fbeb8a",
+  "environment": {
+    "device": "Ascend950DT_9572",
+    "cores": 56,
+    "torch": "2.14.0+cpu",
+    "torch_npu": "2.14.0",
+    "tilelang": "0.1.16"
+  },
+  "config": "((KVCacheFormat(quantized_dtype='e4m3', quantized_elements=512, elements_per_sf=32, do_cast=True, sf_format='ue8m0', note='V41, main/swa kv.', token_interleaved=True), 64, 0, 0, 0, 1), {})",
+  "inputs": {
+    "load_segments": [
+      "torch.int32",
+      [
+        1,
+        4
+      ],
+      [
+        4,
+        1
+      ]
+    ],
+    "kv": [
+      "torch.bfloat16",
+      [
+        64,
+        512
+      ],
+      [
+        512,
+        1
+      ]
+    ],
+    "kv_sf": [
+      "torch.bfloat16",
+      [
+        64,
+        512
+      ],
+      [
+        512,
+        1
+      ]
+    ],
+    "kv_cache_value": [
+      "torch.float8_e4m3fn",
+      [
+        8,
+        64,
+        512
+      ],
+      [
+        32768,
+        512,
+        1
+      ]
+    ],
+    "kv_cache_sf": [
+      "torch.uint8",
+      [
+        8,
+        64,
+        16
+      ],
+      [
+        1024,
+        16,
+        1
+      ]
+    ]
+  },
+  "status": "PASS",
+  "checked": [
+    "kv"
+  ],
+  "core": [
+    "vector"
+  ],
+  "vf": [
+    "simd"
+  ],
+  "asc_sha256": "4f00ee0bd77544735f4e8d239ab8fa2e2e7c2328f1e8fd1ea599073bc1d7d85d"
+}

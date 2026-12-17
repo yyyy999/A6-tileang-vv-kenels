@@ -1,0 +1,154 @@
+{
+  "id": "D46",
+  "name": "store_mtp_info_tl",
+  "source": "0535bdd2d0df7755a938252666cadfbd4e0192c4ea8902bee45b4baa2f0991ce",
+  "environment": {
+    "device": "Ascend950DT_9572",
+    "cores": 56,
+    "torch": "2.14.0+cpu",
+    "torch_npu": "2.14.0",
+    "tilelang": "0.1.16"
+  },
+  "config": "((2, 4096, False, False, False), {})",
+  "inputs": {
+    "write_slots": [
+      "torch.int32",
+      [
+        2
+      ],
+      [
+        1
+      ]
+    ],
+    "token_ids": [
+      "torch.int32",
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "logprobs": [
+      "torch.float32",
+      [
+        2,
+        2,
+        4096
+      ],
+      [
+        8192,
+        4096,
+        1
+      ]
+    ],
+    "logprobs_index": [
+      "torch.int32",
+      [
+        2,
+        2,
+        4096
+      ],
+      [
+        8192,
+        4096,
+        1
+      ]
+    ],
+    "confidence": [
+      "torch.float32",
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "token_ids_pool": [
+      "torch.int32",
+      [
+        16
+      ],
+      [
+        1
+      ]
+    ],
+    "logprobs_pool": [
+      "torch.float32",
+      [
+        16,
+        4096
+      ],
+      [
+        4096,
+        1
+      ]
+    ],
+    "logprobs_index_pool": [
+      "torch.int32",
+      [
+        16,
+        4096
+      ],
+      [
+        4096,
+        1
+      ]
+    ],
+    "confidence_pool": [
+      "torch.float32",
+      [
+        16
+      ],
+      [
+        1
+      ]
+    ],
+    "token_ids_cpu": [
+      "torch.int32",
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "confidence_cpu": [
+      "torch.float32",
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "emitted_stop_token": [
+      "torch.bool",
+      [
+        2
+      ],
+      [
+        1
+      ]
+    ]
+  },
+  "status": "PASS",
+  "checked": [
+    "logprobs_pool (slice)"
+  ],
+  "core": [
+    "vector"
+  ],
+  "vf": [
+    "simt"
+  ],
+  "asc_sha256": "3d3c346a5fde1f94bcb2fee6536244a02a77953539c40da2eb22dd939040bf98"
+}

@@ -1,0 +1,50 @@
+{
+  "id": "T10",
+  "name": "expand_to_mhc_bwd_asc",
+  "source": "635188eab13805f8e6150d047f4fad0d177c779c1a8ae417942f641fbac7c9ae",
+  "environment": {
+    "device": "Ascend950DT_9572",
+    "cores": 56,
+    "torch": "2.14.0+cpu",
+    "torch_npu": "2.14.0",
+    "tilelang": "0.1.16"
+  },
+  "config": "((512, 2, 56, dtype('bfloat16')), {})",
+  "inputs": {
+    "0": [
+      "torch.bfloat16",
+      [
+        64,
+        4,
+        1024
+      ],
+      [
+        4096,
+        1024,
+        1
+      ]
+    ],
+    "1": [
+      "torch.bfloat16",
+      [
+        64,
+        1024
+      ],
+      [
+        1024,
+        1
+      ]
+    ]
+  },
+  "status": "PASS",
+  "checked": [
+    "1"
+  ],
+  "core": [
+    "vector"
+  ],
+  "vf": [
+    "simd"
+  ],
+  "asc_sha256": "6b30e13c154d92d0c43102ad85cf1d15e6f2d67e6c786c8bc6739501fb2ebc29"
+}

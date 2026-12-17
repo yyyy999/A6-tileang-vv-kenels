@@ -1,0 +1,122 @@
+{
+  "id": "D13",
+  "name": "eplb_batch_greedy_place_tl",
+  "source": "519f09439264c7b99a066b41bcf4e24f57a053d795f4d866aaf749eb26f311a5",
+  "environment": {
+    "device": "Ascend950DT_9572",
+    "cores": 56,
+    "torch": "2.14.0+cpu",
+    "torch_npu": "2.14.0",
+    "tilelang": "0.1.16"
+  },
+  "config": "((2, 8, 64, 16, 4), {})",
+  "inputs": {
+    "vectors": [
+      "torch.float32",
+      [
+        2,
+        8,
+        64
+      ],
+      [
+        512,
+        64,
+        1
+      ]
+    ],
+    "physical_order": [
+      "torch.int64",
+      [
+        2,
+        16
+      ],
+      [
+        16,
+        1
+      ]
+    ],
+    "expert_order": [
+      "torch.int64",
+      [
+        2,
+        16
+      ],
+      [
+        16,
+        1
+      ]
+    ],
+    "loads": [
+      "torch.float32",
+      [
+        2,
+        4,
+        64
+      ],
+      [
+        256,
+        64,
+        1
+      ]
+    ],
+    "peaks": [
+      "torch.float32",
+      [
+        2,
+        64
+      ],
+      [
+        64,
+        1
+      ]
+    ],
+    "occupancy": [
+      "torch.int32",
+      [
+        2,
+        4
+      ],
+      [
+        4,
+        1
+      ]
+    ],
+    "scores": [
+      "torch.float32",
+      [
+        2,
+        4
+      ],
+      [
+        4,
+        1
+      ]
+    ],
+    "indices": [
+      "torch.int64",
+      [
+        2,
+        16
+      ],
+      [
+        16,
+        1
+      ]
+    ],
+    "job_index": 0
+  },
+  "status": "PASS",
+  "checked": [
+    "occupancy",
+    "indices",
+    "loads",
+    "peaks"
+  ],
+  "core": [
+    "vector"
+  ],
+  "vf": [
+    "simd"
+  ],
+  "asc_sha256": "cc0ca15c2744931d9d2ca2a17c4909c4f21e0928375fef4d5ed323417654c93d"
+}

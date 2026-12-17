@@ -1,0 +1,150 @@
+{
+  "id": "D21",
+  "name": "get_fused_dflash_get_input_tl",
+  "source": "f803353bf1148db82ebbcc4068733970ebf346f3341587113780319661d253b4",
+  "environment": {
+    "device": "Ascend950DT_9572",
+    "cores": 56,
+    "torch": "2.14.0+cpu",
+    "torch_npu": "2.14.0",
+    "tilelang": "0.1.16"
+  },
+  "config": "((64, 128, False, False), {})",
+  "inputs": {
+    "slot_mapping_swa": [
+      "torch.int32",
+      [
+        8
+      ],
+      [
+        1
+      ]
+    ],
+    "positions": [
+      "torch.int32",
+      [
+        8
+      ],
+      [
+        1
+      ]
+    ],
+    "ftp": [
+      "torch.int32",
+      [
+        2
+      ],
+      [
+        1
+      ]
+    ],
+    "last_valid_offset": [
+      "torch.int32",
+      [
+        2
+      ],
+      [
+        1
+      ]
+    ],
+    "valid_token_mask": [
+      "torch.bool",
+      [
+        8
+      ],
+      [
+        1
+      ]
+    ],
+    "gate_force_random": [
+      "torch.bool",
+      [
+        8
+      ],
+      [
+        1
+      ]
+    ],
+    "newx_slot_mapping_out": [
+      "torch.int32",
+      [
+        2,
+        4
+      ],
+      [
+        4,
+        1
+      ]
+    ],
+    "positions_out": [
+      "torch.int32",
+      [
+        2,
+        4
+      ],
+      [
+        4,
+        1
+      ]
+    ],
+    "input_ids_out": [
+      "torch.int32",
+      [
+        2,
+        4
+      ],
+      [
+        4,
+        1
+      ]
+    ],
+    "valid_token_mask_out": [
+      "torch.bool",
+      [
+        2,
+        4
+      ],
+      [
+        4,
+        1
+      ]
+    ],
+    "gate_force_random_out": [
+      "torch.bool",
+      [
+        2,
+        4
+      ],
+      [
+        4,
+        1
+      ]
+    ],
+    "kv_index_out": [
+      "torch.int32",
+      [
+        8,
+        128
+      ],
+      [
+        128,
+        1
+      ]
+    ],
+    "kv_len": 8,
+    "window_size": 64
+  },
+  "status": "PASS",
+  "checked": [
+    "input_ids_out",
+    "positions_out"
+  ],
+  "core": [
+    "vector"
+  ],
+  "vf": [
+    "simd",
+    "simt"
+  ],
+  "asc_sha256": "a5af5e2e5508ac226bb57e7f4a7d4a3093d197728f8197c66893316d1514b532"
+}

@@ -1,0 +1,143 @@
+{
+  "id": "D40",
+  "name": "get_accept_result_tl",
+  "source": "3b6fab774e00584b0fb8ac527cdd564ff4c697dbb48040b50904d9c61e583797",
+  "environment": {
+    "device": "Ascend950DT_9572",
+    "cores": 56,
+    "torch": "2.14.0+cpu",
+    "torch_npu": "2.14.0",
+    "tilelang": "0.1.16"
+  },
+  "config": "((2, False), {})",
+  "inputs": {
+    "raw_accept": [
+      "torch.bool",
+      [
+        8
+      ],
+      [
+        1
+      ]
+    ],
+    "golden": [
+      "torch.int32",
+      [
+        8
+      ],
+      [
+        1
+      ]
+    ],
+    "draft_token_ids_pool": [
+      "torch.int32",
+      [
+        16
+      ],
+      [
+        1
+      ]
+    ],
+    "read_rows": [
+      "torch.int32",
+      [
+        8
+      ],
+      [
+        1
+      ]
+    ],
+    "candidate_token_ids": [
+      "torch.int32",
+      [
+        8
+      ],
+      [
+        1
+      ]
+    ],
+    "is_verify": [
+      "torch.bool",
+      [
+        8
+      ],
+      [
+        1
+      ]
+    ],
+    "ftp": [
+      "torch.int32",
+      [
+        2
+      ],
+      [
+        1
+      ]
+    ],
+    "row_to_req": [
+      "torch.int32",
+      [
+        8
+      ],
+      [
+        1
+      ]
+    ],
+    "confidence_pool": [
+      "torch.float32",
+      [
+        16
+      ],
+      [
+        1
+      ]
+    ],
+    "token_ids_out": [
+      "torch.int32",
+      [
+        8
+      ],
+      [
+        1
+      ]
+    ],
+    "accept_out": [
+      "torch.bool",
+      [
+        8
+      ],
+      [
+        1
+      ]
+    ],
+    "is_final_out": [
+      "torch.bool",
+      [
+        8
+      ],
+      [
+        1
+      ]
+    ],
+    "predicted_accept_rates": [
+      "torch.float32",
+      [
+        2
+      ],
+      [
+        1
+      ]
+    ]
+  },
+  "status": "PASS",
+  "checked": [
+    "token_ids_out"
+  ],
+  "core": [
+    "vector"
+  ],
+  "vf": [
+    "simt"
+  ],
+  "asc_sha256": "0257b59481780763f54c4b71ee4cd6ff7b389edf6cd08509992661f816d936cb"
+}

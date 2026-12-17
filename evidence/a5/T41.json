@@ -1,0 +1,37 @@
+{
+  "id": "T41",
+  "name": "get_per_token_cast_and_cast_back_kernel_asc",
+  "source": "41b4668b9057f6fd1fd1db8a5cdc0b1b3bab6cec606a49811cc1558528d90153",
+  "environment": {
+    "device": "Ascend950DT_9572",
+    "cores": 56,
+    "torch": "2.14.0+cpu",
+    "torch_npu": "2.14.0",
+    "tilelang": "0.1.16"
+  },
+  "config": "((1024, 1024, dtype('bfloat16'), CastOutputConfig(torch_dtype=torch.float8_e4m3fn, sf_block=(1, 32), use_tma_aligned_col_major_sf=False, use_packed_ue8m0=False, use_e4m3_sf=False, round_sf=True, clamp_min_value=0.0001), 56), {})",
+  "inputs": {
+    "x": [
+      "torch.bfloat16",
+      [
+        64,
+        1024
+      ],
+      [
+        1024,
+        1
+      ]
+    ]
+  },
+  "status": "PASS",
+  "checked": [
+    "invariant: E4M3 round trip"
+  ],
+  "core": [
+    "vector"
+  ],
+  "vf": [
+    "simd"
+  ],
+  "asc_sha256": "eaaf91a2ace6e57d5c39d53e63e2cb62234518d49da8c6a51d30bcae443609c1"
+}

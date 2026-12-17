@@ -1,0 +1,132 @@
+{
+  "id": "T25",
+  "name": "mhc_pre_split_mixes_bwd_asc",
+  "source": "896780956c3929cde8ff5a311e56ec877d194dc961dabe5db4306b651d7cf378",
+  "environment": {
+    "device": "Ascend950DT_9572",
+    "cores": 56,
+    "torch": "2.14.0+cpu",
+    "torch_npu": "2.14.0",
+    "tilelang": "0.1.16"
+  },
+  "config": "((2.0, 8, dtype('float32'), 56), {})",
+  "inputs": {
+    "0": [
+      "torch.float32",
+      [
+        64,
+        4
+      ],
+      [
+        4,
+        1
+      ]
+    ],
+    "1": [
+      "torch.float32",
+      [
+        64,
+        4
+      ],
+      [
+        4,
+        1
+      ]
+    ],
+    "2": [
+      "torch.float32",
+      [
+        64,
+        16
+      ],
+      [
+        16,
+        1
+      ]
+    ],
+    "3": [
+      "torch.float32",
+      [
+        64,
+        24
+      ],
+      [
+        24,
+        1
+      ]
+    ],
+    "4": [
+      "torch.float32",
+      [
+        64,
+        4
+      ],
+      [
+        4,
+        1
+      ]
+    ],
+    "5": [
+      "torch.float32",
+      [
+        3
+      ],
+      [
+        1
+      ]
+    ],
+    "6": [
+      "torch.float32",
+      [
+        24
+      ],
+      [
+        1
+      ]
+    ],
+    "7": [
+      "torch.float32",
+      [
+        64,
+        24
+      ],
+      [
+        24,
+        1
+      ]
+    ],
+    "8": [
+      "torch.float32",
+      [
+        56,
+        3
+      ],
+      [
+        3,
+        1
+      ]
+    ],
+    "9": [
+      "torch.float32",
+      [
+        56,
+        24
+      ],
+      [
+        24,
+        1
+      ]
+    ]
+  },
+  "status": "PASS",
+  "checked": [
+    "7"
+  ],
+  "core": [
+    "vector"
+  ],
+  "vf": [
+    "simt"
+  ],
+  "asc_sha256": "708d5f3ef32fd713da255185e4e0f6b1fe345c45e42aff7c27a7f84f0a0671c9"
+}

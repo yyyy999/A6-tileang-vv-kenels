@@ -1,0 +1,59 @@
+{
+  "id": "T35",
+  "name": "get_cast_back_kernel_asc",
+  "source": "b8d607625fdb41cce34466616ce9a78c0b9d366db9d2364eb200b4f636e764b4",
+  "environment": {
+    "device": "Ascend950DT_9572",
+    "cores": 56,
+    "torch": "2.14.0+cpu",
+    "torch_npu": "2.14.0",
+    "tilelang": "0.1.16"
+  },
+  "config": "((1024, CastInputConfig(torch_dtype=torch.float8_e4m3fn, sf_block=(1, 32), use_tma_aligned_col_major_sf=False, use_packed_ue8m0=False, use_e4m3_sf=False), dtype('bfloat16'), 56), {})",
+  "inputs": {
+    "x": [
+      "torch.float8_e4m3fn",
+      [
+        64,
+        1024
+      ],
+      [
+        1024,
+        1
+      ]
+    ],
+    "x_sf": [
+      "torch.float32",
+      [
+        64,
+        32
+      ],
+      [
+        32,
+        1
+      ]
+    ],
+    "out": [
+      "torch.bfloat16",
+      [
+        64,
+        1024
+      ],
+      [
+        1024,
+        1
+      ]
+    ]
+  },
+  "status": "PASS",
+  "checked": [
+    "out"
+  ],
+  "core": [
+    "vector"
+  ],
+  "vf": [
+    "simd"
+  ],
+  "asc_sha256": "729459e072ecff76dd768a3f22e0432f1c2eeccd9a51f6df43901fc2d90878f3"
+}

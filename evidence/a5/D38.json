@@ -1,0 +1,70 @@
+{
+  "id": "D38",
+  "name": "map_lookup_tl",
+  "source": "3b6fab774e00584b0fb8ac527cdd564ff4c697dbb48040b50904d9c61e583797",
+  "environment": {
+    "device": "Ascend950DT_9572",
+    "cores": 56,
+    "torch": "2.14.0+cpu",
+    "torch_npu": "2.14.0",
+    "tilelang": "0.1.16"
+  },
+  "config": "((64,), {})",
+  "inputs": {
+    "key": [
+      "torch.int32",
+      [
+        8,
+        64
+      ],
+      [
+        64,
+        1
+      ]
+    ],
+    "value": [
+      "torch.float32",
+      [
+        8,
+        64
+      ],
+      [
+        64,
+        1
+      ]
+    ],
+    "query": [
+      "torch.int32",
+      [
+        8,
+        1
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "out": [
+      "torch.float32",
+      [
+        8,
+        1
+      ],
+      [
+        1,
+        1
+      ]
+    ]
+  },
+  "status": "PASS",
+  "checked": [
+    "out"
+  ],
+  "core": [
+    "vector"
+  ],
+  "vf": [
+    "simd"
+  ],
+  "asc_sha256": "dce8ab27fc36eae017f53a639ae886d4ecc87ec3673da18b9a40a5e96d21cfc0"
+}

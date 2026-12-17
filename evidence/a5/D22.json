@@ -1,0 +1,87 @@
+{
+  "id": "D22",
+  "name": "replace_input_embeds_tl",
+  "source": "de0eba00ec4784d470c3935ce9b5b2354b8943cca7245566f8dc26173e514e7e",
+  "environment": {
+    "device": "Ascend950DT_9572",
+    "cores": 56,
+    "torch": "2.14.0+cpu",
+    "torch_npu": "2.14.0",
+    "tilelang": "0.1.16"
+  },
+  "config": "((1024,), {})",
+  "inputs": {
+    "input_embeds": [
+      "torch.bfloat16",
+      [
+        64,
+        1024
+      ],
+      [
+        1024,
+        1
+      ]
+    ],
+    "input_ids": [
+      "torch.int32",
+      [
+        64
+      ],
+      [
+        1
+      ]
+    ],
+    "images_embeds": [
+      "torch.bfloat16",
+      [
+        64,
+        1024
+      ],
+      [
+        1024,
+        1
+      ]
+    ],
+    "image_token_id": 0,
+    "image_token_offset": [
+      "torch.int32",
+      [
+        64
+      ],
+      [
+        1
+      ]
+    ],
+    "image_pad_token_ids": [
+      "torch.int32",
+      [
+        2
+      ],
+      [
+        1
+      ]
+    ],
+    "image_pad_embeds": [
+      "torch.bfloat16",
+      [
+        2,
+        1024
+      ],
+      [
+        1024,
+        1
+      ]
+    ]
+  },
+  "status": "PASS",
+  "checked": [
+    "input_embeds"
+  ],
+  "core": [
+    "vector"
+  ],
+  "vf": [
+    "simd"
+  ],
+  "asc_sha256": "0825d08aaa4c793a9ecfeda5ce6e90e3484c85f9cd53d68dcf5e8142b2f8a66f"
+}

@@ -1,0 +1,89 @@
+{
+  "id": "D11",
+  "name": "eplb_replicate_apply_tl",
+  "source": "519f09439264c7b99a066b41bcf4e24f57a053d795f4d866aaf749eb26f311a5",
+  "environment": {
+    "device": "Ascend950DT_9572",
+    "cores": 56,
+    "torch": "2.14.0+cpu",
+    "torch_npu": "2.14.0",
+    "tilelang": "0.1.16"
+  },
+  "config": "((2, 8, 16, 1), {})",
+  "inputs": {
+    "gain_partial": [
+      "torch.float32",
+      [
+        2,
+        1,
+        8
+      ],
+      [
+        8,
+        8,
+        1
+      ]
+    ],
+    "physical_to_logical_map": [
+      "torch.int32",
+      [
+        2,
+        16
+      ],
+      [
+        16,
+        1
+      ]
+    ],
+    "logical_to_physical_map": [
+      "torch.int32",
+      [
+        2,
+        8,
+        9
+      ],
+      [
+        72,
+        9,
+        1
+      ]
+    ],
+    "logical_count": [
+      "torch.int32",
+      [
+        2,
+        8
+      ],
+      [
+        8,
+        1
+      ]
+    ],
+    "counts_f32": [
+      "torch.float32",
+      [
+        2,
+        8
+      ],
+      [
+        8,
+        1
+      ]
+    ],
+    "round_index": 0
+  },
+  "status": "PASS",
+  "checked": [
+    "physical_to_logical_map",
+    "logical_to_physical_map",
+    "logical_count",
+    "counts_f32"
+  ],
+  "core": [
+    "vector"
+  ],
+  "vf": [
+    "simd"
+  ],
+  "asc_sha256": "d8e6b7f55a3677202cab851f252c2b6b925cb7a52f23e4a3625096f92dc4376d"
+}

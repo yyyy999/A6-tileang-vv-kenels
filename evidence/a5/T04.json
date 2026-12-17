@@ -1,0 +1,108 @@
+{
+  "id": "T04",
+  "name": "get_engram_hash_kernel_asc",
+  "source": "51bcc6798f6d9219163becb6b3bbd7955849c26dfba3b9ccd581be2632710333",
+  "environment": {
+    "device": "Ascend950DT_9572",
+    "cores": 56,
+    "torch": "2.14.0+cpu",
+    "torch_npu": "2.14.0",
+    "tilelang": "0.1.16"
+  },
+  "config": "((3, 2, 2, False, False, 56), {})",
+  "inputs": {
+    "ngram_token_ids": [
+      "torch.int32",
+      [
+        64,
+        3
+      ],
+      [
+        3,
+        1
+      ]
+    ],
+    "multipliers": [
+      "torch.int64",
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        1
+      ]
+    ],
+    "vocab_sizes": [
+      "torch.int32",
+      [
+        2,
+        2,
+        2
+      ],
+      [
+        4,
+        2,
+        1
+      ]
+    ],
+    "reciprocal": [
+      "torch.uint64",
+      [
+        2,
+        2,
+        2
+      ],
+      [
+        4,
+        2,
+        1
+      ]
+    ],
+    "offsets": [
+      "torch.int32",
+      [
+        2,
+        4
+      ],
+      [
+        4,
+        1
+      ]
+    ],
+    "image_token_mask": [
+      "torch.bool",
+      [
+        64
+      ],
+      [
+        1
+      ]
+    ],
+    "output": [
+      "torch.int32",
+      [
+        2,
+        64,
+        4
+      ],
+      [
+        256,
+        4,
+        1
+      ]
+    ]
+  },
+  "status": "PASS",
+  "checked": [
+    "output"
+  ],
+  "core": [
+    "vector"
+  ],
+  "vf": [
+    "simd",
+    "simt"
+  ],
+  "asc_sha256": "4db5f669f5a17a35913fce228598ce2035a01e45db838fe877af7d64d487af7d"
+}
