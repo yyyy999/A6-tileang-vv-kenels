@@ -1,8 +1,97 @@
-# DeepInfer / TileKernels 独立 AIV 算子集
+# DeepInfer 和 TileKernels 的独立 AIV 算子
 
-[分批命令](PLAN.md) · [99 个入口的 shape 与原文件](SHAPES.md) · [布尔开关](SWITCHES.md) · [逐项条件与实参](BRANCHES.md) · [基线结果](OPERATORS.md) · [输入与失败配置记录](NOTES.md) · [源码清单](manifest.json)
+这里收录 99 个可独立运行的 TileLang JIT 入口。运行时不需要安装 DeepInfer、TileKernels 或下载模型。当前驱动面向 **A5 真机（Ascend 950）**，可用于准备后续 A6 仿真输入。仓库里没有 A6 仿真器或 A6 运行结果。
 
-本仓库固定源码和输入，供 A5 回归与后续 A6 移植使用。所有运行证据来自 A5 真机。没有执行 A6 仿真。
+**[下载 Excel 算子清单](https://github.com/yyyy999/A6-tileang-vv-kenels/raw/main/outputs/vv1217/AIV.xlsx)**　[在线浏览 shape 和源码](SHAPES.md)　[Agent 使用指南](.agents/skills/aiv-kernels/SKILL.md)
+
+打开 Excel 的「算子清单」，按编号或函数名筛选，复制 E 列命令到仓库根目录执行。「最小实参」按编号列出每个张量和标量。「复测命令」列出 233 个用例和各自的 JSON、ASC 链接。「开关覆盖」列出布尔参数尚未测试的取值。
+
+## 第一次使用
+
+```bash
+git clone https://github.com/yyyy999/A6-tileang-vv-kenels.git
+cd A6-tileang-vv-kenels
+```
+
+### 没有 NPU，先查输入
+
+只需要 Python 3.12 标准库。以下命令只读仓库中的记录。
+
+```bash
+python run.py --list
+python example.py D12 --profile minimum --show
+python audit.py --profile small
+```
+
+以 D12 为例，`parameters` 中的 num_layers、num_experts、num_steps、num_physical、capacity 都是 1。主张量为 `vectors=(1, 1, 1)` 和 `occupancy=(1, 1)`。完整输入见 [D12.json](evidence/small/D12.json)。张量按 `[dtype, shape, stride]` 记录，stride 以元素为单位。mHC 的数字键是从 0 开始的位置参数，`indirect` 记录指针指向的张量。
+
+### 在 A5 上跑一个算子
+
+先加载 CANN 环境，使用装好匹配版本 PyTorch、torch_npu 和支持 Ascend 的 TileLang 的 Python 环境。程序使用进程可见的逻辑设备 0。下面的命令会检查环境，然后执行 D12。
+
+```bash
+export TILELANG_DEFAULT_TARGET=ascend
+python -c "import torch, torch_npu, tilelang; print(torch.npu.get_device_properties(0))"
+python example.py D12 --profile minimum
+```
+
+也可以从 Python 调用。每次执行都会在 `runs/` 下新建独立目录，成功时返回本次 JSON 路径。
+
+```python
+from example import describe, run_case
+
+print(describe("D12", "minimum")["parameters"])
+report = run_case("eplb_batch_greedy_score_tl", "minimum")
+print(report)
+```
+
+| 想做什么 | 命令 | 说明 |
+|---|---|---|
+| 跑已测最小输入 | `python example.py D17 --profile minimum` | 在已测配置中按张量元素总数选取，包括输出缓冲和间接张量，同规模优先 small |
+| 保留常规小输入 | `python example.py D17` | example.py 默认 small。D17 的 small 用 128 字节行，minimum 用 8 字节行 |
+| 补测分支 | `python example.py D12 --profile branch` | 此处两个 rank 一满一空。仅 35 个入口支持 branch |
+| 复现基线 | `python example.py D12 --profile base` | 用原始规模和开关复测 |
+
+**最小的适用范围**　minimum 在已有记录里选取，未证明所有合法 shape 的全局最小值。97 个入口选 small，D08 和 D17 选 branch。D08 此时只搬运，D17 切换到短行 SIMT。需要保留这两个算子的常规路径时用 small。直接把所有维度设成 1 可能使有效计算量为零，例如 T38 和 T39 按完整的 32 行块计数。
+
+## 仓库目录
+
+| 路径 | 内容 |
+|---|---|
+| [kernels/di/](kernels/di/) | DeepInfer 共用的格式定义和依赖。[asc/](kernels/di/asc/) 放 52 个 JIT 入口，涵盖 EPLB、采样、压缩、缓存和元数据 |
+| [kernels/tk/](kernels/tk/) | TileKernels 的 47 个 JIT 入口及共享配置、工具函数 |
+| [engram/](kernels/tk/engram/) 和 [mhc/](kernels/tk/mhc/) | Engram 哈希、门控和归一化，以及 mHC 混合、重算、前反向 |
+| [moe/](kernels/tk/moe/) 和 [quant/](kernels/tk/quant/) | 专家路由、Top-K、量化、类型转换、Norm 和 SwiGLU |
+| [rand/](kernels/tk/rand/) 和 [transform/](kernels/tk/transform/) | 正态随机数和 RoPE |
+| [evidence/](evidence/) | A5 归档。[a5/](evidence/a5/) 对应 base，[small/](evidence/small/) 对应小输入，[branch/](evidence/branch/) 对应补充分支。每组包含 driver.json、逐项 JSON 和生成的 .asc |
+| [outputs/vv1217/](outputs/vv1217/) | [Excel 交付快照](outputs/vv1217/AIV.xlsx)，内容来自本次 A5 归档。catalog.py 不更新 Excel |
+| [.agents/skills/aiv-kernels/](.agents/skills/aiv-kernels/) | SKILL.md 给 Agent 读，agents/openai.yaml 提供技能名称与示例提示词 |
+| `runs/` | 实际运行后生成的本地结果，不纳入 Git。保留失败现场时请记录完整目录 |
+
+## 批量运行和验收
+
+在仓库根目录执行。**run.py 默认 base**，它只接受 small、branch、base 三组固定配置。minimum 是 example.py 的单项选择方式。先用 `python run.py --profile branch --list` 查看可补测入口。
+
+```bash
+# 只跑两个入口，分别查看各自 JSON
+python run.py D12 D13 --profile small --out runs/pair-01
+
+# 跑完整的一组后，用相同 profile 审计本次目录
+python run.py --profile small --out runs/small-01
+python audit.py --profile small runs/small-01
+
+python run.py --profile branch --out runs/branch-01
+python audit.py --profile branch runs/branch-01
+
+python run.py --profile base --out runs/base-01
+python audit.py --profile base runs/base-01
+```
+
+批量复测请换新的 `--out` 目录。audit.py 按整组检查，不能直接审计只跑两个入口的目录。省略目录时审计仓库历史记录。单项请查看本次 JSON 中的 `status`、`checked`、`profile` 和同名 ASC。失败时先看终端首个异常和本次 JSON 的 error，环境初始化失败时可能还没有 JSON。遇到形状、行距或编译限制，先对照 [排查记录](NOTES.md)。
+
+## 如何定位到源码和分支
+
+[基线清单](OPERATORS.md) 和 [shape 表](SHAPES.md) 都链接到固定提交的原函数。按编号查 [编译参数与条件](BRANCHES.md)、[开关表](SWITCHES.md) 和 [机器可读清单](matrix.json)。例如 [D12](evidence/a5/D12.asc) 对 scores 生成 Bypass Store，[D13](evidence/a5/D13.asc) 对 occupancy 生成 Bypass Load 和 Store。
 
 本次共 **233/233** 个用例通过。base 和 small 各 99 项，每组 91 项对比指定参考输出，8 项检查重构误差或随机分布。branch 另测 35 项，其中 33 项参考对比、2 项性质检查。按入口分别统计，91 个布尔实参中有 33 个传入过两种值，剩余 58 个只有单侧取值。**未覆盖全部分支、输出和参数组合。**
 
@@ -21,57 +110,14 @@
 
 另外，branch 中 D08 的 hc_mult=1 免去归约，D09 的 has_emitted_stop_token=True 免去清零，这两组特化也只搬运。
 
-## 如何选用例
-
-| 模式 | 用途 | 记录 |
-|---|---|---|
-| `small` | 优先跑。每个入口选一组已验证的轻量输入，保留有效计算 | [小输入](evidence/small) |
-| `branch` | 按需补跑。相对 small 改动开关或数据，触发另一种行为 | [分支](evidence/branch) |
-| `base` | 默认模式。复现原来的规模，检查多行、多块和部分不同的特化路径 | [基线](evidence/a5) |
-
-**最小值的含义**　先固定计算语义、布局和被检查的输出，再缩小正维度。优先选单行、单 token、一个完整量化组或最小对齐块。保留能检验归约、候选选择和统计分布的输入。没有枚举全部合法 shape，也没有对每个参数证明全局最小。部分入口换一种特化还能更小，例如 D17 的短行走另一条实现。使用 [matrix.json](matrix.json) 取完整参数时，应同时保留 shape、stride、标量、数据构造、间接指针和检查逻辑。
-
-* D12 和 D13 的五个正整数均能取 1。D12 此时只有一个未满 rank。补充用例用两个 rank，一满一空，检查有限值和正无穷。D13 补测同分时的确定性选择。若要验证非首 chunk，D13 还需 steps > 1024。
-* T38 和 T39 用 `num_tokens // 32` 计有效块。只给一个 token 会使块循环不做有效工作。T22 的 token_block 是编译参数，和实际 token 数分开记录。
-* 编译条件和数据条件分开看。比如 D47 使用相同代码测试 row_mask 两种取值。T34 的 stochastic_rounding 虽出现在签名里，固定版本的函数体未读取它。不要把参数组合数当成实际代码路径数。
-* 小张量不保证仿真耗时按元素数下降。部分入口仍按设备核数启动，固定宽度的 VF 或固定 tile 也存在。没有通过改写核数、替换计算、关闭校验或忽略报错来缩短运行。
-
-## 使用
-
-直接在仓库根目录运行。列出算子、核对已有证据只需要 Python 3.12 标准库。
-
-```bash
-python run.py --list
-python run.py --profile branch --list
-python audit.py
-python catalog.py
-```
-
-运行算子需要已加载 CANN 环境的 A5 机器、匹配的 PyTorch 和 torch_npu、支持 Ascend 的 TileLang。不需要安装 DeepInfer、TileKernels 或下载模型。请在进程可见的逻辑设备 0 上运行，测试时只向容器暴露一张空闲卡。
-
-```bash
-export TILELANG_DEFAULT_TARGET=ascend
-python run.py D12 D13 --profile small --out runs/eplb
-python run.py D12 D13 --profile branch --out runs/eplb-branch
-python run.py --profile small --out runs/small
-python audit.py --profile small runs/small
-python run.py --profile branch --out runs/branch
-python audit.py --profile branch runs/branch
-python run.py get_rope_kernel_asc --out runs/rope
-python run.py --out runs/full
-python audit.py runs/full
-```
-
-每次调用使用独立的输出目录。audit.py 检查对应模式的整套用例，单项运行请直接查看该次 JSON。复测时指定新目录。单项运行及全量运行共用同一份参数和校验代码。失败输出 traceback 并以非零状态退出。若进程中途退出，审计会因记录不完整而失败。首次运行有 JIT 编译开销，之后可复用 TileLang 缓存。
-
-## 如何复查
+## 维护与重建
 
 1. [cases.py](cases.py) 按原函数名列出基线编译参数。[small.py](small.py) 记录小输入与补充分支改动。[inputs.py](inputs.py) 从 PrimFunc 绑定动态维度，构造序列、指针表、物理布局等输入。[mhc.py](mhc.py) 负责 eager 风格的 mHC 张量。随机种子为 1217。
 2. [run.py](run.py) 核对源码 SHA-256，调用原始 JIT，等待 NPU 同步，保存实际生成的 `.asc`。每项 JSON 含设备信息、参数、输入 dtype / shape / stride、校验对象和代码哈希。mHC 输入按位置编号。带 `ptr` 的输出来自指针表引用的设备张量。
 3. [checks.py](checks.py) 在 CPU 上核对指定输出。参考对比只检查记录中列出的值，可能只涉及部分输出或有效切片。性质检查验证量化重构误差、索引范围、归一化或随机数矩等条件，不能证明完整数值等价。两类检查均在设备调用完成后执行，不做 CPU 回退。
 4. [audit.py](audit.py) 按模式检查记录、驱动脚本哈希、生成代码哈希和核类型。`python audit.py --table` 可从仓库内的 A5 证据重新生成表格。`python catalog.py` 核验仓库中三套记录并重新生成形状表、开关表、条件表和 JSON。更新算子、参数或检查代码后，应重跑并保存新证据。
 
-例如 [D12](evidence/a5/D12.asc) 对 `scores` 生成 Bypass Store。[D13](evidence/a5/D13.asc) 对 `occupancy` 生成 Bypass Load 和 Store。两者都保留了上游实现。
+[manifest.json](manifest.json) 保存源码版本、哈希和行号。[coverage.tsv](coverage.tsv) 保存选型依据与补测重点。[catalog.py](catalog.py) 生成表格时读取两者以及归档记录。仅查询时无需重建。
 
 ## 实测环境
 

@@ -1,0 +1,4 @@
+interface:
+  display_name: "AIV 算子复测"
+  short_description: "查找独立 TileLang 算子，复现 A5 小输入与分支并核查结果"
+  default_prompt: "请用 $aiv-kernels 查找 D12 的最小用例，核对 A5 记录并给出复测命令。"
