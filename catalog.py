@@ -86,7 +86,7 @@ def generate():
     for profile, path in paths.items():
         audit(path, profile=profile)
     entries = inventory()
-    with open("coverage.tsv", encoding="utf8") as f:
+    with open("coverage.tsv", encoding="utf8", newline="") as f:
         notes = {k: (why, focus) for k, why, focus in list(csv.reader(f, delimiter="\t"))[1:]}
     assert list(notes) == list(entries)
     table = [
@@ -196,13 +196,13 @@ def generate():
         rest = [k for k, e in matrix.items() if p in e["runs"] and k not in plans[p]]
         plan.extend([f"### {p} · 另 {len(rest)} 项", "", "```bash",
                      f"python run.py --profile {p} " + " ".join(rest) + f" --out runs/extra-{p}", "```", ""])
-    Path("PLAN.md").write_text("\n".join(plan), encoding="utf8")
+    Path("PLAN.md").write_text("\n".join(plan), encoding="utf8", newline="\n")
     print({p: len(v) for p,v in changed_sources.items()})
     print(f"{both}/{total} Boolean parameters exercised both ways")
     switches.insert(3, f"\n按入口分别计数，{total} 个布尔实参中有 {both} 个传入过两种取值。")
     for file, lines in (("SWITCHES.md",switches), ("SHAPES.md",table),("BRANCHES.md",details)):
-        Path(file).write_text("\n".join(lines).rstrip()+"\n", encoding="utf8")
-    Path("matrix.json").write_text(json.dumps(matrix, ensure_ascii=False, indent=2)+"\n", encoding="utf8")
+        Path(file).write_text("\n".join(lines).rstrip()+"\n", encoding="utf8", newline="\n")
+    Path("matrix.json").write_text(json.dumps(matrix, ensure_ascii=False, indent=2)+"\n", encoding="utf8", newline="\n")
 
 
 if __name__ == "__main__":

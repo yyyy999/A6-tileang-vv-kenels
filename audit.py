@@ -80,7 +80,7 @@ def audit(folder, emit=False, profile="base"):
     if emit and profile != "base":
         raise ValueError("Use catalog.py for small and branch tables")
     if emit:
-        (ROOT / "OPERATORS.md").write_text("\n".join(table) + "\n", encoding="utf-8")
+        (ROOT / "OPERATORS.md").write_text("\n".join(table) + "\n", encoding="utf-8", newline="\n")
 
 
 if __name__ == "__main__":
