@@ -1,0 +1,67 @@
+{
+  "id": "T00",
+  "name": "get_engram_fused_weight_kernel_asc",
+  "source": "c1ece0cb9b9033dba608a83d044bd70b57880d884200b26f218437f916f52a33",
+  "environment": {
+    "device": "Ascend950DT_9572",
+    "cores": 56,
+    "torch": "2.14.0+cpu",
+    "torch_npu": "2.14.0",
+    "tilelang": "0.1.16+git18424c0f"
+  },
+  "profile": "perf_micro",
+  "mode": "range",
+  "parameters": {
+    "hidden_size": "512",
+    "hc_mult": "4",
+    "dtype": "dtype('bfloat16')",
+    "num_vec_cores": "56"
+  },
+  "inputs": {
+    "weight_hidden": {
+      "dtype": "torch.bfloat16",
+      "shape": [
+        4,
+        512
+      ],
+      "stride": [
+        512,
+        1
+      ],
+      "sha256": "618184d9259126cdf1b4c2387b45aff277b684cee1438a205fb5c172db210be1"
+    },
+    "weight_embed": {
+      "dtype": "torch.bfloat16",
+      "shape": [
+        4,
+        512
+      ],
+      "stride": [
+        512,
+        1
+      ],
+      "sha256": "4bf7a2e42f87d3c6442af5019924f2245085d678221f5da40ea4100c967d945f"
+    },
+    "weight_fused": {
+      "dtype": "torch.float32",
+      "shape": [
+        4,
+        512
+      ],
+      "stride": [
+        512,
+        1
+      ],
+      "sha256": "a59d406cd13142c70c788c2a1e5d621d43e15e0d52f4b03d2844a87bd401f61a"
+    }
+  },
+  "checked": [
+    "weight_fused"
+  ],
+  "symbols": [
+    "engram_fused_weight_kernel_asc_kernel"
+  ],
+  "asc_sha256": "88d68eee8e114215363b823961c98c3b39853aac953a90875188a7c21c75c83a",
+  "seed": 1217,
+  "status": "PASS"
+}

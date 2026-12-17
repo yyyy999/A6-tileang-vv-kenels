@@ -1,0 +1,168 @@
+{
+  "id": "D16",
+  "name": "_fused_norm_rope_cast_store_kvcache_kernel",
+  "source": "271620fa82f89959a1be5029b43d2e114cd8d2098b4033085094c64e5fd76e34",
+  "environment": {
+    "device": "Ascend950DT_9572",
+    "cores": 56,
+    "torch": "2.14.0+cpu",
+    "torch_npu": "2.14.0",
+    "tilelang": "0.1.16+git18424c0f"
+  },
+  "profile": "perf_micro",
+  "mode": "range",
+  "parameters": {
+    "heads_per_simd": "1",
+    "pipeline_stages": "3",
+    "post_rows": "1",
+    "rstd_rows": "0",
+    "retain_input": "True",
+    "input_is_flat": "True",
+    "input_head_burst": "True",
+    "num_heads": "1",
+    "head_dim": "128",
+    "do_norm": "True",
+    "norm_eps": "1e-06",
+    "do_rope": "True",
+    "rotary_dim": "64",
+    "rope_offset": "64",
+    "positions_dtype": "'int32'",
+    "is_neox": "False",
+    "conjugate": "False",
+    "cast_fmt": "'e4m3'",
+    "num_per_channels": "32",
+    "round_sf": "True",
+    "sf_format": "'ue8m0'",
+    "return_bf16": "True",
+    "bf16_stage": "'transform'",
+    "return_quant": "True",
+    "do_cast": "True",
+    "is_fp4": "False",
+    "quantized_elements": "128",
+    "elements_per_sf": "32",
+    "num_scales": "4",
+    "sf_storage": "4",
+    "cache_sf_format": "'ue8m0'",
+    "store_cache": "True",
+    "token_interleaved": "False",
+    "block_size": "64",
+    "small_batch": "False"
+  },
+  "inputs": {
+    "x": {
+      "dtype": "torch.bfloat16",
+      "shape": [
+        4,
+        128
+      ],
+      "stride": [
+        128,
+        1
+      ],
+      "sha256": "8d39127f6b91f7e438d14a2b76e98d1ff37a82883a5aa86469c940d8c64e40c1"
+    },
+    "weight": {
+      "dtype": "torch.bfloat16",
+      "shape": [
+        128
+      ],
+      "stride": [
+        1
+      ],
+      "sha256": "dedc15a81ca39a987cdfd488a715c3b2490b99ac956b0a519d1c155e267f0e4b"
+    },
+    "positions": {
+      "dtype": "torch.int32",
+      "shape": [
+        4
+      ],
+      "stride": [
+        1
+      ],
+      "sha256": "baed642339816affb3fe8719792d0e4ce82f12db72b7373d244eaa65445800fe"
+    },
+    "cossin": {
+      "dtype": "torch.float32",
+      "shape": [
+        4,
+        64
+      ],
+      "stride": [
+        64,
+        1
+      ],
+      "sha256": "078da46d8535f5324707211370ca944c74eb152cef97d80fea5a05cd15d1f939"
+    },
+    "out_bf16": {
+      "dtype": "torch.bfloat16",
+      "shape": [
+        4,
+        128
+      ],
+      "stride": [
+        128,
+        1
+      ],
+      "sha256": "6885a003a5792787dc00987b4dfda3ad1fee81d52cad8661cd4d7d7debbaa2f4"
+    },
+    "out_quant": {
+      "dtype": "torch.float8_e4m3fn",
+      "shape": [
+        4,
+        128
+      ],
+      "stride": [
+        128,
+        1
+      ],
+      "sha256": "c4a9617222a9d067b2733d9507863f1203d3311d7993d1cf903ec1b90ae258be"
+    },
+    "out_sf": {
+      "dtype": "torch.uint8",
+      "shape": [
+        4,
+        4
+      ],
+      "stride": [
+        4,
+        1
+      ],
+      "sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb"
+    },
+    "kv_cache": {
+      "dtype": "torch.uint8",
+      "shape": [
+        1,
+        64,
+        132
+      ],
+      "stride": [
+        8448,
+        132,
+        1
+      ],
+      "sha256": "0f47ecf52af95b17e5b78e1ac181dc092897de95163da5d708eee4331918cf16"
+    },
+    "slot_mapping": {
+      "dtype": "torch.int32",
+      "shape": [
+        4
+      ],
+      "stride": [
+        1
+      ],
+      "sha256": "c59c3a4e0ab1f7190a61448fc4c987e8fc0ec7da71c1764ac5f2f4c4f8a83c17"
+    }
+  },
+  "checked": [
+    "out_bf16",
+    "kv_cache",
+    "E4M3 reconstruction"
+  ],
+  "symbols": [
+    "_fused_norm_rope_cast_store_kvcache_kernel"
+  ],
+  "asc_sha256": "d3f2c11aa55c252541a2f5472dd0a9a5f96a7a057ae1bae301b677d91d3ed772",
+  "seed": 1217,
+  "status": "PASS"
+}

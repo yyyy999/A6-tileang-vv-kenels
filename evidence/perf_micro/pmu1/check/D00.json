@@ -1,0 +1,105 @@
+{
+  "id": "D00",
+  "name": "candidate_block_max_tl",
+  "source": "e6b7ca56d88a9b352205a7aa96b3685fd70ea696816ced0fd7484f581561012d",
+  "environment": {
+    "device": "Ascend950DT_9572",
+    "cores": 56,
+    "torch": "2.14.0+cpu",
+    "torch_npu": "2.14.0",
+    "tilelang": "0.1.16+git18424c0f"
+  },
+  "profile": "perf_micro",
+  "mode": "range",
+  "parameters": {
+    "max_model_len": "512",
+    "block_size": "16"
+  },
+  "inputs": {
+    "logits": {
+      "dtype": "torch.bfloat16",
+      "shape": [
+        65,
+        512
+      ],
+      "stride": [
+        512,
+        1
+      ],
+      "sha256": "eac1f7c167c0004f4d544f944b129a22bdc890d13c4f5b787d29e0f4772ef22b"
+    },
+    "valid_lens": {
+      "dtype": "torch.int32",
+      "shape": [
+        65
+      ],
+      "stride": [
+        1
+      ],
+      "sha256": "03d2e79acf549cf6c991bdb4fb7079fae6b9a66d695b5add5b515113f1918c1e"
+    },
+    "block_scores": {
+      "dtype": "torch.bfloat16",
+      "shape": [
+        65,
+        32
+      ],
+      "stride": [
+        32,
+        1
+      ],
+      "sha256": "1272b4bdc4d11bfaa0b1eee98824a0739c3e289d08707811226deaeb1d9fb27c"
+    },
+    "valid_blocks": {
+      "dtype": "torch.int32",
+      "shape": [
+        65
+      ],
+      "stride": [
+        1
+      ],
+      "sha256": "9c0095c04ef53d9df41602f3783c90ef3c3e27cc9d0b38262d23930db6313f5a"
+    },
+    "task_records": {
+      "dtype": "torch.uint64",
+      "shape": [
+        65
+      ],
+      "stride": [
+        1
+      ],
+      "sha256": "20aa497d9bd4c19e851e3df6e386700faada213db38acf7679f6365832830b3d"
+    },
+    "num_tasks": {
+      "dtype": "torch.int32",
+      "shape": [
+        1
+      ],
+      "stride": [
+        1
+      ],
+      "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+    },
+    "core_offsets": {
+      "dtype": "torch.int32",
+      "shape": [
+        448
+      ],
+      "stride": [
+        1
+      ],
+      "sha256": "7b4fc1a8dbe6b6121f16ada516e2ac27e02964716bacea5fb7d07cf30595948e"
+    }
+  },
+  "checked": [
+    "valid_blocks",
+    "block_scores (all valid blocks)"
+  ],
+  "symbols": [
+    "_candidate_block_max_kernel",
+    "_candidate_block_max_kernel_1"
+  ],
+  "asc_sha256": "39a22e9fb0e86e98f31938f9e4b3ecbbc58fdc0fb9b6955d3b3a9e864058ea0c",
+  "seed": 1217,
+  "status": "PASS"
+}

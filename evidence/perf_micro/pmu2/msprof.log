@@ -1,0 +1,344 @@
+=================================================================
+                   >>>>>   MindStudio   <<<<<
+    THE END-TO-END TOOLCHAIN TO UNLEASH HUAWEI ASCEND COMPUTE
+=================================================================
+
+Loading tilelang libs from dev root: /home/yyz/workspace/tilelang/build
+[W1217 19:58:01.641488540 FunctionLoader.cpp:44] Warning: LD_PRELOAD detected, FunctionLoader prefers RTLD_DEFAULT for symbol resolution. (function operator())
+[WARN]  Currently, the root permission is used, which is unrecommended. Please ensure the security of the execution environment and programs.
+[INFO]  Op profiling analysis start.
+[INFO]  Running device task: DeviceProf
+[2026-12-17 11:58:18] [3670191] [ProfDataCollect.cpp:1261] [INFO] Kernel will profiling on device 4, kernel: _fused_sample_kernel
+[2026-12-17 11:58:18] [3670191] [ProfDataCollect.cpp:1352] [INFO] Warm Up enabled. times:5
+D15 fused_sample_tl PASS 
+[2026-12-17 11:58:18] [3670191] [ProfDataCollect.cpp:1261] [INFO] Kernel will profiling on device 4, kernel: mhc_pre_big_fuse_fwd_asc_kernel
+[2026-12-17 11:58:18] [3670191] [ProfDataCollect.cpp:1352] [INFO] Warm Up enabled. times:5
+2026-12-17 19:58:19  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:494): Found kernel 'mhc_pre_big_fuse_fwd_asc' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
+T22 mhc_pre_big_fuse_fwd_asc PASS 
+[2026-12-17 11:58:20] [3670191] [ProfDataCollect.cpp:1261] [INFO] Kernel will profiling on device 4, kernel: _store_kv_cache_kernel
+[2026-12-17 11:58:20] [3670191] [ProfDataCollect.cpp:1352] [INFO] Warm Up enabled. times:5
+D45 store_kv_cache_tl PASS 
+[2026-12-17 11:58:20] [3670191] [ProfDataCollect.cpp:1261] [INFO] Kernel will profiling on device 4, kernel: moe_topk_gate_forward_kernel_asc_kernel
+[2026-12-17 11:58:20] [3670191] [ProfDataCollect.cpp:1352] [INFO] Warm Up enabled. times:5
+T30 get_moe_topk_gate_forward_kernel_asc PASS 
+[2026-12-17 11:58:21] [3670191] [ProfDataCollect.cpp:1261] [INFO] Kernel will profiling on device 4, kernel: _rejection_sampling_kernel
+[2026-12-17 11:58:21] [3670191] [ProfDataCollect.cpp:1352] [INFO] Warm Up enabled. times:5
+D37 rejection_sampling_tl PASS 
+[2026-12-17 11:58:22] [3670191] [ProfDataCollect.cpp:1261] [INFO] Kernel will profiling on device 4, kernel: _candidate_block_max_kernel
+[2026-12-17 11:58:22] [3670191] [ProfDataCollect.cpp:1261] [INFO] Kernel will profiling on device 4, kernel: _candidate_block_max_kernel_1
+[2026-12-17 11:58:22] [3670191] [ProfDataCollect.cpp:1352] [INFO] Warm Up enabled. times:5
+D00 candidate_block_max_tl PASS 
+[2026-12-17 11:58:23] [3670191] [ProfDataCollect.cpp:1261] [INFO] Kernel will profiling on device 4, kernel: engram_gate_bwd_kernel_asc_kernel
+[2026-12-17 11:58:23] [3670191] [ProfDataCollect.cpp:1352] [INFO] Warm Up enabled. times:5
+T01 get_engram_gate_bwd_kernel_asc PASS 
+[2026-12-17 11:58:24] [3670191] [ProfDataCollect.cpp:1261] [INFO] Kernel will profiling on device 4, kernel: _yoco_cp_boundary_fused_kernel
+[2026-12-17 11:58:24] [3670191] [ProfDataCollect.cpp:1352] [INFO] Warm Up enabled. times:5
+D29 yoco_cp_boundary_fused_tl PASS 
+[2026-12-17 11:58:25] [3670191] [ProfDataCollect.cpp:1261] [INFO] Kernel will profiling on device 4, kernel: norm_forward_kernel_kernel
+[2026-12-17 11:58:25] [3670191] [ProfDataCollect.cpp:1352] [INFO] Warm Up enabled. times:5
+T37 get_norm_forward_kernel_asc PASS 
+[2026-12-17 11:58:26] [3670191] [ProfDataCollect.cpp:1261] [INFO] Kernel will profiling on device 4, kernel: _fused_norm_rope_cast_store_kvcache_kernel
+[2026-12-17 11:58:26] [3670191] [ProfDataCollect.cpp:1352] [INFO] Warm Up enabled. times:5
+D16 _fused_norm_rope_cast_store_kvcache_kernel PASS 
+[2026-12-17 11:58:26] [3670191] [ProfDataCollect.cpp:1261] [INFO] Kernel will profiling on device 4, kernel: _state_cache_copy_kernel
+[2026-12-17 11:58:26] [3670191] [ProfDataCollect.cpp:1352] [INFO] Warm Up enabled. times:5
+D43 select_state_slice_tl PASS 
+[2026-12-17 11:58:27] [3670191] [ProfDataCollect.cpp:1261] [INFO] Kernel will profiling on device 4, kernel: engram_fused_weight_kernel_asc_kernel
+[2026-12-17 11:58:27] [3670191] [ProfDataCollect.cpp:1352] [INFO] Warm Up enabled. times:5
+T00 get_engram_fused_weight_kernel_asc PASS 
+[2026-12-17 11:58:28] [3670191] [ProfDataCollect.cpp:1261] [INFO] Kernel will profiling on device 4, kernel: per_token_cast_kernel_kernel
+[2026-12-17 11:58:28] [3670191] [ProfDataCollect.cpp:1352] [INFO] Warm Up enabled. times:5
+T42 get_per_token_cast_kernel_asc PASS 
+[2026-12-17 11:58:29] [3670191] [ProfDataCollect.cpp:1261] [INFO] Kernel will profiling on device 4, kernel: mhc_sinkhorn_fwd_asc_kernel
+[2026-12-17 11:58:29] [3670191] [ProfDataCollect.cpp:1352] [INFO] Warm Up enabled. times:5
+2026-12-17 19:58:29  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:494): Found kernel 'mhc_sinkhorn_fwd_asc' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
+T27 mhc_sinkhorn_fwd_asc PASS 
+[INFO]  Profiling running finished. All task success.
+[WARN]  Cannot find output path, replay count is 1, kernel index is 1.
+[WARN]  Cannot find output path, replay count is 1, kernel index is 2.
+[INFO]  Start analyze kernel on device: device4, kernel: _candidate_block_max_kernel, name is: 0
+[INFO]  Save profiling data with metric [PipeUtilization] success.
+[INFO]  Performance Summary Report:
+
+	1) MTE2 bandwidth utilization lower than 80% when active.
+
+[INFO]  Operator Basic Information:
+
+	Op Name: _candidate_block_max_kernel
+	Op Type: vector
+	Task Duration(us): 3.729985
+	Block Dim: 2
+	Mix Block Dim: 
+	Device Id: 4
+	Pid: 3670191
+	Current Freq: 1650
+	Rated Freq: 1650
+
+[INFO]  Start analyze kernel on device: device4, kernel: _candidate_block_max_kernel_1, name is: 0
+[INFO]  Save profiling data with metric [PipeUtilization] success.
+[INFO]  Performance Summary Report:
+
+	1) MTE2 bandwidth utilization lower than 80% when active.
+	2) aivector compute usage lower than 20%.
+
+[INFO]  Operator Basic Information:
+
+	Op Name: _candidate_block_max_kernel_1
+	Op Type: vector
+	Task Duration(us): 4.250983
+	Block Dim: 56
+	Mix Block Dim: 
+	Device Id: 4
+	Pid: 3670191
+	Current Freq: 1650
+	Rated Freq: 1650
+
+[INFO]  Start analyze kernel on device: device4, kernel: _fused_norm_rope_cast_store_kvcache_kernel, name is: 0
+[INFO]  Save profiling data with metric [PipeUtilization] success.
+[INFO]  Performance Summary Report:
+
+	1) MTE2 bandwidth utilization lower than 80% when active.
+	2) aivector compute usage lower than 20%.
+
+[INFO]  Operator Basic Information:
+
+	Op Name: _fused_norm_rope_cast_store_kvcache_kernel
+	Op Type: vector
+	Task Duration(us): 3.821985
+	Block Dim: 56
+	Mix Block Dim: 
+	Device Id: 4
+	Pid: 3670191
+	Current Freq: 1650
+	Rated Freq: 1650
+
+[INFO]  Start analyze kernel on device: device4, kernel: _fused_sample_kernel, name is: 0
+[INFO]  Save profiling data with metric [PipeUtilization] success.
+[INFO]  Performance Summary Report:
+
+	1) MTE2 bandwidth utilization lower than 80% when active.
+	2) aivector compute usage lower than 20%.
+
+[INFO]  Operator Basic Information:
+
+	Op Name: _fused_sample_kernel
+	Op Type: vector
+	Task Duration(us): 34.095863
+	Block Dim: 56
+	Mix Block Dim: 
+	Device Id: 4
+	Pid: 3670191
+	Current Freq: 1650
+	Rated Freq: 1650
+
+[INFO]  Start analyze kernel on device: device4, kernel: _rejection_sampling_kernel, name is: 0
+[INFO]  Save profiling data with metric [PipeUtilization] success.
+[INFO]  Performance Summary Report:
+
+	1) MTE2 bandwidth utilization lower than 80% when active.
+	2) aivector compute usage lower than 20%.
+
+[INFO]  Operator Basic Information:
+
+	Op Name: _rejection_sampling_kernel
+	Op Type: vector
+	Task Duration(us): 11.310955
+	Block Dim: 56
+	Mix Block Dim: 
+	Device Id: 4
+	Pid: 3670191
+	Current Freq: 1650
+	Rated Freq: 1650
+
+[INFO]  Start analyze kernel on device: device4, kernel: _state_cache_copy_kernel, name is: 0
+[INFO]  Save profiling data with metric [PipeUtilization] success.
+[INFO]  Performance Summary Report:
+
+	1) MTE2 bandwidth utilization lower than 80% when active.
+	2) aivector compute usage lower than 20%.
+
+[INFO]  Operator Basic Information:
+
+	Op Name: _state_cache_copy_kernel
+	Op Type: vector
+	Task Duration(us): 2.594990
+	Block Dim: 56
+	Mix Block Dim: 
+	Device Id: 4
+	Pid: 3670191
+	Current Freq: 1650
+	Rated Freq: 1650
+
+[INFO]  Start analyze kernel on device: device4, kernel: _store_kv_cache_kernel, name is: 0
+[INFO]  Save profiling data with metric [PipeUtilization] success.
+[INFO]  Performance Summary Report:
+
+	1) MTE2 bandwidth utilization lower than 80% when active.
+	2) aivector compute usage lower than 20%.
+
+[INFO]  Operator Basic Information:
+
+	Op Name: _store_kv_cache_kernel
+	Op Type: vector
+	Task Duration(us): 6.931973
+	Block Dim: 56
+	Mix Block Dim: 
+	Device Id: 4
+	Pid: 3670191
+	Current Freq: 1650
+	Rated Freq: 1650
+
+[INFO]  Start analyze kernel on device: device4, kernel: _yoco_cp_boundary_fused_kernel, name is: 0
+[INFO]  Save profiling data with metric [PipeUtilization] success.
+[INFO]  Performance Summary Report:
+
+	1) MTE2 bandwidth utilization lower than 80% when active.
+	2) aivector compute usage lower than 20%.
+
+[INFO]  Operator Basic Information:
+
+	Op Name: _yoco_cp_boundary_fused_kernel
+	Op Type: vector
+	Task Duration(us): 13.099948
+	Block Dim: 56
+	Mix Block Dim: 
+	Device Id: 4
+	Pid: 3670191
+	Current Freq: 1650
+	Rated Freq: 1650
+
+[INFO]  Start analyze kernel on device: device4, kernel: engram_fused_weight_kernel_asc_kernel, name is: 0
+[INFO]  Save profiling data with metric [PipeUtilization] success.
+[INFO]  Performance Summary Report:
+
+	1) MTE2 bandwidth utilization lower than 80% when active.
+	2) aivector compute usage lower than 20%.
+
+[INFO]  Operator Basic Information:
+
+	Op Name: engram_fused_weight_kernel_asc_kernel
+	Op Type: vector
+	Task Duration(us): 2.255991
+	Block Dim: 56
+	Mix Block Dim: 
+	Device Id: 4
+	Pid: 3670191
+	Current Freq: 1650
+	Rated Freq: 1650
+
+[INFO]  Start analyze kernel on device: device4, kernel: engram_gate_bwd_kernel_asc_kernel, name is: 0
+[INFO]  Save profiling data with metric [PipeUtilization] success.
+[INFO]  Performance Summary Report:
+
+	1) MTE2 bandwidth utilization lower than 80% when active.
+	2) aivector compute usage lower than 20%.
+
+[INFO]  Operator Basic Information:
+
+	Op Name: engram_gate_bwd_kernel_asc_kernel
+	Op Type: vector
+	Task Duration(us): 5.794977
+	Block Dim: 56
+	Mix Block Dim: 
+	Device Id: 4
+	Pid: 3670191
+	Current Freq: 1650
+	Rated Freq: 1650
+
+[INFO]  Start analyze kernel on device: device4, kernel: mhc_pre_big_fuse_fwd_asc_kernel, name is: 0
+[INFO]  Save profiling data with metric [PipeUtilization] success.
+[INFO]  Performance Summary Report:
+
+	1) MTE2 bandwidth utilization lower than 80% when active.
+	2) aivector compute usage lower than 20%.
+
+[INFO]  Operator Basic Information:
+
+	Op Name: mhc_pre_big_fuse_fwd_asc_kernel
+	Op Type: vector
+	Task Duration(us): 5.198979
+	Block Dim: 56
+	Mix Block Dim: 
+	Device Id: 4
+	Pid: 3670191
+	Current Freq: 1650
+	Rated Freq: 1650
+
+[INFO]  Start analyze kernel on device: device4, kernel: mhc_sinkhorn_fwd_asc_kernel, name is: 0
+[INFO]  Save profiling data with metric [PipeUtilization] success.
+[INFO]  Performance Summary Report:
+
+	1) MTE2 bandwidth utilization lower than 80% when active.
+	2) aivector compute usage lower than 20%.
+
+[INFO]  Operator Basic Information:
+
+	Op Name: mhc_sinkhorn_fwd_asc_kernel
+	Op Type: vector
+	Task Duration(us): 3.073988
+	Block Dim: 56
+	Mix Block Dim: 
+	Device Id: 4
+	Pid: 3670191
+	Current Freq: 1650
+	Rated Freq: 1650
+
+[INFO]  Start analyze kernel on device: device4, kernel: moe_topk_gate_forward_kernel_asc_kernel, name is: 0
+[INFO]  Save profiling data with metric [PipeUtilization] success.
+[INFO]  Performance Summary Report:
+
+	1) MTE2 bandwidth utilization lower than 80% when active.
+
+[INFO]  Operator Basic Information:
+
+	Op Name: moe_topk_gate_forward_kernel_asc_kernel
+	Op Type: vector
+	Task Duration(us): 5.677977
+	Block Dim: 56
+	Mix Block Dim: 
+	Device Id: 4
+	Pid: 3670191
+	Current Freq: 1650
+	Rated Freq: 1650
+
+[INFO]  Start analyze kernel on device: device4, kernel: norm_forward_kernel_kernel, name is: 0
+[INFO]  Save profiling data with metric [PipeUtilization] success.
+[INFO]  Performance Summary Report:
+
+	1) MTE2 bandwidth utilization lower than 80% when active.
+	2) aivector compute usage lower than 20%.
+
+[INFO]  Operator Basic Information:
+
+	Op Name: norm_forward_kernel_kernel
+	Op Type: vector
+	Task Duration(us): 4.675982
+	Block Dim: 56
+	Mix Block Dim: 
+	Device Id: 4
+	Pid: 3670191
+	Current Freq: 1650
+	Rated Freq: 1650
+
+[INFO]  Start analyze kernel on device: device4, kernel: per_token_cast_kernel_kernel, name is: 0
+[INFO]  Save profiling data with metric [PipeUtilization] success.
+[INFO]  Performance Summary Report:
+
+	1) MTE2 bandwidth utilization lower than 80% when active.
+	2) aivector compute usage lower than 20%.
+
+[INFO]  Operator Basic Information:
+
+	Op Name: per_token_cast_kernel_kernel
+	Op Type: vector
+	Task Duration(us): 3.912984
+	Block Dim: 56
+	Mix Block Dim: 
+	Device Id: 4
+	Pid: 3670191
+	Current Freq: 1650
+	Rated Freq: 1650
+
+[INFO]  Profiling results saved in /home/yyz/vv1217/perf17/final17/pmu2/OPPROF_20261217195759_XVZYXZMAJPLJBMGQ
+[INFO]  Profiling data parse finished.
+[INFO]  Op profiling finish. Welcome to next use.

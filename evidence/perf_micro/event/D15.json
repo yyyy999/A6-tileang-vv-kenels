@@ -1,0 +1,241 @@
+{
+  "id": "D15",
+  "name": "fused_sample_tl",
+  "source": "7b0c75e0cfaf094b6e9bae7af8d0d5a7fd2f4348050106371256ebfc6ce2936f",
+  "environment": {
+    "device": "Ascend950DT_9572",
+    "cores": 56,
+    "torch": "2.14.0+cpu",
+    "torch_npu": "2.14.0",
+    "tilelang": "0.1.16+git18424c0f"
+  },
+  "profile": "perf_micro",
+  "mode": "event",
+  "parameters": {
+    "has_outside_mass": "False",
+    "vocab_size": "16384",
+    "do_sample": "True",
+    "do_reject_sampling": "False",
+    "has_token_index": "False",
+    "has_sample_position_offsets": "False"
+  },
+  "inputs": {
+    "logits": {
+      "dtype": "torch.float32",
+      "shape": [
+        1,
+        16384
+      ],
+      "stride": [
+        16384,
+        1
+      ],
+      "sha256": "ce098b7c3a15e8f305b39283aad301c0439ca0ce05b50cc94ce7fc4f6e4fd82b"
+    },
+    "temperatures": {
+      "dtype": "torch.float32",
+      "shape": [
+        1
+      ],
+      "stride": [
+        1
+      ],
+      "sha256": "e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c"
+    },
+    "top_p": {
+      "dtype": "torch.float32",
+      "shape": [
+        1
+      ],
+      "stride": [
+        1
+      ],
+      "sha256": "d388666e2351caf97e32db79dd5efdff3de2d4073eff49ef61edc7d7fd6a6250"
+    },
+    "top_k": {
+      "dtype": "torch.int32",
+      "shape": [
+        1
+      ],
+      "stride": [
+        1
+      ],
+      "sha256": "097328e8c957de2428283954f6a1ee8ff7ad7def12e100a600178407f5decf24"
+    },
+    "sample_positions": {
+      "dtype": "torch.int32",
+      "shape": [
+        1
+      ],
+      "stride": [
+        1
+      ],
+      "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+    },
+    "sample_position_offsets": {
+      "dtype": "torch.int32",
+      "shape": [
+        1
+      ],
+      "stride": [
+        1
+      ],
+      "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+    },
+    "sample_position_delta": 0,
+    "seq_seeds": {
+      "dtype": "torch.uint64",
+      "shape": [
+        1
+      ],
+      "stride": [
+        1
+      ],
+      "sha256": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc"
+    },
+    "is_verify": {
+      "dtype": "torch.bool",
+      "shape": [
+        1
+      ],
+      "stride": [
+        1
+      ],
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    "logprobs": {
+      "dtype": "torch.float32",
+      "shape": [
+        1,
+        16384
+      ],
+      "stride": [
+        16384,
+        1
+      ],
+      "sha256": "928f2cfa2b76eb639314cc7ee85cb019f0af21a538d50b460ae2dd261a8a63c5"
+    },
+    "candidate_token_ids": {
+      "dtype": "torch.int32",
+      "shape": [
+        1
+      ],
+      "stride": [
+        1
+      ],
+      "sha256": "ad95131bc0b799c0b1af477fb14fcf26a6a9f76079e48bf090acb7e8367bfd0e"
+    },
+    "token_index": {
+      "dtype": "torch.int32",
+      "shape": [
+        1,
+        16384
+      ],
+      "stride": [
+        16384,
+        1
+      ],
+      "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31"
+    },
+    "last_nextn_token_logprobs": {
+      "dtype": "torch.float32",
+      "shape": [
+        0,
+        16384
+      ],
+      "stride": [
+        16384,
+        1
+      ],
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "mtp_info_read_rows": {
+      "dtype": "torch.int32",
+      "shape": [
+        1
+      ],
+      "stride": [
+        1
+      ],
+      "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+    },
+    "last_next_n_token_ids": {
+      "dtype": "torch.int32",
+      "shape": [
+        0
+      ],
+      "stride": [
+        1
+      ],
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "accept_result_verify": {
+      "dtype": "torch.bool",
+      "shape": [
+        1
+      ],
+      "stride": [
+        1
+      ],
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    "draft_selected_logprobs": {
+      "dtype": "torch.float32",
+      "shape": [
+        1
+      ],
+      "stride": [
+        1
+      ],
+      "sha256": "88ed01462501e8934e7604d9f80fcbc2ef6c1bcb78f0f0b81ce8789fd79d15b4"
+    },
+    "seed_offset": 0,
+    "eos_token_id": 2,
+    "lse_workspace": {
+      "dtype": "torch.float32",
+      "shape": [
+        1,
+        2
+      ],
+      "stride": [
+        2,
+        1
+      ],
+      "sha256": "9fa47e0f7de670393edb3160c240c851ed386c89441edbdcc7c9644f640ee1de"
+    },
+    "draft_outside_mass": {
+      "dtype": "torch.uint32",
+      "shape": [
+        1
+      ],
+      "stride": [
+        1
+      ],
+      "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+    }
+  },
+  "checked": [
+    "logprobs",
+    "candidate_token_ids (support)"
+  ],
+  "symbols": [
+    "_fused_sample_kernel"
+  ],
+  "asc_sha256": "55613a9739c84931f83732bad26c3a78cdde25f1d72775ebdc7031b9bc36157b",
+  "seed": 1217,
+  "event_us": [
+    35.82935035228729,
+    33.86634886264801,
+    34.00680124759674,
+    33.570000529289246,
+    33.713001012802124,
+    33.78889858722687,
+    34.14754867553711,
+    33.809301257133484,
+    33.6234986782074
+  ],
+  "event_median_us": 33.809301257133484,
+  "batch": 20,
+  "warmup": 5,
+  "status": "PASS"
+}

@@ -238,7 +238,17 @@ def execute(key, entry, out, mode, samples):
         return verify(key, before, after)
 
     torch.npu.synchronize()
-    _result = launch()
+    if mode == "range":
+        # CANN MSTX host ranges leave the generated device code unchanged.
+        import mstx
+
+        span = mstx.range_start("vv")
+        try:
+            _result = launch()
+        finally:
+            mstx.range_end(span)
+    else:
+        _result = launch()
     checked = validate()
     source = fn.get_kernel_source(*tensors, *config, **extra) if eager else kernel.get_kernel_source()
     kinds = re.findall(r"__global__\s+__(\w+)__", source)
@@ -278,7 +288,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("ids", nargs="*")
     parser.add_argument("--list", action="store_true")
-    parser.add_argument("--mode", choices=("check", "event"), default="check")
+    parser.add_argument("--mode", choices=("check", "event", "range"), default="check")
     parser.add_argument("--samples", type=int, default=9)
     parser.add_argument("--out", type=Path)
     opt = parser.parse_args()

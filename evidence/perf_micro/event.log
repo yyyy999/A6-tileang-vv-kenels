@@ -1,0 +1,17 @@
+Loading tilelang libs from dev root: /home/yyz/workspace/tilelang/build
+D15 fused_sample_tl PASS 33.809301257133484
+2026-12-17 19:50:26  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:494): Found kernel 'mhc_pre_big_fuse_fwd_asc' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
+T22 mhc_pre_big_fuse_fwd_asc PASS 13.67190033197403
+D45 store_kv_cache_tl PASS 9.363000094890594
+T30 get_moe_topk_gate_forward_kernel_asc PASS 13.50650042295456
+D37 rejection_sampling_tl PASS 10.710950195789337
+D00 candidate_block_max_tl PASS 32.56655037403107
+T01 get_engram_gate_bwd_kernel_asc PASS 12.90840059518814
+D29 yoco_cp_boundary_fused_tl PASS 14.004500210285187
+T37 get_norm_forward_kernel_asc PASS 11.066900193691254
+D16 _fused_norm_rope_cast_store_kvcache_kernel PASS 11.54550015926361
+D43 select_state_slice_tl PASS 9.114950150251389
+T00 get_engram_fused_weight_kernel_asc PASS 9.487800300121307
+T42 get_per_token_cast_kernel_asc PASS 9.58385020494461
+2026-12-17 19:50:31  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:494): Found kernel 'mhc_sinkhorn_fwd_asc' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
+T27 mhc_sinkhorn_fwd_asc PASS 10.934250056743622

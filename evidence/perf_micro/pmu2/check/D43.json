@@ -1,0 +1,60 @@
+{
+  "id": "D43",
+  "name": "select_state_slice_tl",
+  "source": "f27087305dc287a72f574af5b33f4d1bbf9ecddd046359aeba4470ed43c7e5a5",
+  "environment": {
+    "device": "Ascend950DT_9572",
+    "cores": 56,
+    "torch": "2.14.0+cpu",
+    "torch_npu": "2.14.0",
+    "tilelang": "0.1.16+git18424c0f"
+  },
+  "profile": "perf_micro",
+  "mode": "range",
+  "parameters": {
+    "block_size_kvstore": "64",
+    "block_size_inference": "32",
+    "num_layers": "2",
+    "feature_dim": "1024"
+  },
+  "inputs": {
+    "state_tensor": {
+      "dtype": "torch.uint8",
+      "shape": [
+        2,
+        32,
+        1024
+      ],
+      "stride": [
+        32768,
+        1024,
+        1
+      ],
+      "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31"
+    },
+    "state_cache": {
+      "dtype": "torch.uint8",
+      "shape": [
+        2,
+        64,
+        1024
+      ],
+      "stride": [
+        65536,
+        1024,
+        1
+      ],
+      "sha256": "7290e81119bc0895d4d91b03908a87c205ad2add65b19fe55826f5b740c714f7"
+    },
+    "last_hit_position": 73
+  },
+  "checked": [
+    "state_tensor"
+  ],
+  "symbols": [
+    "_state_cache_copy_kernel"
+  ],
+  "asc_sha256": "904fac239f7f58ebff144ff2d781d74875dd0273a5b79e43e4b31e5d1a863375",
+  "seed": 1217,
+  "status": "PASS"
+}

@@ -46,13 +46,20 @@ def parse_task(basic):
 
 def write_csv(file, data):
     with file.open("w", encoding="utf-8", newline="") as f:
-        writer = csv.DictWriter(f, fieldnames=data[0])
+        writer = csv.DictWriter(f, fieldnames=data[0], lineterminator="\n")
         writer.writeheader()
         writer.writerows(data)
 
 
 def audit(root, ids, repeats):
+    # Preserve original msprof sample numbers if a documented round was excluded.
+    selection = root / "selection.json"
+    rounds = json.loads(selection.read_text())["rounds"] if selection.exists() else list(range(1, repeats + 1))
+    if not rounds or len(set(rounds)) != len(rounds) or not set(rounds) <= set(range(1, repeats + 1)):
+        raise ValueError("invalid round selection")
+    print("PMU samples:", rounds)
     entries = run.inventory()
+    spec = json.loads((run.ROOT / "perf_micro_inputs.json").read_text())
     event = root / "event"
     driver = (event / "driver.json").read_bytes()
     for name, sha in json.loads(driver).items():
@@ -66,6 +73,8 @@ def audit(root, ids, repeats):
             row["status"] != "PASS"
             or row["profile"] != "perf_micro"
             or row["id"] != key
+            or row["mode"] != "event"
+            or any(row[field] != spec[key][field] for field in ("name", "parameters", "inputs", "seed"))
             or row["source"] != entries[key]["sha256"]
             or not row["checked"]
             or row["asc_sha256"] != digest((event / f"{key}.asc").read_bytes())
@@ -78,17 +87,23 @@ def audit(root, ids, repeats):
                 raise ValueError(f"duplicate symbol {symbol}")
             symbols[symbol] = key
     captures = []
-    for i in range(1, repeats + 1):
+    by_block = {}
+    for i in rounds:
         folder = root / f"pmu{i}"
         check = folder / "check"
+        if "[ERROR]" in (folder / "msprof.log").read_text(errors="replace"):
+            raise ValueError(f"profiler error in {folder}")
         if (check / "driver.json").read_bytes() != driver:
             raise ValueError(f"driver mismatch in {check}")
         for key in ids:
             other = json.loads((check / f"{key}.json").read_text())
+            if other["mode"] != "range" or digest((check / f"{key}.asc").read_bytes()) != other["asc_sha256"]:
+                raise ValueError(f"unexpected capture mode or ASC in {folder} for {key}")
             if any(
                 other[k] != cases[key][k]
                 for k in (
                     "id",
+                    "seed",
                     "source",
                     "environment",
                     "parameters",
@@ -107,6 +122,11 @@ def audit(root, ids, repeats):
             if symbol not in symbols or symbol in seen:
                 raise ValueError(f"unmatched or duplicate {symbol} in {folder}")
             seen.add(symbol)
+            (pipe,) = basic.parent.glob("PipeUtilization*.csv")
+            for b in rows(pipe):
+                if b["aiv_total_cycles"] not in ("NA", ""):
+                    block = (symbols[symbol], symbol, int(b["block_id"]))
+                    by_block.setdefault(block, []).append(int(b["aiv_total_cycles"]))
             captures.append(dict(id=symbols[symbol], sample=i, **t, raw=basic.relative_to(root).as_posix()))
         if seen != set(symbols):
             raise ValueError(f"missing in {folder}: {set(symbols) - seen}")
@@ -134,6 +154,14 @@ def audit(root, ids, repeats):
                 all_freq_rated=all(r["freq_mhz"] == r["rated_mhz"] > 0 for r in tasks),
             )
         )
+    blocks = []
+    for (key, symbol, bid), cycles in sorted(by_block.items()):
+        if len(cycles) != len(rounds):
+            raise ValueError(f"missing block {symbol} {bid}")
+        blocks.append(dict(id=key, symbol=symbol, block_id=bid, cycles_median=statistics.median(cycles),
+                           cycles_min=min(cycles), cycles_max=max(cycles),
+                           **{f"cycles_{i}": c for i, c in zip(rounds, cycles, strict=True)}))
+    write_csv(root / "blocks.csv", blocks)
     write_csv(root / "samples.csv", captures)
     write_csv(root / "summary.csv", summary)
     print((root / "summary.csv").read_text())
@@ -167,16 +195,22 @@ def main():
                     "msprof",
                     "op",
                     "--aic-metrics=PipeUtilization",
-                    "--replay-mode=kernel",
+                    "--replay-mode=range",
+                    "--mstx=true",
+                    "--mstx-include=vv",
                     "--warm-up=5",
                     f"--launch-count={len(ids) + int('D00' in ids)}",
                     f"--output={folder}",
                     *app,
+                    "--mode",
+                    "range",
                     "--out",
                     str(folder / "check"),
                 ],
                 folder / "msprof.log",
             )
+            if "[ERROR]" in (folder / "msprof.log").read_text(errors="replace"):
+                raise RuntimeError(f"msprof reported an error, see {folder}/msprof.log")
     audit(root, ids, opts.repeats)
 
 

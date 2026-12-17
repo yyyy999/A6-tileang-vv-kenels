@@ -1,0 +1,2 @@
+Op Name,Op Type,Task Duration(us),Block Dim,Mix Block Dim,Device Id,Pid,Current Freq,Rated Freq,
+mhc_sinkhorn_fwd_asc_kernel,vector,2.816989,56,NA,4,3743777,1650,1650,

@@ -1,0 +1,84 @@
+{
+  "id": "T42",
+  "name": "get_per_token_cast_kernel_asc",
+  "source": "578638a774cd5afbd7cf81496dcaa4832216ca1fa53ff9e0c9854a9feda107c6",
+  "environment": {
+    "device": "Ascend950DT_9572",
+    "cores": 56,
+    "torch": "2.14.0+cpu",
+    "torch_npu": "2.14.0",
+    "tilelang": "0.1.16+git18424c0f"
+  },
+  "profile": "perf_micro",
+  "mode": "range",
+  "parameters": {
+    "hidden": "512",
+    "token_stride": "512",
+    "in_config": "CastInputConfig(torch_dtype=torch.bfloat16, sf_block=(1, 1), use_tma_aligned_col_major_sf=False, use_packed_ue8m0=False, use_e4m3_sf=False)",
+    "out_config": "CastOutputConfig(torch_dtype=torch.float8_e4m3fn, sf_block=(1, 32), use_tma_aligned_col_major_sf=False, use_packed_ue8m0=False, use_e4m3_sf=False, round_sf=True, clamp_min_value=0.0001)",
+    "sf_only": "False",
+    "cast_only": "False",
+    "small_batch": "False",
+    "stochastic_cast": "False",
+    "num_vec_cores": "56"
+  },
+  "inputs": {
+    "x": {
+      "dtype": "torch.bfloat16",
+      "shape": [
+        32,
+        512
+      ],
+      "stride": [
+        512,
+        1
+      ],
+      "sha256": "c964ec02ca87811a32a9bc535c58166072647f36c47db6ab5cefc7cb3216247f"
+    },
+    "x_sf": {
+      "dtype": "torch.float32",
+      "shape": [
+        1,
+        1
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "sha256": "65a1a0e26b4f12486146f36688af0adb0cec647adba1693de3306b2b6944ba4f"
+    },
+    "out": {
+      "dtype": "torch.float8_e4m3fn",
+      "shape": [
+        32,
+        512
+      ],
+      "stride": [
+        512,
+        1
+      ],
+      "sha256": "21f64f696c0dd3dce1f6a7846913e87c526ca025d0dd23d9b254874b1bb7fe58"
+    },
+    "out_sf": {
+      "dtype": "torch.float32",
+      "shape": [
+        32,
+        16
+      ],
+      "stride": [
+        16,
+        1
+      ],
+      "sha256": "2cc29b7e8a4c06ba4229766e1fedf513047985d1c65b46b221642c38b3bac835"
+    }
+  },
+  "checked": [
+    "invariant: E4M3 reconstruction"
+  ],
+  "symbols": [
+    "per_token_cast_kernel_kernel"
+  ],
+  "asc_sha256": "d6cb305af3920f4bd150606b4bdd275f1321fcbf6fa3820df08718ed82d319a0",
+  "seed": 1217,
+  "status": "PASS"
+}

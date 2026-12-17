@@ -1,0 +1,70 @@
+{
+  "id": "D45",
+  "name": "store_kv_cache_tl",
+  "source": "7cff5620bee995c322a28fda0ac751fa846d55057c6a4f4f3df9b2123288af3a",
+  "environment": {
+    "device": "Ascend950DT_9572",
+    "cores": 56,
+    "torch": "2.14.0+cpu",
+    "torch_npu": "2.14.0",
+    "tilelang": "0.1.16+git18424c0f"
+  },
+  "profile": "perf_micro",
+  "mode": "range",
+  "parameters": {
+    "simt_store": "True",
+    "scatter_word_bytes": "4",
+    "swa_tail": "False",
+    "swa_rank_order": "False",
+    "layout": "KVCacheFormat(quantized_dtype='e4m3', quantized_elements=512, elements_per_sf=32, do_cast=True, sf_format='ue8m0', note='V41, main/swa kv.', token_interleaved=True)",
+    "block_size": "64"
+  },
+  "inputs": {
+    "kv": {
+      "dtype": "torch.bfloat16",
+      "shape": [
+        64,
+        512
+      ],
+      "stride": [
+        512,
+        1
+      ],
+      "sha256": "45895ca845f14b87411ba466534bb2e98063ba50c8bd3b4f74e8fae54fde7869"
+    },
+    "kv_cache": {
+      "dtype": "torch.uint8",
+      "shape": [
+        2,
+        64,
+        528
+      ],
+      "stride": [
+        33792,
+        528,
+        1
+      ],
+      "sha256": "2e1d1f24ad4c0336267e3f21f9e4083cfc299a1a41b208c12f42e166ce33f631"
+    },
+    "slot_mapping": {
+      "dtype": "torch.int32",
+      "shape": [
+        64
+      ],
+      "stride": [
+        1
+      ],
+      "sha256": "6a73bd554802e39b9bb210f0c8ec1c871efece731b33666ee8f1341ff1b2e237"
+    }
+  },
+  "checked": [
+    "invariant: packed KV E4M3 reconstruction",
+    "untouched slots"
+  ],
+  "symbols": [
+    "_store_kv_cache_kernel"
+  ],
+  "asc_sha256": "60a605e6d85d3f7f229123d3f9fd74ab4248be6cff2ffadc925bde448c9fc474",
+  "seed": 1217,
+  "status": "PASS"
+}

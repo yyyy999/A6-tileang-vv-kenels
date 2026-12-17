@@ -1,0 +1,2 @@
+Op Name,Op Type,Task Duration(us),Block Dim,Mix Block Dim,Device Id,Pid,Current Freq,Rated Freq,
+_candidate_block_max_kernel,vector,3.729985,2,NA,4,3670191,1650,1650,

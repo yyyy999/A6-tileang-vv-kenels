@@ -1,0 +1,200 @@
+{
+  "id": "T30",
+  "name": "get_moe_topk_gate_forward_kernel_asc",
+  "source": "c32745925e499b1f10c1e8c70a8b63a32ad6555c1fc048c724be77706a95a3b5",
+  "environment": {
+    "device": "Ascend950DT_9572",
+    "cores": 56,
+    "torch": "2.14.0+cpu",
+    "torch_npu": "2.14.0",
+    "tilelang": "0.1.16+git18424c0f"
+  },
+  "profile": "perf_micro",
+  "mode": "event",
+  "parameters": {
+    "num_topk": "4",
+    "num_routed_experts": "128",
+    "num_shared_experts": "0",
+    "num_duplicate_experts": "1",
+    "mask_exists": "False",
+    "fix_routing_mask_exists": "False",
+    "unmapped_topk_idx_exists": "False",
+    "to_physical_map_exists": "False",
+    "bias_exists": "False",
+    "image_token_mask_exists": "False",
+    "force_random_exists": "False",
+    "scores_exists": "False",
+    "num_vec_cores": "56"
+  },
+  "inputs": {
+    "logits": {
+      "dtype": "torch.float32",
+      "shape": [
+        112,
+        128
+      ],
+      "stride": [
+        128,
+        1
+      ],
+      "sha256": "55e16d04975eeb272fdc7608d7b8052e94b5d6202f4d034b6ae6373bbc55ab80"
+    },
+    "bias": {
+      "dtype": "torch.float32",
+      "shape": [
+        128
+      ],
+      "stride": [
+        1
+      ],
+      "sha256": "8527dffb801f17d275453d9e82940be611ebebc16b5363147a1a0789a1420eb6"
+    },
+    "image_bias": {
+      "dtype": "torch.float32",
+      "shape": [
+        128
+      ],
+      "stride": [
+        1
+      ],
+      "sha256": "c059bf6cf9e634528ee389fe7006d4104926ac3f9dbf6e9e41b50c18d25149bf"
+    },
+    "image_token_mask": {
+      "dtype": "torch.bool",
+      "shape": [
+        112
+      ],
+      "stride": [
+        1
+      ],
+      "sha256": "b5fdab78d8947eacc864bfeecb4d2100780e5afe1cd8efafb124887913ac49fa"
+    },
+    "mask": {
+      "dtype": "torch.bool",
+      "shape": [
+        112
+      ],
+      "stride": [
+        1
+      ],
+      "sha256": "b5fdab78d8947eacc864bfeecb4d2100780e5afe1cd8efafb124887913ac49fa"
+    },
+    "fix_routing_mask": {
+      "dtype": "torch.bool",
+      "shape": [
+        112
+      ],
+      "stride": [
+        1
+      ],
+      "sha256": "b5fdab78d8947eacc864bfeecb4d2100780e5afe1cd8efafb124887913ac49fa"
+    },
+    "to_physical_map": {
+      "dtype": "torch.int32",
+      "shape": [
+        128,
+        1
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "sha256": "076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560"
+    },
+    "logical_count": {
+      "dtype": "torch.int32",
+      "shape": [
+        128
+      ],
+      "stride": [
+        1
+      ],
+      "sha256": "d585e10d1e2240e9af79fc1cf8d11e11420b5306480b469b587e85630fcb0c9f"
+    },
+    "topk_idx": {
+      "dtype": "torch.int64",
+      "shape": [
+        112,
+        4
+      ],
+      "stride": [
+        4,
+        1
+      ],
+      "sha256": "6cf1b57d59e7111bc218dfb01dda93ac0f776715599a1c69f89035bd20c16a10"
+    },
+    "unmapped_topk_idx": {
+      "dtype": "torch.int64",
+      "shape": [
+        112,
+        4
+      ],
+      "stride": [
+        4,
+        1
+      ],
+      "sha256": "6cf1b57d59e7111bc218dfb01dda93ac0f776715599a1c69f89035bd20c16a10"
+    },
+    "topk_weights": {
+      "dtype": "torch.float32",
+      "shape": [
+        112,
+        4
+      ],
+      "stride": [
+        4,
+        1
+      ],
+      "sha256": "840b7565eda36cf8374e8effd88db0304de12543d3b2337dd3ffaec4e4e75eb4"
+    },
+    "scores": {
+      "dtype": "torch.float32",
+      "shape": [
+        112,
+        128
+      ],
+      "stride": [
+        128,
+        1
+      ],
+      "sha256": "90aaeac4fc03dc710d5d2d43aca3103a4e94b56af4d36c8740b15d37e67f1505"
+    },
+    "force_random": {
+      "dtype": "torch.bool",
+      "shape": [
+        112
+      ],
+      "stride": [
+        1
+      ],
+      "sha256": "b5fdab78d8947eacc864bfeecb4d2100780e5afe1cd8efafb124887913ac49fa"
+    },
+    "_num_shared_experts": 0,
+    "routed_scaling_factor": 1.0,
+    "ep_rank": 0
+  },
+  "checked": [
+    "topk_idx (set)",
+    "topk_weights"
+  ],
+  "symbols": [
+    "moe_topk_gate_forward_kernel_asc_kernel"
+  ],
+  "asc_sha256": "82c384e9851cf17ec11c70cbff1b48c475e4ae14cf2a0ca12efcafb1ed493936",
+  "seed": 1217,
+  "event_us": [
+    14.413000643253326,
+    13.77989947795868,
+    14.626500010490417,
+    13.50650042295456,
+    13.489849865436554,
+    13.456450402736664,
+    13.785350322723389,
+    13.332599401473999,
+    13.379600644111633
+  ],
+  "event_median_us": 13.50650042295456,
+  "batch": 20,
+  "warmup": 5,
+  "status": "PASS"
+}

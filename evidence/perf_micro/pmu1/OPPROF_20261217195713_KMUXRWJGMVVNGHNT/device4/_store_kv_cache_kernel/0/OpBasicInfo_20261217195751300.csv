@@ -1,0 +1,2 @@
+Op Name,Op Type,Task Duration(us),Block Dim,Mix Block Dim,Device Id,Pid,Current Freq,Rated Freq,
+_store_kv_cache_kernel,vector,6.132976,56,NA,4,3663168,1650,1650,

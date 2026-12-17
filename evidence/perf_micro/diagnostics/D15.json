@@ -1,0 +1,16 @@
+{
+  "id": "D15",
+  "name": "fused_sample_tl",
+  "source": "7b0c75e0cfaf094b6e9bae7af8d0d5a7fd2f4348050106371256ebfc6ce2936f",
+  "environment": {
+    "device": "Ascend950DT_9572",
+    "cores": 56,
+    "torch": "2.14.0+cpu",
+    "torch_npu": "2.14.0",
+    "tilelang": "0.1.16+git18424c0f"
+  },
+  "profile": "perf_micro",
+  "mode": "check",
+  "status": "FAIL",
+  "error": "Tensor-likes are not close!\n\nMismatched elements: 16384 / 16384 (100.0%)\nGreatest absolute difference: inf at index (0, 1) (up to 2e-05 allowed)\nGreatest relative difference: nan at index (0, 1) (up to 2e-05 allowed)"
+}

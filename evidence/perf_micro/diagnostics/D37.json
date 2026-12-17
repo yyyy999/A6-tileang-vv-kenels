@@ -1,0 +1,16 @@
+{
+  "id": "D37",
+  "name": "rejection_sampling_tl",
+  "source": "02738b474fbd4030f6cea083e9ea2d0328c11723577cbf4fc2d31d325fb2b617",
+  "environment": {
+    "device": "Ascend950DT_9572",
+    "cores": 56,
+    "torch": "2.14.0+cpu",
+    "torch_npu": "2.14.0",
+    "tilelang": "0.1.16+git18424c0f"
+  },
+  "profile": "perf_micro",
+  "mode": "check",
+  "status": "FAIL",
+  "error": "Tensor-likes are not equal!\n\nMismatched elements: 2 / 2 (100.0%)\nGreatest absolute difference: 3073 at index (1,)\nGreatest relative difference: 1.0 at index (0,)"
+}

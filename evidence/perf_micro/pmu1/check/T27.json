@@ -1,0 +1,59 @@
+{
+  "id": "T27",
+  "name": "mhc_sinkhorn_fwd_asc",
+  "source": "7d68a29bab0efb212f84cff027520f56d60faa645312560cb611e3345d980513",
+  "environment": {
+    "device": "Ascend950DT_9572",
+    "cores": 56,
+    "torch": "2.14.0+cpu",
+    "torch_npu": "2.14.0",
+    "tilelang": "0.1.16+git18424c0f"
+  },
+  "profile": "perf_micro",
+  "mode": "range",
+  "parameters": {
+    "repeat": "4",
+    "eps": "1e-06",
+    "token_block_size": "4",
+    "num_vec_cores": "56"
+  },
+  "inputs": {
+    "0": {
+      "dtype": "torch.float32",
+      "shape": [
+        4,
+        4,
+        4
+      ],
+      "stride": [
+        16,
+        4,
+        1
+      ],
+      "sha256": "464d3ad667ad194e00e8174b05bc49caf42fd8942415d4dc3f1b8586213e3c1a"
+    },
+    "1": {
+      "dtype": "torch.float32",
+      "shape": [
+        4,
+        4,
+        4
+      ],
+      "stride": [
+        16,
+        4,
+        1
+      ],
+      "sha256": "f07897c03b8b468a0b59a8eb05c716d6347e1834c4afa0f40614dbce57209e20"
+    }
+  },
+  "checked": [
+    "1"
+  ],
+  "symbols": [
+    "mhc_sinkhorn_fwd_asc_kernel"
+  ],
+  "asc_sha256": "d278319c34a7fc6f414c34558ed5170502521155d20f73eedaa2a15a68538b0d",
+  "seed": 1217,
+  "status": "PASS"
+}

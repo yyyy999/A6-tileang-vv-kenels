@@ -1,0 +1,108 @@
+{
+  "id": "D29",
+  "name": "yoco_cp_boundary_fused_tl",
+  "source": "c0f59429ce2d6fd25e8cd0f8244426e5cd88bab95ccf682b3dc995344c233bfb",
+  "environment": {
+    "device": "Ascend950DT_9572",
+    "cores": 56,
+    "torch": "2.14.0+cpu",
+    "torch_npu": "2.14.0",
+    "tilelang": "0.1.16+git18424c0f"
+  },
+  "profile": "perf_micro",
+  "mode": "event",
+  "parameters": {
+    "cp_size": "2",
+    "layout_compress_ratio": "2"
+  },
+  "inputs": {
+    "cu_seqlens_q": {
+      "dtype": "torch.int32",
+      "shape": [
+        3
+      ],
+      "stride": [
+        1
+      ],
+      "sha256": "b96dbe9c3b96883d33acfb52d7c45bcc34fdb42ace8ddb07939f5c48777b91f8"
+    },
+    "cu_seqlens_k": {
+      "dtype": "torch.int32",
+      "shape": [
+        3
+      ],
+      "stride": [
+        1
+      ],
+      "sha256": "b96dbe9c3b96883d33acfb52d7c45bcc34fdb42ace8ddb07939f5c48777b91f8"
+    },
+    "cu_seqlens_q_c": {
+      "dtype": "torch.int32",
+      "shape": [
+        3
+      ],
+      "stride": [
+        1
+      ],
+      "sha256": "a09a24f5e990366b86c28704df00ad4e49555046769c28a158b1c2d0069a391e"
+    },
+    "cu_lens": {
+      "dtype": "torch.int32",
+      "shape": [
+        3,
+        3
+      ],
+      "stride": [
+        3,
+        1
+      ],
+      "sha256": "c38236f1e6d5ba2e8616b0c8a115bf8bf0814ddae740ac6cbea93d063417cd0e"
+    },
+    "yoco_contrib_index": {
+      "dtype": "torch.int32",
+      "shape": [
+        256
+      ],
+      "stride": [
+        1
+      ],
+      "sha256": "5f4ecdb7b71c3e403983fe405cddcdc2f2576b655fdb3e80d94a6f7c32e58bc2"
+    },
+    "yoco_gathered_reverse_index": {
+      "dtype": "torch.int32",
+      "shape": [
+        512
+      ],
+      "stride": [
+        1
+      ],
+      "sha256": "d0ff1b294b5288d1ae1421eadf5b2d38a8752b76d472ff30bed9028e25b1c5b8"
+    },
+    "cp_rank": 0
+  },
+  "checked": [
+    "cu_lens",
+    "yoco_gathered_reverse_index",
+    "yoco_contrib_index"
+  ],
+  "symbols": [
+    "_yoco_cp_boundary_fused_kernel"
+  ],
+  "asc_sha256": "cbc54698994e9f1109385e9d361c795d65be93f3a151260f7397dc1253f38f74",
+  "seed": 1217,
+  "event_us": [
+    14.661000669002533,
+    14.000099897384644,
+    14.004500210285187,
+    13.824549317359924,
+    14.142750203609467,
+    13.95294964313507,
+    13.619400560855865,
+    14.1293004155159,
+    14.25125002861023
+  ],
+  "event_median_us": 14.004500210285187,
+  "batch": 20,
+  "warmup": 5,
+  "status": "PASS"
+}

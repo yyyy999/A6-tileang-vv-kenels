@@ -1,0 +1,13 @@
+{
+  "rounds": [
+    1,
+    3
+  ],
+  "excluded": {
+    "2": "Service present at end of capture. Replay path warnings. Retained for diagnosis only."
+  },
+  "event": "Host dispatch reference only. Service present at end.",
+  "capture": "Ascend950DT_9572, CANN 9.2.1, device 4, 2026-12-17 UTC+8",
+  "tilelang": "18424c0fd78486c6a7902289ed78ffd524b4a6a8",
+  "tvm": "de131ae4dc0186e9046ff3619289212ee1556937"
+}

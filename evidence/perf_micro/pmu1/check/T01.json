@@ -1,0 +1,203 @@
+{
+  "id": "T01",
+  "name": "get_engram_gate_bwd_kernel_asc",
+  "source": "0802157986324844f9d2ad3938d872c6574214713f65cc881dc7a7cda7efb493",
+  "environment": {
+    "device": "Ascend950DT_9572",
+    "cores": 56,
+    "torch": "2.14.0+cpu",
+    "torch_npu": "2.14.0",
+    "tilelang": "0.1.16+git18424c0f"
+  },
+  "profile": "perf_micro",
+  "mode": "range",
+  "parameters": {
+    "hidden_size": "256",
+    "scalar": "1.0",
+    "clamp_value": "1e-06",
+    "hc_mult": "4",
+    "has_image_token_mask": "False",
+    "has_value_norm": "False",
+    "x_dtype": "dtype('bfloat16')",
+    "wv_dtype": "dtype('bfloat16')",
+    "num_vec_cores": "56"
+  },
+  "inputs": {
+    "grad_out": {
+      "dtype": "torch.bfloat16",
+      "shape": [
+        57,
+        4,
+        256
+      ],
+      "stride": [
+        1024,
+        256,
+        1
+      ],
+      "sha256": "ee642e5fecd82dd042b820f3df9df2d5612d928b66ca1d8ac64678727403dc60"
+    },
+    "hidden_states": {
+      "dtype": "torch.bfloat16",
+      "shape": [
+        57,
+        4,
+        256
+      ],
+      "stride": [
+        1024,
+        256,
+        1
+      ],
+      "sha256": "56bcb5a7c4aa9b4fc5d2147b5e50bd6de6c45687a39db37e422e0b55b04d46f3"
+    },
+    "kv": {
+      "dtype": "torch.bfloat16",
+      "shape": [
+        57,
+        5,
+        256
+      ],
+      "stride": [
+        1280,
+        256,
+        1
+      ],
+      "sha256": "251a7d917d328fa9a5405f1f8c9910baebf40ecaef1df424526c2243532a3723"
+    },
+    "weight_xk_fused": {
+      "dtype": "torch.float32",
+      "shape": [
+        4,
+        256
+      ],
+      "stride": [
+        256,
+        1
+      ],
+      "sha256": "a53397f15dbb3aec3a9a6ab962b5c8eca5097dd8decf2e4324708be882203205"
+    },
+    "weight_value": {
+      "dtype": "torch.bfloat16",
+      "shape": [
+        256
+      ],
+      "stride": [
+        1
+      ],
+      "sha256": "3240c68b16e9952ea775eada9cef4b64420bd9662906e3dfceaca5469e739366"
+    },
+    "dot": {
+      "dtype": "torch.float32",
+      "shape": [
+        57,
+        4
+      ],
+      "stride": [
+        4,
+        1
+      ],
+      "sha256": "57fe780cc6b7af239bbd13c6614c6d7ad03203f06411ec7d169614dbcfb23a68"
+    },
+    "gate_score": {
+      "dtype": "torch.float32",
+      "shape": [
+        57,
+        4
+      ],
+      "stride": [
+        4,
+        1
+      ],
+      "sha256": "72cc8464e673b507d44f664b632731e9d436e1450fa116517ab66603bfb72677"
+    },
+    "rstd_x": {
+      "dtype": "torch.float32",
+      "shape": [
+        57,
+        4
+      ],
+      "stride": [
+        4,
+        1
+      ],
+      "sha256": "d8e564d92eb4b519107a834332dc10918e7581cf10d3e6aaa4410b62508d98ef"
+    },
+    "rstd_kv": {
+      "dtype": "torch.float32",
+      "shape": [
+        57,
+        4
+      ],
+      "stride": [
+        4,
+        1
+      ],
+      "sha256": "1cf83d0ea0e80fee25a39b54951324a763574a5a675f824d3dc4f5b28a699328"
+    },
+    "image_token_mask": {
+      "dtype": "torch.bool",
+      "shape": [
+        57
+      ],
+      "stride": [
+        1
+      ],
+      "sha256": "65a16cb7861335d5ace3c60718b5052e44660726da4cd13bb745381b235a1785"
+    },
+    "grad_x": {
+      "dtype": "torch.bfloat16",
+      "shape": [
+        57,
+        4,
+        256
+      ],
+      "stride": [
+        1024,
+        256,
+        1
+      ],
+      "sha256": "03a13f778c66c9919bfb192d15383915879beb6cbff453597ec48a6179c4ead5"
+    },
+    "grad_kv": {
+      "dtype": "torch.bfloat16",
+      "shape": [
+        57,
+        5,
+        256
+      ],
+      "stride": [
+        1280,
+        256,
+        1
+      ],
+      "sha256": "6f422ee97ab03e0902f7bcf24be63b04644b319cfe4e2c9605289793f673e7ae"
+    },
+    "grad_w_partial": {
+      "dtype": "torch.float32",
+      "shape": [
+        56,
+        4,
+        256
+      ],
+      "stride": [
+        1024,
+        256,
+        1
+      ],
+      "sha256": "3b514620a85732b9db38ab6effb593e8aa665f6c45d419db6d3ec78bc2c7df53"
+    }
+  },
+  "checked": [
+    "grad_kv (slice)",
+    "grad_x",
+    "grad_kv (keys)",
+    "grad_w_partial"
+  ],
+  "symbols": [
+    "engram_gate_bwd_kernel_asc_kernel"
+  ],
+  "asc_sha256": "3feb27c835d7b721f9027c628c844d6d0f9a172f0562d5db1dfbdfeeeaeff1a2",
+  "seed": 1217,
+  "status": "PASS"
+}

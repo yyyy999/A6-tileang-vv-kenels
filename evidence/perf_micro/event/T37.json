@@ -1,0 +1,161 @@
+{
+  "id": "T37",
+  "name": "get_norm_forward_kernel_asc",
+  "source": "e551d3a1236294af0bd504887c4bed517ccb659a45e7b8f0e72c4620de3243c0",
+  "environment": {
+    "device": "Ascend950DT_9572",
+    "cores": 56,
+    "torch": "2.14.0+cpu",
+    "torch_npu": "2.14.0",
+    "tilelang": "0.1.16+git18424c0f"
+  },
+  "profile": "perf_micro",
+  "mode": "event",
+  "parameters": {
+    "with_out_bf16": "True",
+    "with_rstd": "True",
+    "hidden": "1024",
+    "rms_group_size": "1024",
+    "with_weight": "True",
+    "with_residual": "False",
+    "eps": "1e-06",
+    "out_scale": "1.0",
+    "x_dtype": "dtype('bfloat16')",
+    "weight_dtype": "dtype('float32')",
+    "out_config": "CastOutputConfig(torch_dtype=torch.float8_e4m3fn, sf_block=(1, 32), use_tma_aligned_col_major_sf=False, use_packed_ue8m0=False, use_e4m3_sf=False, round_sf=True, clamp_min_value=0.0001)",
+    "num_vec_cores": "56"
+  },
+  "inputs": {
+    "x": {
+      "dtype": "torch.bfloat16",
+      "shape": [
+        1,
+        16,
+        1024
+      ],
+      "stride": [
+        16384,
+        1024,
+        1
+      ],
+      "sha256": "c964ec02ca87811a32a9bc535c58166072647f36c47db6ab5cefc7cb3216247f"
+    },
+    "out": {
+      "dtype": "torch.float8_e4m3fn",
+      "shape": [
+        1,
+        16,
+        1024
+      ],
+      "stride": [
+        16384,
+        1024,
+        1
+      ],
+      "sha256": "cdc9bf38e4a08af90136fde3838752c717382edd2b719ce95322f9034836d655"
+    },
+    "out_sf": {
+      "dtype": "torch.float32",
+      "shape": [
+        1,
+        16,
+        32
+      ],
+      "stride": [
+        512,
+        32,
+        1
+      ],
+      "sha256": "e2bccd848ec4c4396a4af2ac843402b6c1e1a5efb8057c7090a26366f55da5dd"
+    },
+    "out_bf16": {
+      "dtype": "torch.bfloat16",
+      "shape": [
+        1,
+        16,
+        1024
+      ],
+      "stride": [
+        16384,
+        1024,
+        1
+      ],
+      "sha256": "2f51d7ae119f1bb06ede7dce176a7f3eea905e96c97033ea1f07f3ad2d624173"
+    },
+    "weight": {
+      "dtype": "torch.float32",
+      "shape": [
+        1024
+      ],
+      "stride": [
+        1
+      ],
+      "sha256": "d532cbd74f5f94a1a015fe2b60aa7576a9c61a187995bd0ee0788e14be55de70"
+    },
+    "rstd": {
+      "dtype": "torch.float32",
+      "shape": [
+        1,
+        16
+      ],
+      "stride": [
+        16,
+        1
+      ],
+      "sha256": "21945155048f1d305d106efb2de0c3a69a7148496e65d5b9e8d8abc1c748e012"
+    },
+    "residual": {
+      "dtype": "torch.bfloat16",
+      "shape": [
+        1,
+        16,
+        1024
+      ],
+      "stride": [
+        16384,
+        1024,
+        1
+      ],
+      "sha256": "1a4ee580683d8c85e6e3cbba3b779515881bf6fc4e044b9b704e39be396eb2c6"
+    },
+    "residual_out": {
+      "dtype": "torch.bfloat16",
+      "shape": [
+        1,
+        16,
+        1024
+      ],
+      "stride": [
+        16384,
+        1024,
+        1
+      ],
+      "sha256": "026c33bbf57d15e83955239f700b2bee4b3223f2b9e325a5ba31691e4dac50a8"
+    }
+  },
+  "checked": [
+    "rstd",
+    "out_bf16",
+    "E4M3 reconstruction"
+  ],
+  "symbols": [
+    "norm_forward_kernel_kernel"
+  ],
+  "asc_sha256": "5457682e9aa76ab9cf817c46a2c873e284bdd35baaf32c8cecdf39cfd29f2593",
+  "seed": 1217,
+  "event_us": [
+    11.97419986128807,
+    11.54714971780777,
+    11.066900193691254,
+    11.219099909067154,
+    11.00504994392395,
+    10.909199714660645,
+    10.908900201320648,
+    11.09509989619255,
+    10.951299965381622
+  ],
+  "event_median_us": 11.066900193691254,
+  "batch": 20,
+  "warmup": 5,
+  "status": "PASS"
+}

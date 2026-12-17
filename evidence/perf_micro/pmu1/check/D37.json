@@ -1,0 +1,105 @@
+{
+  "id": "D37",
+  "name": "rejection_sampling_tl",
+  "source": "02738b474fbd4030f6cea083e9ea2d0328c11723577cbf4fc2d31d325fb2b617",
+  "environment": {
+    "device": "Ascend950DT_9572",
+    "cores": 56,
+    "torch": "2.14.0+cpu",
+    "torch_npu": "2.14.0",
+    "tilelang": "0.1.16+git18424c0f"
+  },
+  "profile": "perf_micro",
+  "mode": "range",
+  "parameters": {
+    "has_outside_mass": "False",
+    "mode": "'seed'",
+    "debug_config": "None",
+    "vocab_size": "4096"
+  },
+  "inputs": {
+    "probs": {
+      "dtype": "torch.float32",
+      "shape": [
+        2,
+        4096
+      ],
+      "stride": [
+        4096,
+        1
+      ],
+      "sha256": "86ce5313879d302621f20d9c26161aebab760baedf772f8198a6237cb7017ed1"
+    },
+    "draft_probs": {
+      "dtype": "torch.float32",
+      "shape": [
+        2,
+        4096
+      ],
+      "stride": [
+        4096,
+        1
+      ],
+      "sha256": "9b0b01c13f6dc04d1d3721cd2cb2d0d810c6e147c0da42fd71d19b6efa6accc6"
+    },
+    "draft_token_ids": {
+      "dtype": "torch.int32",
+      "shape": [
+        2
+      ],
+      "stride": [
+        1
+      ],
+      "sha256": "4b14e0b40b16df41e99ddd15fadc5ec747b124ca81f1275f592b4b0035a72cbb"
+    },
+    "seq_seeds": {
+      "dtype": "torch.uint64",
+      "shape": [
+        2
+      ],
+      "stride": [
+        1
+      ],
+      "sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb"
+    },
+    "sample_positions": {
+      "dtype": "torch.int32",
+      "shape": [
+        2
+      ],
+      "stride": [
+        1
+      ],
+      "sha256": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc"
+    },
+    "draft_outside_mass": {
+      "dtype": "torch.uint32",
+      "shape": [
+        2
+      ],
+      "stride": [
+        1
+      ],
+      "sha256": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc"
+    },
+    "out": {
+      "dtype": "torch.int32",
+      "shape": [
+        2
+      ],
+      "stride": [
+        1
+      ],
+      "sha256": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc"
+    }
+  },
+  "checked": [
+    "out"
+  ],
+  "symbols": [
+    "_rejection_sampling_kernel"
+  ],
+  "asc_sha256": "edcbcf6e3352f5be4f65949ec96c32eeee891cbe93b7ad40d9216a51c033157f",
+  "seed": 1217,
+  "status": "PASS"
+}

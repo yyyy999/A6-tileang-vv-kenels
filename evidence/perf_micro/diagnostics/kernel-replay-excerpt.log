@@ -1,0 +1,27 @@
+[2026-12-17 11:46:32] [3532097] [ProfDataCollect.cpp:1270] [INFO] Start profiling on device 4, kernel: _fused_sample_kernel
+[2026-12-17 11:46:34] [3532097] [BinaryInstrumentation.cpp:249] [WARN] Generate kernel from tune failed.
+[2026-12-17 11:46:34] [3532097] [HijackedFuncOfAclrtLaunchKernelWithHostArgsImpl.cpp:186] [WARN] New function context get failed, dbi mode is 1
+[2026-12-17 11:46:34] [3532097] [BinaryInstrumentation.cpp:249] [WARN] Generate kernel from tune failed.
+[2026-12-17 11:46:34] [3532097] [HijackedFuncOfAclrtLaunchKernelWithHostArgsImpl.cpp:186] [WARN] New function context get failed, dbi mode is 7
+D15 fused_sample_tl FAIL 
+[2026-12-17 11:46:34] [3532097] [ProfDataCollect.cpp:1270] [INFO] Start profiling on device 4, kernel: mhc_pre_big_fuse_fwd_asc_kernel
+[2026-12-17 11:46:38] [3532097] [ProfDataCollect.cpp:1270] [INFO] Start profiling on device 4, kernel: _store_kv_cache_kernel
+[2026-12-17 11:46:41] [3532097] [ProfDataCollect.cpp:1270] [INFO] Start profiling on device 4, kernel: moe_topk_gate_forward_kernel_asc_kernel
+[2026-12-17 11:46:42] [3532097] [ProfDataCollect.cpp:1270] [INFO] Start profiling on device 4, kernel: _rejection_sampling_kernel
+[2026-12-17 11:46:43] [3532097] [BinaryInstrumentation.cpp:249] [WARN] Generate kernel from tune failed.
+[2026-12-17 11:46:43] [3532097] [HijackedFuncOfAclrtLaunchKernelWithHostArgsImpl.cpp:186] [WARN] New function context get failed, dbi mode is 1
+[2026-12-17 11:46:43] [3532097] [BinaryInstrumentation.cpp:249] [WARN] Generate kernel from tune failed.
+[2026-12-17 11:46:43] [3532097] [HijackedFuncOfAclrtLaunchKernelWithHostArgsImpl.cpp:186] [WARN] New function context get failed, dbi mode is 7
+D37 rejection_sampling_tl FAIL 
+[2026-12-17 11:46:44] [3532097] [ProfDataCollect.cpp:1270] [INFO] Start profiling on device 4, kernel: _candidate_block_max_kernel
+[2026-12-17 11:46:45] [3532097] [ProfDataCollect.cpp:1270] [INFO] Start profiling on device 4, kernel: _candidate_block_max_kernel_1
+[2026-12-17 11:46:46] [3532097] [ProfDataCollect.cpp:1270] [INFO] Start profiling on device 4, kernel: engram_gate_bwd_kernel_asc_kernel
+[2026-12-17 11:46:48] [3532097] [ProfDataCollect.cpp:1270] [INFO] Start profiling on device 4, kernel: _yoco_cp_boundary_fused_kernel
+[2026-12-17 11:46:50] [3532097] [ProfDataCollect.cpp:1270] [INFO] Start profiling on device 4, kernel: norm_forward_kernel_kernel
+[2026-12-17 11:46:52] [3532097] [ProfDataCollect.cpp:1270] [INFO] Start profiling on device 4, kernel: _fused_norm_rope_cast_store_kvcache_kernel
+[2026-12-17 11:46:53] [3532097] [ProfDataCollect.cpp:1270] [INFO] Start profiling on device 4, kernel: _state_cache_copy_kernel
+[2026-12-17 11:46:55] [3532097] [ProfDataCollect.cpp:1270] [INFO] Start profiling on device 4, kernel: engram_fused_weight_kernel_asc_kernel
+[2026-12-17 11:46:57] [3532097] [ProfDataCollect.cpp:1270] [INFO] Start profiling on device 4, kernel: per_token_cast_kernel_kernel
+[2026-12-17 11:46:58] [3532097] [ProfDataCollect.cpp:1270] [INFO] Start profiling on device 4, kernel: mhc_sinkhorn_fwd_asc_kernel
+failed: D15, D37
+[ERROR] Get profiling data failed.

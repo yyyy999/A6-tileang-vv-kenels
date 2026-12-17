@@ -1,0 +1,10 @@
+Op Name=_candidate_block_max_kernel
+Block Dim=2
+Run Soc Version=Ascend950DT_9572
+Device Id=4
+Pid=3663168
+Is MC2=0
+Is Lccl=0
+Has Simt=0
+Current Freq=1650
+Rated Freq=1650

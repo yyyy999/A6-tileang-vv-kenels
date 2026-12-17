@@ -1,0 +1,2 @@
+Op Name,Op Type,Task Duration(us),Block Dim,Mix Block Dim,Device Id,Pid,Current Freq,Rated Freq,
+_fused_norm_rope_cast_store_kvcache_kernel,vector,3.821985,56,NA,4,3670191,1650,1650,

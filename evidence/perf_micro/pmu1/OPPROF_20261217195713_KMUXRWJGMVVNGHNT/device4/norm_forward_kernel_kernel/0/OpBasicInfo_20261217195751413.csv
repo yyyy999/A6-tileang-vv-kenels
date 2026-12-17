@@ -1,0 +1,2 @@
+Op Name,Op Type,Task Duration(us),Block Dim,Mix Block Dim,Device Id,Pid,Current Freq,Rated Freq,
+norm_forward_kernel_kernel,vector,4.294983,56,NA,4,3663168,1650,1650,
