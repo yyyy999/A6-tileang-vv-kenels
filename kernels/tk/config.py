@@ -1,5 +1,6 @@
 # Extracted from deepseek-ai/TileKernels 370fc7fcc09a: tile_kernels/config.py. Local imports adapted.
 import functools
+import aiv_hardware
 import torch
 import os
 from tilelang import language as T
@@ -73,6 +74,9 @@ get_num_cube_cores = get_num_sms
 
 
 def get_num_vec_cores() -> int:
+    if is_ascend():
+        device = torch.npu.get_device_properties(torch.npu.current_device())
+        return aiv_hardware.vector_cores(device, _num_sms)
     return get_num_sms() * 2
 
 
@@ -82,10 +86,10 @@ def get_max_smem_per_sm() -> int:
     return prop.shared_memory_per_multiprocessor
 
 
-@functools.lru_cache(maxsize=None)
 def get_max_ub_per_vector_core(use_simt: bool = True) -> int:
     assert is_ascend()
-    return 216 * 1024 if use_simt else 248 * 1024
+    device = torch.npu.get_device_properties(torch.npu.current_device())
+    return aiv_hardware.limits_for(device).ub_bytes(use_simt)
 
 
 def set_token_alignment(token_alignment: int) -> None:

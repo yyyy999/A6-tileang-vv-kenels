@@ -1,6 +1,7 @@
 """Inspect a recorded case offline or run it on Ascend 950 or 960."""
 
 import argparse
+from copy import deepcopy
 import json
 from pathlib import Path
 import subprocess
@@ -8,6 +9,36 @@ import sys
 import tempfile
 
 from run import ROOT, inventory
+
+
+# Only the leading extent of these scratch tensors depends on the AIV count.
+# Values are elements (D00) or partial rows per AIV. Eager mHC uses positional keys.
+CORE_EXTENTS = {
+    "D00": {"core_offsets": 8},
+    "T01": {"grad_w_partial": 1},
+    "T06": {"col_sumsq_partial": 1},
+    "T12": {"5": 1, "6": 1},
+    "T25": {"8": 1, "9": 1},
+    "T26": {"8": 1, "9": 1},
+    "T36": {"weight_grad_partial": 1},
+}
+
+
+def check_case(info, result, report):
+    cores = result["environment"]["cores"]
+    if type(cores) is not int or cores <= 0:
+        raise RuntimeError(f"Invalid vector core count. Inspect {report}")
+    expected = deepcopy(info)
+    if "num_vec_cores" in expected["parameters"]:
+        expected["parameters"]["num_vec_cores"] = str(cores)
+    for name, factor in CORE_EXTENTS.get(info["id"], {}).items():
+        shape = expected["inputs"][name][1]
+        if shape[0] != factor * info["previous_cores"]:
+            raise RuntimeError(f"Unexpected archived shape for {name}")
+        shape[0] = factor * cores
+    for field in ("parameters", "inputs", "indirect", "checked"):
+        if result[field] != expected[field]:
+            raise RuntimeError(f"Unexpected {field} for {cores} AIVs. Inspect {report}")
 
 
 def describe(operator, profile="small"):
@@ -35,7 +66,7 @@ def describe(operator, profile="small"):
                 path="+".join(case["vf"]).upper() or "copy only",
                 branch_change=item["alternate"] if profile == "branch" else None,
                 parameters=case["parameters"], inputs=case["inputs"], indirect=case["indirect"],
-                checked=case["checked"], previous_record=case["record"])
+                checked=case["checked"], previous_record=case["record"], previous_cores=recorded["environment"]["cores"])
 
 
 def run_case(operator, profile="small"):
@@ -52,9 +83,7 @@ def run_case(operator, profile="small"):
     if (result["status"] != "PASS" or result["id"] != key or result["profile"] != selected
             or not result["checked"] or not report.with_suffix(".asc").is_file()):
         raise RuntimeError(f"Incomplete run: {report}")
-    for field in ("parameters", "inputs", "indirect", "checked"):
-        if result[field] != info[field]:
-            raise RuntimeError(f"Recorded {field} changed. Inspect {report}")
+    check_case(info, result, report)
     return report
 
 

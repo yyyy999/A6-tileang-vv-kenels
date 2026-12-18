@@ -2,6 +2,7 @@
 
 import argparse
 import ast
+from dataclasses import asdict
 import hashlib
 import importlib
 import json
@@ -11,15 +12,10 @@ from pathlib import Path
 import sys
 import traceback
 
+from aiv_hardware import device_family, limits_for, vector_cores
+
 ROOT = Path(__file__).resolve().parent
 os.environ.setdefault("TILELANG_DEFAULT_TARGET", "ascend")
-
-
-def device_family(name):
-    match = re.search(r"Ascend\s*(950|960)(?!\d)", name, re.IGNORECASE)
-    if not match:
-        raise RuntimeError(f"Expected Ascend950 or Ascend960, got {name}")
-    return {"950": "A5", "960": "A6"}[match[1]]
 
 
 def inventory():
@@ -70,7 +66,7 @@ def check_vf(key, profile, vf, source):
         raise ValueError(f"Missing AIV copies for {key}")
 
 
-def execute(key, entry, folder, profile):
+def execute(key, entry, folder, profile, limits):
     import small
     import torch
     import checks
@@ -121,13 +117,18 @@ def execute(key, entry, folder, profile):
     def snapshot():
         return {k: v.cpu() for k, v in args.items() if torch.is_tensor(v)}
 
+    def capture_source():
+        source = kernel.get_kernel_source() if kernel is not None else fn.get_kernel_source(*tensors, *config, **extra)
+        (folder / (key + ".asc")).write_bytes(source.encode())
+        limits.check_source(key, source)
+        return source
+
+    source = capture_source() if limits.check_before_launch else None
     before = snapshot()
     output = call()
     torch.npu.synchronize()
-    source = (
-        kernel.get_kernel_source() if kernel is not None else fn.get_kernel_source(*tensors, *config, **extra)
-    )
-    (folder / (key + ".asc")).write_bytes(source.encode())
+    if source is None:
+        source = capture_source()
     kinds = re.findall(r"__global__\s+__(\w+)__", source)
     if not kinds or set(kinds) != {"vector"}:
         raise ValueError(f"Unexpected kernel types: {kinds}")
@@ -179,10 +180,11 @@ def main():
 
     torch.npu.set_device(0)
     device = torch.npu.get_device_properties(0)
-    device_family(device.name)
+    limits = limits_for(device)
     env = dict(
         device=device.name,
-        cores=device.vector_core_num,
+        cores=vector_cores(device),
+        limits=asdict(limits),
         torch=torch.__version__,
         torch_npu=torch_npu.__version__,
         tilelang=tilelang.__version__,
@@ -201,6 +203,7 @@ def main():
             "checks.py",
             "mhc.py",
             "run.py",
+            "aiv_hardware.py",
             "kernels/tk/__init__.py",
         )
     }
@@ -210,7 +213,7 @@ def main():
         e = entries[key]
         report = dict(id=key, name=e["name"], source=e["sha256"], environment=env)
         try:
-            report.update(execute(key, e, opts.out, opts.profile))
+            report.update(execute(key, e, opts.out, opts.profile, limits))
         except Exception as exc:
             traceback.print_exc()
             report.update(status="FAIL", error=str(exc)[:2000])

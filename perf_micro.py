@@ -2,6 +2,7 @@
 
 import argparse
 import ast
+from dataclasses import asdict
 import hashlib
 import importlib
 import json
@@ -192,7 +193,7 @@ def digest(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def execute(key, entry, out, mode, samples):
+def execute(key, entry, out, mode, samples, limits):
     import torch
     import cases
 
@@ -237,6 +238,13 @@ def execute(key, entry, out, mode, samples):
         after = {k: v.cpu() for k, v in args.items() if torch.is_tensor(v)}
         return verify(key, before, after)
 
+    def capture_source():
+        source = fn.get_kernel_source(*tensors, *config, **extra) if eager else kernel.get_kernel_source()
+        (out / f"{key}.asc").write_bytes(source.encode())
+        limits.check_source(key, source)
+        return source
+
+    source = capture_source() if limits.check_before_launch else None
     torch.npu.synchronize()
     if mode == "range":
         # CANN MSTX host ranges leave the generated device code unchanged.
@@ -250,13 +258,13 @@ def execute(key, entry, out, mode, samples):
     else:
         _result = launch()
     checked = validate()
-    source = fn.get_kernel_source(*tensors, *config, **extra) if eager else kernel.get_kernel_source()
+    if source is None:
+        source = capture_source()
     kinds = re.findall(r"__global__\s+__(\w+)__", source)
     names = re.findall(r"__global__\s+__vector__\s+void\s+(\w+)", source)
     if len(names) != (2 if key == "D00" else 1) or set(kinds) != {"vector"}:
         raise ValueError(f"unexpected kernels {names} {kinds}")
     run.check_vf(key, "perf_micro", [x for x in ("simd", "simt") if "__" + x + "_vf__" in source], source)
-    (out / f"{key}.asc").write_bytes(source.encode())
     row = dict(
         parameters=named,
         inputs=shapes,
@@ -309,13 +317,15 @@ def main():
     torch.npu.set_device(0)
     device = torch.npu.get_device_properties(0)
     family = run.device_family(device.name)
+    limits = run.limits_for(device)
     if opt.mode != "check" and (family != "A5" or device.vector_core_num != 56):
         raise RuntimeError(
             f"A5 Event/PMU capture requires Ascend 950 / 56 AIV, got {device}. Use --mode check for simulation."
         )
     env = dict(
         device=device.name,
-        cores=device.vector_core_num,
+        cores=run.vector_cores(device),
+        limits=asdict(limits),
         torch=torch.__version__,
         torch_npu=torch_npu.__version__,
         tilelang=tilelang.__version__,
@@ -323,6 +333,7 @@ def main():
     opt.out.mkdir(parents=True, exist_ok=False)
     files = [
         "perf_micro.py",
+        "aiv_hardware.py",
         "cases.py",
         "checks.py",
         "inputs.py",
@@ -340,7 +351,7 @@ def main():
             id=key, name=e["name"], source=e["sha256"], environment=env, profile="perf_micro", mode=opt.mode
         )
         try:
-            row.update(execute(key, e, opt.out, opt.mode, opt.samples))
+            row.update(execute(key, e, opt.out, opt.mode, opt.samples, limits))
             row.update(status="PASS")
         except Exception as exc:
             import traceback

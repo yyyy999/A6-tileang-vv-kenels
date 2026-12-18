@@ -39,6 +39,22 @@ python perf_micro.py T42 --mode check --out runs/a6-t42-perf
 
 两个命令都要使用新的输出目录。仿真使用 `--mode check` 跑一次并校验输出。Event 和 msprof 采集仍用于 56 个 AIV 的 A5 基线。若已在 `runs/a6-small` 跑完全部 99 个 small 用例，可用 `python audit.py --profile small runs/a6-small` 核对整批结果，不要混用不同代设备的记录。
 
+### 核数和 UB 预算
+
+默认直接读取当前设备的 `vector_core_num`。缺失或为零会报错。原有的显式 `set_num_sms(n)` 仍表示使用 `2 × n` 个 AIV，不能超出设备报告值。`example.py --show` 展示 A5 归档。实际执行时，`example.py` 按本次核数核对 `num_vec_cores`，并只重算 D00、T01、T06、T12、T25、T26、T36 中指定辅助张量的首维。其余维度、类型、步长、间接张量和检查项仍须一致。
+
+[aiv_hardware.py](aiv_hardware.py) 集中管理算子侧预算和布局要求。下列环境变量只作用于 Ascend960。默认值沿用原算子配置，未推断 A6 硬件规格。只在确认目标规格后设置，改动后用新进程和独立的编译缓存复测。每项结果的 `environment.limits` 记录本次配置。
+
+| 变量 | 默认值 | 用途 |
+|---|---:|---|
+| `A6_UB_KIB` | 248 | 每个 AIV 可供算子使用的 UB 预算，单位 KiB，尚未扣除 SIMT 预留 |
+| `A6_SIMT_RESERVED_KIB` | 32 | `use_simt=True` 时额外扣除的 KiB，可为零，必须小于 UB 预算 |
+| `A6_SIMD_BYTES` | 256 | 核对原始 SIMD 向量布局，每个向量可容纳 64 个 FP32 或 128 个 BF16 |
+| `A6_WARP_SIZE` | 32 | 核对 T30、T44 的 SIMT warp 归约路径 |
+| `A6_MAX_SIMT_THREADS` | 未设置 | 设置后逐个核对生成代码中 SIMT VF 的 `__launch_bounds__` |
+
+UB 预算只影响调用 `get_max_ub_per_vector_core()` 的分块逻辑。以 [D17](kernels/di/asc/gather.py#L34) 的 small 为例，128 字节行先对齐到 256 字节，加上 4 字节索引。分块行数为 `(248 * 1024) // (2 * 260) = 488`，流水级数为 2。D43、D44 共用的 240 KiB 搬运策略上限及 D04 的局部分块阈值保留原实现。调整预算不会改变编译器容量校验。SIMD 和 SIMT 限制只用于检查兼容性，不会重写指令布局或缩减线程数。
+
 ### 在 A5 上跑一个算子
 
 先加载 CANN 环境，使用装好匹配版本 PyTorch、torch_npu 和支持 Ascend 的 TileLang 的 Python 环境。程序使用进程可见的逻辑设备 0。下面的命令会检查环境，然后执行 D12。

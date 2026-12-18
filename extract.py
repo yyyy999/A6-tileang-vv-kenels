@@ -55,6 +55,19 @@ def extract(key, repo):
         dest = Path("kernels", key, rel)
         dest.parent.mkdir(parents=True, exist_ok=True)
         if key == "tk" and rel == "config.py":
+            source = source.replace("import functools\n", "import functools\nimport aiv_hardware\n", 1)
+            source = source.replace("    return get_num_sms() * 2", """    if is_ascend():
+        device = torch.npu.get_device_properties(torch.npu.current_device())
+        return aiv_hardware.vector_cores(device, _num_sms)
+    return get_num_sms() * 2""")
+            source = source.replace(
+                "@functools.lru_cache(maxsize=None)\ndef get_max_ub_per_vector_core",
+                "def get_max_ub_per_vector_core",
+            ).replace(
+                "    return 216 * 1024 if use_simt else 248 * 1024",
+                "    device = torch.npu.get_device_properties(torch.npu.current_device())\n"
+                "    return aiv_hardware.limits_for(device).ub_bytes(use_simt)",
+            )
             probe = "    return os.path.exists('/dev/davinci_manager')"
             if source.count(probe) != 1:
                 raise ValueError("Unexpected TileKernels device probe")
@@ -98,6 +111,9 @@ if __name__ == "__main__":
     parser.add_argument("deepinfer")
     parser.add_argument("tilekernels")
     args = parser.parse_args()
+    adapter = Path(__file__).with_name("aiv_hardware.py")
+    if adapter.resolve() != Path("aiv_hardware.py").resolve():
+        Path("aiv_hardware.py").write_bytes(adapter.read_bytes())
     files = [*extract("di", args.deepinfer), *extract("tk", args.tilekernels)]
     Path("kernels/tk/__init__.py").write_bytes(
         b"from .config import get_max_ub_per_vector_core, get_num_vec_cores\n"

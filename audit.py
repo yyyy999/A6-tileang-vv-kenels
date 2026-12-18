@@ -23,8 +23,6 @@ def verify_driver(path, *, perf=False):
         "kernels/tk/__init__.py",
         "manifest.json",
     }
-    if set(driver) != expected:
-        raise ValueError("Incomplete driver manifest")
     archive = ROOT / "evidence"
     if perf:
         folders = [archive / "perf_micro" / "event"]
@@ -33,15 +31,20 @@ def verify_driver(path, *, perf=False):
         folders = [archive / name for name in ("a5", "small", "branch")]
         pinned = "22a30026d8908a1e26251a5e5fe33fb136b214998cb1f2d6e3947b08c7b4f048"
     archived = path.resolve().parent in folders
+    if not archived:
+        expected.add("aiv_hardware.py")
+    if set(driver) != expected:
+        raise ValueError("Incomplete driver manifest")
     if archived:
         if hashlib.sha256(raw).hexdigest() != pinned:
             raise ValueError(f"Archived A5 driver manifest changed: {path}")
         # The archived manifests predate simulator support. Verify the reviewed
         # replacements too, without rewriting any recorded A5 hashes on disk.
-        driver["run.py"] = "76261c0ea55cec14587848a89bb5c79e99afd5b8549de706abdda76d0983d629"
-        driver["manifest.json"] = "d0383384f98c57c068e0e2d4b4e471979f9489d970261cdbf5169860c24dd9f5"
+        driver["run.py"] = "05b7919a107f54fa6614f60919785f6740c71329c1ce59c7b0223452d9e04b61"
+        driver["manifest.json"] = "118f36b20bbd0c48d862ff2c6b679d8f37d6607dbe6f09951cb4ab108a41d347"
+        driver["aiv_hardware.py"] = "bb87a78399eda74ea9ba9d0efe54b8ed9582b8dfa41b08f8a32d2b7dec5ad19a"
         if perf:
-            driver["perf_micro.py"] = "efc9312bf0251367fee807fbc778d020aa7ff6e66ea1cbe25bc74c779e3afc0f"
+            driver["perf_micro.py"] = "e7e6803aa64b1ceb1021ae1b1ca383b0a5b64fc3114c177d23c074e76d025197"
     for name, digest in driver.items():
         if hashlib.sha256((ROOT / name).read_bytes()).hexdigest() != digest:
             raise ValueError("Driver changed: " + name)

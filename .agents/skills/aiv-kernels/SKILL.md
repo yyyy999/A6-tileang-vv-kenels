@@ -17,6 +17,7 @@ description: 在 yyyy999/A6-tileang-vv-kenels 中定位独立 AIV 算子，查�
 ## 执行与核对
 
 * 离线核验已有完整归档，按需执行 `python audit.py --profile small`、`python audit.py --profile branch`、`python audit.py --profile base`。这些命令不会启动设备。
+* 核数取当前设备的 `vector_core_num`。查阅 [核数和 UB 预算](../../../README.md#核数和-ub-预算)，仅按已确认的 A6 规格覆盖预算。对比时保留 `environment.cores` 和 `environment.limits`。禁止把 A5 的 56 核填入 A6 报告或手工改写辅助张量。
 * 先确认 CANN、torch_npu、Ascend 版 TileLang 和进程可见的逻辑设备 0。使用 `export TILELANG_DEFAULT_TARGET=ascend`。功能驱动接受 Ascend 950 和 960。A6 仿真先确认编译目标匹配，无设备节点时核对 `torch.npu.is_available()`。仿真性能用例使用 `python perf_micro.py T42 --mode check --out runs/a6-t42`，不要启动 A5 Event 或 PMU 采集。
 * 单项执行 `python example.py D12 --profile small`。读取终端最后打印的本次 JSON，核对同目录的 ASC。重跑会自动新建目录。失败时保留首个错误、实际命令和目录。启动前失败可能没有 JSON。
 * 批量执行 `python run.py D12 D13 --profile small --out runs/pair-01`。每次指定未用过的目录。不传 ID 会执行该模式全部入口。仅整套完成后用 `python audit.py --profile small runs/small-01` 核验对应整套目录。分批方案见 [PLAN.md](../../../PLAN.md)。
