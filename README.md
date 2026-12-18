@@ -1,6 +1,6 @@
 # DeepInfer 和 TileKernels 的独立 AIV 算子
 
-这里收录 99 个可独立运行的 TileLang JIT 入口。运行时不需要安装 DeepInfer、TileKernels 或下载模型。当前驱动面向 **A5 真机（Ascend 950）**，可用于准备后续 A6 仿真输入。仓库里没有 A6 仿真器或 A6 运行结果。
+这里收录 99 个可独立运行的 TileLang JIT 入口。运行时不需要安装 DeepInfer、TileKernels 或下载模型。功能驱动接受 **A5（Ascend 950）和 A6（Ascend 960）**。仓库中的实测记录来自 A5，A6 仿真器、目标编译器和运行环境需另行准备。
 
 **[下载 Excel 算子清单](https://github.com/yyyy999/A6-tileang-vv-kenels/raw/main/outputs/vv1217/AIV.xlsx)**　[在线浏览 shape 和源码](SHAPES.md)　[Agent 使用指南](.agents/skills/aiv-kernels/SKILL.md)
 
@@ -26,6 +26,18 @@ python audit.py --profile small
 ```
 
 以 D12 为例，`parameters` 中的 num_layers、num_experts、num_steps、num_physical、capacity 都是 1。主张量为 `vectors=(1, 1, 1)` 和 `occupancy=(1, 1)`。完整输入见 [D12.json](evidence/small/D12.json)。张量按 `[dtype, shape, stride]` 记录，stride 以元素为单位。mHC 的数字键是从 0 开始的位置参数，`indirect` 记录指针指向的张量。
+
+### 在 A6 仿真环境中运行
+
+先加载 A6 仿真环境，确认 TileLang 的编译目标与仿真器匹配，并且 `torch.npu.get_device_properties(0).name` 返回 Ascend960 系列名称。没有 `/dev/davinci_manager` 时，TileKernels 通过 `torch.npu.is_available()` 识别 NPU。
+
+```bash
+export TILELANG_DEFAULT_TARGET=ascend
+python run.py D12 --profile small --out runs/a6-d12
+python perf_micro.py T42 --mode check --out runs/a6-t42-perf
+```
+
+两个命令都要使用新的输出目录。仿真使用 `--mode check` 跑一次并校验输出。Event 和 msprof 采集仍用于 56 个 AIV 的 A5 基线。若已在 `runs/a6-small` 跑完全部 99 个 small 用例，可用 `python audit.py --profile small runs/a6-small` 核对整批结果，不要混用不同代设备的记录。
 
 ### 在 A5 上跑一个算子
 
@@ -120,6 +132,8 @@ python audit.py --profile base runs/base-01
 4. [audit.py](audit.py) 按模式检查记录、驱动脚本哈希、生成代码哈希和核类型。`python audit.py --table` 可从仓库内的 A5 证据重新生成表格。`python catalog.py` 核验仓库中三套记录并重新生成形状表、开关表、条件表和 JSON。更新算子、参数或检查代码后，应重跑并保存新证据。
 
 [manifest.json](manifest.json) 保存源码版本、哈希和行号。[coverage.tsv](coverage.tsv) 保存选型依据与补测重点。[catalog.py](catalog.py) 生成表格时读取两者以及归档记录。仅查询时无需重建。
+
+重建时 `extract.py` 会为 TileKernels 的 `config.py` 保留仿真环境探测逻辑。历史 A5 归档保留采集时的驱动哈希，`audit.py` 单独核对原始清单和适配后的驱动。新运行目录始终按当前文件逐一校验。
 
 ## 实测环境
 

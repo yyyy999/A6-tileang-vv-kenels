@@ -1,4 +1,4 @@
-"""Inspect a recorded case offline or run it through the unchanged A5 driver."""
+"""Inspect a recorded case offline or run it on Ascend 950 or 960."""
 
 import argparse
 import json

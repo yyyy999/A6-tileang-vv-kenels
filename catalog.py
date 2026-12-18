@@ -186,7 +186,7 @@ def generate():
         "## 先验证编译，再补数据分支", "",
         "下面按入口和 A5 生成的 ASC 文件 SHA-256 分组，每组优先选择 small，再选 branch，最后选 base。仅用于安排优先级。切换到 A6 或换编译器后应重新比较生成代码。相同源码仍可能有不同的动态循环、尾块和精度行为。",
         "",
-        "在 A5 上用以下命令分组复测。脚本要求 Ascend950，不能直接当成 A6 运行器。", ""]
+        "以下分组来自 A5。脚本也接受 Ascend960，在已配置的 A6 仿真环境中请使用独立输出目录。", ""]
     for p, ids in plans.items():
         plan.extend([f"### {p} · {len(ids)} 项", "", "需求清单见 [shape 表](SHAPES.md)。", "",
                      "```bash", f"python run.py --profile {p} " + " ".join(ids) + f" --out runs/priority-{p}", "```", ""])

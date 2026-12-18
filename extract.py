@@ -54,6 +54,15 @@ def extract(key, repo):
             continue
         dest = Path("kernels", key, rel)
         dest.parent.mkdir(parents=True, exist_ok=True)
+        if key == "tk" and rel == "config.py":
+            probe = "    return os.path.exists('/dev/davinci_manager')"
+            if source.count(probe) != 1:
+                raise ValueError("Unexpected TileKernels device probe")
+            source = source.replace(probe, """    # Simulators may expose torch.npu without a physical device node.
+    if os.path.exists('/dev/davinci_manager'):
+        return True
+    npu = getattr(torch, 'npu', None)
+    return npu is not None and npu.is_available()""")
         if rel == "cache_common.py":
             source = source.split("_BYTE_KV_CACHE_FORMATS:")[0]
             source = "".join(

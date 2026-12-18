@@ -1,6 +1,6 @@
 ---
 name: aiv-kernels
-description: 在 yyyy999/A6-tileang-vv-kenels 中定位 DeepInfer 和 TileKernels 的独立 AIV 算子，查询已测最小输入、开关和原始实现，在 Ascend 950 上复测或离线审计 A5 记录。适用于复现指定入口、核对分支及准备后续仿真输入。
+description: 在 yyyy999/A6-tileang-vv-kenels 中定位独立 AIV 算子，查询已测最小输入、开关和原始实现，在 Ascend 950 上复测、在已配置的 Ascend 960 仿真环境中运行或离线审计 A5 记录。
 ---
 
 # AIV 算子复现
@@ -17,7 +17,7 @@ description: 在 yyyy999/A6-tileang-vv-kenels 中定位 DeepInfer 和 TileKernel
 ## 执行与核对
 
 * 离线核验已有完整归档，按需执行 `python audit.py --profile small`、`python audit.py --profile branch`、`python audit.py --profile base`。这些命令不会启动设备。
-* 上板先确认 CANN、torch_npu、Ascend 版 TileLang 和进程可见的逻辑设备 0。使用 `export TILELANG_DEFAULT_TARGET=ascend`。当前驱动检查 Ascend 950。遇到其他设备或缺少仿真工具时，报告环境和能做的离线检查，不删除设备判断。
+* 先确认 CANN、torch_npu、Ascend 版 TileLang 和进程可见的逻辑设备 0。使用 `export TILELANG_DEFAULT_TARGET=ascend`。功能驱动接受 Ascend 950 和 960。A6 仿真先确认编译目标匹配，无设备节点时核对 `torch.npu.is_available()`。仿真性能用例使用 `python perf_micro.py T42 --mode check --out runs/a6-t42`，不要启动 A5 Event 或 PMU 采集。
 * 单项执行 `python example.py D12 --profile small`。读取终端最后打印的本次 JSON，核对同目录的 ASC。重跑会自动新建目录。失败时保留首个错误、实际命令和目录。启动前失败可能没有 JSON。
 * 批量执行 `python run.py D12 D13 --profile small --out runs/pair-01`。每次指定未用过的目录。不传 ID 会执行该模式全部入口。仅整套完成后用 `python audit.py --profile small runs/small-01` 核验对应整套目录。分批方案见 [PLAN.md](../../../PLAN.md)。
 * 保持 JIT、编译选项、种子、核数和校验阈值。未被要求修改算子时，不用替代实现、CPU 回退、删检查或跳过失败项来取得通过。新实验独立保存，避免覆盖 `evidence/`。重建清单会写文件，单纯查询不用执行 catalog.py 或 extract.py。

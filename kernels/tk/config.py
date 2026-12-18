@@ -24,7 +24,11 @@ _clamp_min_values = _DEFAULT_CLAMP_MIN_VALUES.copy()
 
 @functools.lru_cache(maxsize=1)
 def is_ascend() -> bool:
-    return os.path.exists('/dev/davinci_manager')
+    # Simulators may expose torch.npu without a physical device node.
+    if os.path.exists('/dev/davinci_manager'):
+        return True
+    npu = getattr(torch, 'npu', None)
+    return npu is not None and npu.is_available()
 
 
 @functools.lru_cache(maxsize=1)

@@ -9,6 +9,7 @@ import subprocess
 import sys
 from pathlib import Path
 
+from audit import verify_driver
 from perf_micro import CASES, digest, run
 
 
@@ -62,9 +63,7 @@ def audit(root, ids, repeats):
     spec = json.loads((run.ROOT / "perf_micro_inputs.json").read_text())
     event = root / "event"
     driver = (event / "driver.json").read_bytes()
-    for name, sha in json.loads(driver).items():
-        if digest((run.ROOT / name).read_bytes()) != sha:
-            raise ValueError(f"driver changed: {name}")
+    verify_driver(event / "driver.json", perf=True)
     symbols = {}
     cases = {}
     for key in ids:

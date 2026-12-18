@@ -15,6 +15,13 @@ ROOT = Path(__file__).resolve().parent
 os.environ.setdefault("TILELANG_DEFAULT_TARGET", "ascend")
 
 
+def device_family(name):
+    match = re.search(r"Ascend\s*(950|960)(?!\d)", name, re.IGNORECASE)
+    if not match:
+        raise RuntimeError(f"Expected Ascend950 or Ascend960, got {name}")
+    return {"950": "A5", "960": "A6"}[match[1]]
+
+
 def inventory():
     entries = {}
     for f in json.loads((ROOT / "manifest.json").read_text()):
@@ -172,8 +179,7 @@ def main():
 
     torch.npu.set_device(0)
     device = torch.npu.get_device_properties(0)
-    if "950" not in device.name:
-        raise RuntimeError("Expected Ascend950, got " + device.name)
+    device_family(device.name)
     env = dict(
         device=device.name,
         cores=device.vector_core_num,

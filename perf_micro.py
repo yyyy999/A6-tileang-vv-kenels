@@ -308,8 +308,11 @@ def main():
 
     torch.npu.set_device(0)
     device = torch.npu.get_device_properties(0)
-    if "950" not in device.name or device.vector_core_num != 56:
-        raise RuntimeError(f"This A5 baseline requires Ascend 950 / 56 AIV, got {device}")
+    family = run.device_family(device.name)
+    if opt.mode != "check" and (family != "A5" or device.vector_core_num != 56):
+        raise RuntimeError(
+            f"A5 Event/PMU capture requires Ascend 950 / 56 AIV, got {device}. Use --mode check for simulation."
+        )
     env = dict(
         device=device.name,
         cores=device.vector_core_num,
