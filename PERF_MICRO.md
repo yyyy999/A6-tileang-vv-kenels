@@ -4,27 +4,31 @@
 
 ## A5 实测结果 · 2026-12-17
 
-**14 个入口通过原有及新增的用例校验，共 15 个设备任务。** D00 的准备和归约分别报告。本次保留两个空闲窗口的测量作为初步对照。每列周期是该轮任务所有 block 中最大的硬件 `aiv_total_cycles`。表中耗时为两次 Task Duration 的中位数。只有两次采样，建议对照两列原值和相同 block 的工作量，避免用细小差异判断回归。
+**14 个入口通过校验，共 15 个设备任务。** 每轮 cycles 取该任务所有 block 中最大的硬件计数器值 `aiv_total_cycles`。只有两轮有效采样，适合作为初步对照。
+
+- **Task Duration（µs）** 衡量单个设备任务，包含设备调度、执行和完成响应。粗体为第 1、3 轮的中位数，下一行按轮次列出两次实测值，点击各自的数值可查看 `msprof op` 的原始 `OpBasicInfo` CSV。中位数用未舍入的原值计算。
+- **Event（µs/次）** 衡量连续调用时平均每次花费的时间。点击数值可查看 JSON 中的 `event_median_us`。预热 5 次后，用 `torch.npu.Event` 计时 9 组，每组连续调用 20 次。`event_us` 保存每组总耗时除以 20 的结果，表中取这 9 个值的中位数。
+- 两项时间来自独立采集。Event 可能包含设备等待主机下发的空隙，两列相减无法直接得到主机开销。**D00** 的一次调用包含准备和归约两个任务，Event 只列一次，覆盖两个阶段。
 
 [逐 block 周期](evidence/perf_micro/blocks.csv) · [每轮任务及原始文件路径](evidence/perf_micro/samples.csv) · [汇总与流水占比](evidence/perf_micro/summary.csv) · [采样选择](evidence/perf_micro/selection.json)
 
-| 入口 | 主输入 | 第 1 轮 cycles | 第 3 轮 cycles | Task µs | 最慢 block（1 / 3） |
-|---|---|---:|---:|---:|---:|
-| [D15](evidence/perf_micro/event/D15.json) | 1 × 16384 | 56,316 | 57,813 | 35.178 | 0 / 0 |
-| [D29](evidence/perf_micro/event/D29.json) | Q=K=[512,512]，保留 [256,256] | 24,343 | 23,641 | 15.134 | 0 / 0 |
-| [D37](evidence/perf_micro/event/D37.json) | 2 × 4096 | 17,971 | 17,405 | 11.312 | 1 / 1 |
-| [D45](evidence/perf_micro/event/D45.json) | 64 × 512，缓存 2 × 64 × 528 | 9,147 | 9,978 | 6.392 | 1 / 1 |
-| [T01](evidence/perf_micro/event/T01.json) | 57 × 4 × 256 | 9,253 | 9,014 | 6.128 | 0 / 0 |
-| [T22](evidence/perf_micro/event/T22.json) | 16 × 4 × 512 | 8,274 | 7,278 | 5.306 | 0 / 0 |
-| [T37](evidence/perf_micro/event/T37.json) | 1 × 16 × 1024 | 6,111 | 7,755 | 4.798 | 0 / 0 |
-| [T30](evidence/perf_micro/event/T30.json) | 112 × 128，K=4 | 6,423 | 7,259 | 4.829 | 46 / 47 |
-| [D00 归约](evidence/perf_micro/event/D00.json) | 65 × 512，块长 16 | 6,043 | 5,188 | 4.032 | 4 / 38 |
-| [D00 准备](evidence/perf_micro/event/D00.json) | 65 × 512，块长 16 | 4,769 | 5,491 | 3.855 | 1 / 1 |
-| [T42](evidence/perf_micro/event/T42.json) | 32 × 512 | 4,702 | 4,945 | 3.514 | 0 / 0 |
-| [D16](evidence/perf_micro/event/D16.json) | 4 × 128，1 头 | 4,336 | 4,424 | 3.280 | 1 / 42 |
-| [T27](evidence/perf_micro/event/T27.json) | 4 × 4 × 4 | 3,328 | 3,665 | 2.708 | 0 / 0 |
-| [D43](evidence/perf_micro/event/D43.json) | 缓存 2 × 64 × 1024，输出 2 × 32 × 1024 | 3,146 | 3,159 | 2.596 | 55 / 31 |
-| [T00](evidence/perf_micro/event/T00.json) | 4 × 512 | 2,463 | 2,851 | 2.192 | 4 / 7 |
+| 入口 | 主输入 | 第 1 轮 cycles | 第 3 轮 cycles | Task Duration (µs)<br>中位数及第 1 / 3 轮 | Event (µs/次)<br>中位数 | 最慢 block（1 / 3） |
+|---|---|---:|---:|---:|---:|---:|
+| D15 | 1 × 16384 | 56,316 | 57,813 | **35.178**<br>[34.711](evidence/perf_micro/pmu1/OPPROF_20261217195713_KMUXRWJGMVVNGHNT/device4/_fused_sample_kernel/0/OpBasicInfo_20261217195751251.csv) / [35.645](evidence/perf_micro/pmu3/OPPROF_20261217200515_HCBNJBFRDABQRALS/device4/_fused_sample_kernel/0/OpBasicInfo_20261217200542197.csv) | [33.809](evidence/perf_micro/event/D15.json) | 0 / 0 |
+| D29 | Q=K=[512,512]，保留 [256,256] | 24,343 | 23,641 | **15.134**<br>[15.341](evidence/perf_micro/pmu1/OPPROF_20261217195713_KMUXRWJGMVVNGHNT/device4/_yoco_cp_boundary_fused_kernel/0/OpBasicInfo_20261217195751316.csv) / [14.927](evidence/perf_micro/pmu3/OPPROF_20261217200515_HCBNJBFRDABQRALS/device4/_yoco_cp_boundary_fused_kernel/0/OpBasicInfo_20261217200542263.csv) | [14.005](evidence/perf_micro/event/D29.json) | 0 / 0 |
+| D37 | 2 × 4096 | 17,971 | 17,405 | **11.312**<br>[11.475](evidence/perf_micro/pmu1/OPPROF_20261217195713_KMUXRWJGMVVNGHNT/device4/_rejection_sampling_kernel/0/OpBasicInfo_20261217195751267.csv) / [11.149](evidence/perf_micro/pmu3/OPPROF_20261217200515_HCBNJBFRDABQRALS/device4/_rejection_sampling_kernel/0/OpBasicInfo_20261217200542213.csv) | [10.711](evidence/perf_micro/event/D37.json) | 1 / 1 |
+| D45 | 64 × 512，缓存 2 × 64 × 528 | 9,147 | 9,978 | **6.392**<br>[6.133](evidence/perf_micro/pmu1/OPPROF_20261217195713_KMUXRWJGMVVNGHNT/device4/_store_kv_cache_kernel/0/OpBasicInfo_20261217195751300.csv) / [6.652](evidence/perf_micro/pmu3/OPPROF_20261217200515_HCBNJBFRDABQRALS/device4/_store_kv_cache_kernel/0/OpBasicInfo_20261217200542246.csv) | [9.363](evidence/perf_micro/event/D45.json) | 1 / 1 |
+| T01 | 57 × 4 × 256 | 9,253 | 9,014 | **6.128**<br>[6.196](evidence/perf_micro/pmu1/OPPROF_20261217195713_KMUXRWJGMVVNGHNT/device4/engram_gate_bwd_kernel_asc_kernel/0/OpBasicInfo_20261217195751348.csv) / [6.061](evidence/perf_micro/pmu3/OPPROF_20261217200515_HCBNJBFRDABQRALS/device4/engram_gate_bwd_kernel_asc_kernel/0/OpBasicInfo_20261217200542296.csv) | [12.908](evidence/perf_micro/event/T01.json) | 0 / 0 |
+| T22 | 16 × 4 × 512 | 8,274 | 7,278 | **5.306**<br>[5.605](evidence/perf_micro/pmu1/OPPROF_20261217195713_KMUXRWJGMVVNGHNT/device4/mhc_pre_big_fuse_fwd_asc_kernel/0/OpBasicInfo_20261217195751364.csv) / [5.008](evidence/perf_micro/pmu3/OPPROF_20261217200515_HCBNJBFRDABQRALS/device4/mhc_pre_big_fuse_fwd_asc_kernel/0/OpBasicInfo_20261217200542313.csv) | [13.672](evidence/perf_micro/event/T22.json) | 0 / 0 |
+| T37 | 1 × 16 × 1024 | 6,111 | 7,755 | **4.798**<br>[4.295](evidence/perf_micro/pmu1/OPPROF_20261217195713_KMUXRWJGMVVNGHNT/device4/norm_forward_kernel_kernel/0/OpBasicInfo_20261217195751413.csv) / [5.301](evidence/perf_micro/pmu3/OPPROF_20261217200515_HCBNJBFRDABQRALS/device4/norm_forward_kernel_kernel/0/OpBasicInfo_20261217200542363.csv) | [11.067](evidence/perf_micro/event/T37.json) | 0 / 0 |
+| T30 | 112 × 128，K=4 | 6,423 | 7,259 | **4.829**<br>[4.579](evidence/perf_micro/pmu1/OPPROF_20261217195713_KMUXRWJGMVVNGHNT/device4/moe_topk_gate_forward_kernel_asc_kernel/0/OpBasicInfo_20261217195751397.csv) / [5.080](evidence/perf_micro/pmu3/OPPROF_20261217200515_HCBNJBFRDABQRALS/device4/moe_topk_gate_forward_kernel_asc_kernel/0/OpBasicInfo_20261217200542346.csv) | [13.507](evidence/perf_micro/event/T30.json) | 46 / 47 |
+| D00 归约 | 65 × 512，块长 16 | 6,043 | 5,188 | **4.032**<br>[4.253](evidence/perf_micro/pmu1/OPPROF_20261217195713_KMUXRWJGMVVNGHNT/device4/_candidate_block_max_kernel_1/0/OpBasicInfo_20261217195751217.csv) / [3.812](evidence/perf_micro/pmu3/OPPROF_20261217200515_HCBNJBFRDABQRALS/device4/_candidate_block_max_kernel_1/0/OpBasicInfo_20261217200542163.csv) | [32.567](evidence/perf_micro/event/D00.json)<br>两阶段合计 | 4 / 38 |
+| D00 准备 | 65 × 512，块长 16 | 4,769 | 5,491 | **3.855**<br>[3.628](evidence/perf_micro/pmu1/OPPROF_20261217195713_KMUXRWJGMVVNGHNT/device4/_candidate_block_max_kernel/0/OpBasicInfo_20261217195751208.csv) / [4.082](evidence/perf_micro/pmu3/OPPROF_20261217200515_HCBNJBFRDABQRALS/device4/_candidate_block_max_kernel/0/OpBasicInfo_20261217200542152.csv) | 同上 | 1 / 1 |
+| T42 | 32 × 512 | 4,702 | 4,945 | **3.514**<br>[3.433](evidence/perf_micro/pmu1/OPPROF_20261217195713_KMUXRWJGMVVNGHNT/device4/per_token_cast_kernel_kernel/0/OpBasicInfo_20261217195751429.csv) / [3.596](evidence/perf_micro/pmu3/OPPROF_20261217200515_HCBNJBFRDABQRALS/device4/per_token_cast_kernel_kernel/0/OpBasicInfo_20261217200542380.csv) | [9.584](evidence/perf_micro/event/T42.json) | 0 / 0 |
+| D16 | 4 × 128，1 头 | 4,336 | 4,424 | **3.280**<br>[3.211](evidence/perf_micro/pmu1/OPPROF_20261217195713_KMUXRWJGMVVNGHNT/device4/_fused_norm_rope_cast_store_kvcache_kernel/0/OpBasicInfo_20261217195751235.csv) / [3.350](evidence/perf_micro/pmu3/OPPROF_20261217200515_HCBNJBFRDABQRALS/device4/_fused_norm_rope_cast_store_kvcache_kernel/0/OpBasicInfo_20261217200542180.csv) | [11.546](evidence/perf_micro/event/D16.json) | 1 / 42 |
+| T27 | 4 × 4 × 4 | 3,328 | 3,665 | **2.708**<br>[2.600](evidence/perf_micro/pmu1/OPPROF_20261217195713_KMUXRWJGMVVNGHNT/device4/mhc_sinkhorn_fwd_asc_kernel/0/OpBasicInfo_20261217195751381.csv) / [2.817](evidence/perf_micro/pmu3/OPPROF_20261217200515_HCBNJBFRDABQRALS/device4/mhc_sinkhorn_fwd_asc_kernel/0/OpBasicInfo_20261217200542330.csv) | [10.934](evidence/perf_micro/event/T27.json) | 0 / 0 |
+| D43 | 缓存 2 × 64 × 1024，输出 2 × 32 × 1024 | 3,146 | 3,159 | **2.596**<br>[2.604](evidence/perf_micro/pmu1/OPPROF_20261217195713_KMUXRWJGMVVNGHNT/device4/_state_cache_copy_kernel/0/OpBasicInfo_20261217195751283.csv) / [2.589](evidence/perf_micro/pmu3/OPPROF_20261217200515_HCBNJBFRDABQRALS/device4/_state_cache_copy_kernel/0/OpBasicInfo_20261217200542230.csv) | [9.115](evidence/perf_micro/event/D43.json) | 55 / 31 |
+| T00 | 4 × 512 | 2,463 | 2,851 | **2.192**<br>[2.072](evidence/perf_micro/pmu1/OPPROF_20261217195713_KMUXRWJGMVVNGHNT/device4/engram_fused_weight_kernel_asc_kernel/0/OpBasicInfo_20261217195751332.csv) / [2.313](evidence/perf_micro/pmu3/OPPROF_20261217200515_HCBNJBFRDABQRALS/device4/engram_fused_weight_kernel_asc_kernel/0/OpBasicInfo_20261217200542280.csv) | [9.488](evidence/perf_micro/event/T00.json) | 4 / 7 |
 
 ### 对照时优先看的路径
 
@@ -37,7 +41,7 @@
 ### 环境与证据范围
 
 - Ascend950DT_9572，56 AIV，物理卡 4，CANN 9.2.1，驱动 25.6.rc3.1，Python 3.12.14，torch 2.14.0+cpu，torch_npu 2.14.0。TileLang 0.1.16+git18424c0f，完整编译器和 TVM 提交见采样选择文件。用隔离的 Python 运行目录加载宿主机 CANN，保持 JIT 源码不变。30 条入选任务的 Current Freq 和 Rated Freq 均报告 1650 MHz，未锁频。
-- 第 1、3 轮采集前和设备任务结束后，设备进程列表均无其他作业。第 2 轮开始时空闲，结束时已出现其他作业，且 profiler 提示两个回放路径未找到。保留 [原始第 2 轮](evidence/perf_micro/pmu2/)，不计入汇总。Event 阶段结束时也已出现其他作业，Event 仅供查看调用开销。采集前后检查不能证明整个窗口绝对独占。
+- 第 1、3 轮采集前和设备任务结束后，设备进程列表均无其他作业。第 2 轮开始时空闲，结束时已出现其他作业，且 profiler 提示两个回放路径未找到。保留 [原始第 2 轮](evidence/perf_micro/pmu2/)，不计入汇总。Event 阶段结束时也已出现其他作业，Event 仅供参考连续调用表现。采集前后检查不能证明整个窗口绝对独占。
 - 最初尝试 kernel replay 时 D15、D37 报 `Generate kernel from tune failed` 并且输出校验失败。[初次诊断记录](evidence/perf_micro/diagnostics/) 不参与统计。正式采集采用 CANN 的 `import mstx` 与 range replay，保持相同核函数、输入和校验。三轮均完成 14 项校验。保留每轮的 JSON、ASC、日志、OpBasicInfo 和 PipeUtilization CSV。二进制转储留在实验机，仓库不含 A6 结果。
 - 在仓库根目录执行 `python profile_micro.py --audit --out evidence/perf_micro` 可离线核验并重建汇总。审计读取 `selection.json` 指定的第 1、3 轮。新采集目录默认使用所有轮次。
 
@@ -86,4 +90,4 @@ D15 和 D37 是受控分布，适合确定分支。D45 两条路径的单独耗�
 - 首选比较相同 block 的 `PipeUtilization.csv` 中的 `aiv_total_cycles`。汇总列 `peak_cycles_median` 先在单次任务内取所有 AIV block 的最大值，再跨入选轮次取中位数。它描述最慢 block，包含其等待时间。小 shape 下很多核空转，全核均值会稀释有效工作。仿真仅取一个核时，要找同一任务、同一 block，尤其是 D37 的接受和拒绝、D45 的连续和离散写。
 - `vec/scalar/mte2/mte3_ratio` 取当轮最大周期 block 的占比。流水可能重叠，不能相加当作总时长。SIMT 路径也不能只看 vec_ratio。若最大值跨轮变化，回看逐轮 peak_block 和采样范围。
 - `OpBasicInfo.csv` 中的 Task Duration 是设备任务耗时，单位 µs。另记 Current Freq 和 Rated Freq。每轮由 msprof op 预热 5 次，使用 CANN 自带的 Python `mstx` 在主机端圈定单个算子调用，`--replay-mode=range`，未锁频、未主动刷 L2。msprof 的不同计数器可能来自不同回放。
-- Event 是单独运行的批量调用时间。先预热 5 次，再计 9 组，每组 20 次调用除以 20，包含调度间隙及框架发射影响。D00 的 Event 同时覆盖两个任务。Event 和 Task Duration 都不直接换算成实测 AIV 周期。
+- 单核仿真优先对照同一 block 的周期。只有仿真覆盖整个设备任务且计时边界一致时，才对照 Task Duration。Event 和 Task Duration 都不能直接换算成实测 AIV 周期。
