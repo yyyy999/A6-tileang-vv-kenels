@@ -74,9 +74,9 @@ get_num_cube_cores = get_num_sms
 
 
 def get_num_vec_cores() -> int:
-    if is_ascend():
-        device = torch.npu.get_device_properties(torch.npu.current_device())
-        return aiv_hardware.vector_cores(device, _num_sms)
+    prop = torch.npu.get_device_properties(torch.npu.current_device())
+    if prop.vector_core_num == prop.cube_core_num:
+        return get_num_sms()
     return get_num_sms() * 2
 
 

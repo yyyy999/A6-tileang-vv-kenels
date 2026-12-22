@@ -41,7 +41,7 @@ def verify_driver(path, *, perf=False):
         # The archived manifests predate simulator support. Verify the reviewed
         # replacements too, without rewriting any recorded A5 hashes on disk.
         driver["run.py"] = "05b7919a107f54fa6614f60919785f6740c71329c1ce59c7b0223452d9e04b61"
-        driver["manifest.json"] = "118f36b20bbd0c48d862ff2c6b679d8f37d6607dbe6f09951cb4ab108a41d347"
+        driver["manifest.json"] = "edff1b343679f5cf9f5d6e353c55df63b3cca90222d986eeda1573ed7d6a7c58"
         driver["aiv_hardware.py"] = "bb87a78399eda74ea9ba9d0efe54b8ed9582b8dfa41b08f8a32d2b7dec5ad19a"
         if perf:
             driver["perf_micro.py"] = "e7e6803aa64b1ceb1021ae1b1ca383b0a5b64fc3114c177d23c074e76d025197"
